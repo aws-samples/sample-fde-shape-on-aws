@@ -90,7 +90,7 @@
     "constructs": "10.8.1",
     "minimatch": "11.0.10",
     "prettier": "3.9.8",
-    "secretlint": "13.0.5",
+    "secretlint": "14.1.0",
     "typescript": "5.9.3",
     "vitest": "5.1.0",
     "yaml": "2.9.1"
