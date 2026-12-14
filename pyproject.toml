@@ -5,7 +5,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
   "bedrock-agentcore==1.23.1",
   "boto3==1.43.98",
-  "pyshacl==0.40.1",
+  "pyshacl==0.40.2",
   "rdflib==7.6.0",
   "strands-agents==1.65.0",
 ]
