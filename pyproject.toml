@@ -7,7 +7,7 @@ dependencies = [
   "boto3==1.43.98",
   "pyshacl==0.40.1",
   "rdflib==7.6.0",
-  "strands-agents==1.65.0",
+  "strands-agents==1.69.0",
 ]
 
 [dependency-groups]
