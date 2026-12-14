@@ -1,0 +1,12 @@
+@prefix ex: <https://project-shape.dev/fixtures/p2p/invalid/receipt-date#> .
+@prefix p2p: <https://project-shape.dev/ontology/p2p/v1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:purchase-order
+    a p2p:PurchaseOrder ;
+    p2p:orderDate "2026-02-10"^^xsd:date .
+
+ex:goods-receipt
+    a p2p:GoodsReceipt ;
+    p2p:receivedAgainstPurchaseOrder ex:purchase-order ;
+    p2p:receiptDate "2026-02-09"^^xsd:date .

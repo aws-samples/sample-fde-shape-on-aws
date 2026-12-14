@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-shape.dev/contracts/shape.activation-plan.v1.json",
+  "title": "SHAPE activation plan",
+  "description": "A deterministic customer-local plan. It intentionally has no wall-clock field, account identifier, ARN, or executable deployment side effect.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "planId",
+    "mode",
+    "baselineRef",
+    "recipeRef",
+    "assetRefs",
+    "dryRun",
+    "actions",
+    "handoffs",
+    "unresolved"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "description": "[CUSTOMER-LOCAL] Contract discriminator.",
+      "const": "shape.activation-plan.v1"
+    },
+    "planId": {
+      "description": "[CUSTOMER-LOCAL] Deterministic UUIDv5 over the canonical baselineRef, sorted assetRefs, mode, and recipeRef tuple.",
+      "$ref": "#/$defs/uuidV5"
+    },
+    "mode": {
+      "description": "[CUSTOMER-LOCAL] Activation posture selected for the observed baseline.",
+      "enum": ["BOOTSTRAP", "EXTEND", "ADAPT"]
+    },
+    "baselineRef": {
+      "description": "[CUSTOMER-LOCAL] SHA-256 digest of the canonical customer baseline used to produce the plan.",
+      "$ref": "#/$defs/digest"
+    },
+    "recipeRef": {
+      "description": "[PARTNER-ASSET-REFERENCE] Exact activation recipe version.",
+      "$ref": "#/$defs/recipeRef"
+    },
+    "assetRefs": {
+      "description": "[PARTNER-ASSET-REFERENCE] Lexicographically sorted exact asset versions. Sorting is a semantic invariant checked by SHAPE core.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/assetRef"
+      }
+    },
+    "dryRun": {
+      "description": "[CUSTOMER-LOCAL] Plans are declarative and never execute deployment.",
+      "const": true
+    },
+    "actions": {
+      "description": "[CUSTOMER-LOCAL] Deterministically ordered proposed changes and decisions.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "actionId",
+          "classification",
+          "assetRef",
+          "sourcePath",
+          "sourceDigest",
+          "targetPath",
+          "rationale",
+          "dependsOn"
+        ],
+        "properties": {
+          "actionId": {
+            "description": "[CUSTOMER-LOCAL] Stable action alias derived from plan inputs.",
+            "$ref": "#/$defs/alias"
+          },
+          "classification": {
+            "description": "[CUSTOMER-LOCAL] Exactly one action classification.",
+            "enum": [
+              "REUSE_EXISTING",
+              "ADD_NEW",
+              "CONFIGURE_EXISTING",
+              "REVIEW_CONFLICT",
+              "CUSTOMER_INPUT_REQUIRED",
+              "UNSUPPORTED"
+            ]
+          },
+          "assetRef": {
+            "description": "[PARTNER-ASSET-REFERENCE] Exact reusable asset considered by the action.",
+            "$ref": "#/$defs/assetRef"
+          },
+          "sourcePath": {
+            "description": "[PARTNER-ASSET-REFERENCE] Relative path inside the immutable selected artifact.",
+            "$ref": "#/$defs/relativePath"
+          },
+          "sourceDigest": {
+            "description": "[PARTNER-ASSET-REFERENCE] Expected digest of the selected source artifact.",
+            "$ref": "#/$defs/digest"
+          },
+          "targetPath": {
+            "description": "[CUSTOMER-LOCAL] Relative customer-repository destination when the action addresses a file or directory.",
+            "$ref": "#/$defs/relativePath"
+          },
+          "rationale": {
+            "description": "[CUSTOMER-LOCAL] Deterministic explanation based only on baseline and recipe facts.",
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 300
+          },
+          "dependsOn": {
+            "description": "[CUSTOMER-LOCAL] Stable action aliases that must be resolved first.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/alias"
+            }
+          }
+        }
+      }
+    },
+    "handoffs": {
+      "description": "[CUSTOMER-LOCAL] Structured native-tool operations for an operator or customer pipeline to invoke.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tool", "operation", "workingDirectory", "execution"],
+        "properties": {
+          "tool": {
+            "description": "[CUSTOMER-LOCAL] Native tool alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "operation": {
+            "description": "[CUSTOMER-LOCAL] Native operation alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "workingDirectory": {
+            "description": "[CUSTOMER-LOCAL] Relative working directory.",
+            "$ref": "#/$defs/relativePath"
+          },
+          "execution": {
+            "description": "[CUSTOMER-LOCAL] Confirms SHAPE does not run the deployment operation.",
+            "const": "OPERATOR_REQUIRED"
+          }
+        }
+      }
+    },
+    "unresolved": {
+      "description": "[CUSTOMER-LOCAL] Questions that require customer or builder judgment before activation.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["questionId", "question", "blocks"],
+        "properties": {
+          "questionId": {
+            "description": "[CUSTOMER-LOCAL] Stable question alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "question": {
+            "description": "[CUSTOMER-LOCAL] Question containing no account, ARN, endpoint, credential, or customer name.",
+            "$ref": "#/$defs/safeText"
+          },
+          "blocks": {
+            "description": "[CUSTOMER-LOCAL] Exact partner assets blocked by the unresolved question.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/assetRef"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "uuidV5": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^(?!.*[0-9]{12})[a-z][a-z0-9-]{2,63}$"
+    },
+    "assetRef": {
+      "type": "string",
+      "pattern": "^(?!.*[0-9]{12})[a-z][a-z0-9.-]{1,126}[a-z0-9]@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$",
+      "maxLength": 160
+    },
+    "recipeRef": {
+      "type": "string",
+      "pattern": "^recipe\\.[a-z0-9](?:[a-z0-9.-]{0,124}[a-z0-9])?@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "maxLength": 160
+    },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "safeText": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300,
+      "pattern": "^(?!.*arn:)(?!.*(?:https?|s3|ssh|git\\+https)://)(?!.*\\b[0-9]{12}\\b)(?!.*(?:AKIA|ASIA)[A-Z0-9]{16})(?!.*(?:password|secret(?:[-_ ]?key)?|access[-_ ]?key)\\s*[:=]).+$"
+    }
+  }
+}

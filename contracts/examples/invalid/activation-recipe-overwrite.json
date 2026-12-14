@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "shape.activation-recipe.v1",
+  "recipeId": "recipe.harness-foundation.extend",
+  "version": "1.0.0",
+  "description": "Extends an existing customer-owned agent project with an exact reusable skill while preserving local files and native deployment control.",
+  "blueprintRef": "harness-blueprint.foundation@1.0.0",
+  "mode": "EXTEND",
+  "components": [
+    {
+      "assetRef": "skill.document-review@1.0.0",
+      "required": true,
+      "purpose": "Adds reusable document review instructions and escalation boundaries."
+    }
+  ],
+  "placements": [
+    {
+      "assetRef": "skill.document-review@1.0.0",
+      "sourcePath": "skills/document-review/SKILL.md",
+      "targetPath": "skills/document-review/SKILL.md",
+      "strategy": "COPY",
+      "onConflict": "OVERWRITE"
+    }
+  ],
+  "requiredInputs": [
+    {
+      "key": "runtime-alias",
+      "description": "Select the existing customer-local runtime alias during activation.",
+      "required": true,
+      "sensitivity": "NON_SECRET"
+    }
+  ],
+  "validations": [
+    {
+      "checkId": "skill-contract",
+      "validator": "skill-validator",
+      "target": "skills/document-review/SKILL.md",
+      "required": true
+    }
+  ],
+  "handoffs": [
+    {
+      "tool": "agentcore",
+      "operation": "deploy",
+      "workingDirectory": ".",
+      "execution": "OPERATOR_REQUIRED"
+    }
+  ]
+}

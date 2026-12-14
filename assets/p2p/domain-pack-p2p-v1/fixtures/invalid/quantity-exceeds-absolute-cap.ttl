@@ -1,0 +1,18 @@
+@prefix ex: <https://project-shape.dev/fixtures/p2p/invalid/absolute-cap#> .
+@prefix p2p: <https://project-shape.dev/ontology/p2p/v1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:po-line
+    a p2p:PurchaseOrderLineItem ;
+    p2p:orderedQuantity "100"^^xsd:decimal .
+
+ex:tolerance
+    a p2p:ToleranceRule ;
+    p2p:percentageCap "20"^^xsd:decimal ;
+    p2p:absoluteQuantityCap "5"^^xsd:decimal .
+
+ex:invoice-line
+    a p2p:InvoiceLineItem ;
+    p2p:invoicedQuantity "106"^^xsd:decimal ;
+    p2p:matchesPurchaseOrderLine ex:po-line ;
+    p2p:appliesToleranceRule ex:tolerance .

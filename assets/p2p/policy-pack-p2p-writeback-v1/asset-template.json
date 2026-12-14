@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "shape.asset.v1",
+  "kind": "POLICY_PACK",
+  "recordType": "CUSTOM",
+  "name": "p2p-writeback-v1",
+  "displayName": "P2P Writeback Cedar Policy Pack",
+  "version": "1.0.1",
+  "owner": {
+    "primary": "delivery-engineering",
+    "secondary": "agent-platform-maintainers"
+  },
+  "tier": "COMMUNITY",
+  "description": "Provides executable Cedar policy, schema, entities, and authorization cases for scoped P2P reads, approval-bound writes, and unconditional bank-detail and delete denials.",
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-14",
+      "change": "Added the non-production notice and updated exact sample recipe and dependency references.",
+      "authorAlias": "delivery-engineering"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-09-21",
+      "change": "Introduced the generalized P2P authorization boundary and executable policy evidence.",
+      "authorAlias": "delivery-engineering"
+    }
+  ],
+  "source": {
+    "license": "MIT-0",
+    "provenance": "ORIGINAL"
+  },
+  "applicability": {
+    "useCaseFamilies": ["procure-to-pay"],
+    "businessTasks": [
+      "invoice-exception-triage",
+      "controlled-erp-writeback"
+    ],
+    "compatibleTargets": [
+      "agentcore-policy",
+      "cedar-authorizer",
+      "agentcore-project"
+    ],
+    "prerequisites": [
+      "A customer-owned authorization adapter that invokes Cedar before side effects",
+      "A trusted approval verifier that supplies action-bound and resource-bound context"
+    ],
+    "incompatibleWhen": [
+      "The integration cannot fail closed on authorization or context-construction errors",
+      "Bank-detail changes or delete actions must be performed through this agent path"
+    ]
+  },
+  "dependencies": [],
+  "activationRecipeRefs": [
+    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
+    "recipe.p2p-exception-resolution.extend@1.0.1",
+    "recipe.p2p-exception-resolution.adapt@1.0.1"
+  ],
+  "proof": {
+    "enforcement": "GATED",
+    "baselineEvaluation": "evaluation-pack.invoice-exception-v1@1.0.1",
+    "knownLimitations": [
+      "Repository tests prove Cedar parsing, validation, and authorization, not deployment into a customer policy enforcement point.",
+      "The pack does not define customer approvers, role assignments, resource mappings, or identity claims.",
+      "The customer integration must invoke authorization before every side effect."
+    ]
+  },
+  "dataBoundary": {
+    "customerDataIncluded": false,
+    "customerIdentifiersIncluded": false,
+    "sanitizedForReuse": true
+  },
+  "lineage": {
+    "derivedFrom": [],
+    "replaces": ["policy-pack.p2p-writeback-v1@1.0.0"],
+    "supersededBy": []
+  },
+  "classification": {
+    "pathway": "GROUND"
+  },
+  "publicationState": "PUBLISHED"
+}

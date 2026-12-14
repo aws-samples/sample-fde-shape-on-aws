@@ -1,0 +1,8 @@
+[project]
+name = "existing-customer-agent"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+  "bedrock-agentcore==1.23.1",
+  "strands-agents==1.56.0",
+]

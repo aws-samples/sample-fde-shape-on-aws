@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "shape.p2p-agentcore-policy-binding.v1",
+  "assetRef": "policy-pack.p2p-writeback-v1@1.0.1",
+  "policyPath": "policies/p2p/policies.cedar",
+  "defaultEffect": "DENY",
+  "writesEnabledByDefault": false,
+  "requiresApprovalContext": true,
+  "denyBankDetailChanges": true,
+  "denyDeletes": true,
+  "deployment": "OPERATOR_REQUIRED"
+}

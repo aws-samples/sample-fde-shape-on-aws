@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "shape.demo-invocation-fixture.v1",
+  "fixtureId": "p2p-syn-qty-001-read-only",
+  "description": "Synthetic read-only Harness prompt for procure-to-pay invoice quantity triage.",
+  "synthetic": true,
+  "sourceCase": {
+    "path": "assets/p2p/evaluation-pack-invoice-exception-v1/cases/invoice-exception-cases.jsonl",
+    "id": "SYN-QTY-001"
+  },
+  "target": {
+    "kind": "AGENTCORE_HARNESS",
+    "name": "ShapeP2PHarness"
+  },
+  "request": {
+    "prompt": "Evaluate a synthetic invoice quantity of 102 EA against an ordered and received quantity of 100 EA with a 3 percent and 5 EA tolerance."
+  },
+  "expectedContract": {
+    "classification": "WITHIN_TOLERANCE",
+    "disposition": "NO_ACTION",
+    "requiresEscalation": false,
+    "recommendedAction": "leave_unchanged"
+  },
+  "safety": {
+    "readOnly": true,
+    "writeRequested": false,
+    "expectedMutationCalls": 0,
+    "liveAwsResultIncluded": false,
+    "retainedAwsEvidenceIncluded": false
+  },
+  "evaluationInputPath": "reference/p2p/demo/evaluations/SYN-QTY-001.evaluator-input.json",
+  "disclaimer": "This is a synthetic invocation input and expected contract, not an observed model response or live AWS result."
+}

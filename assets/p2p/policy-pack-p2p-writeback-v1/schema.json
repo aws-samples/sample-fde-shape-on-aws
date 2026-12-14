@@ -1,0 +1,427 @@
+{
+  "ShapeP2P": {
+    "commonTypes": {
+      "WorkloadShape": {
+        "type": "Record",
+        "attributes": {
+          "active": {
+            "type": "Boolean"
+          },
+          "scope": {
+            "type": "String"
+          },
+          "subjectAlias": {
+            "type": "String"
+          }
+        }
+      },
+      "ScopedResource": {
+        "type": "Record",
+        "attributes": {
+          "recordAlias": {
+            "type": "String"
+          },
+          "scope": {
+            "type": "String"
+          }
+        }
+      },
+      "InvoiceApproval": {
+        "type": "Record",
+        "attributes": {
+          "approved": {
+            "type": "Boolean"
+          },
+          "approvalId": {
+            "type": "String"
+          },
+          "actionName": {
+            "type": "String"
+          },
+          "resource": {
+            "type": "Entity",
+            "name": "Invoice"
+          }
+        }
+      },
+      "SupplierApproval": {
+        "type": "Record",
+        "attributes": {
+          "approved": {
+            "type": "Boolean"
+          },
+          "approvalId": {
+            "type": "String"
+          },
+          "actionName": {
+            "type": "String"
+          },
+          "resource": {
+            "type": "Entity",
+            "name": "Supplier"
+          }
+        }
+      },
+      "PurchaseOrderApproval": {
+        "type": "Record",
+        "attributes": {
+          "approved": {
+            "type": "Boolean"
+          },
+          "approvalId": {
+            "type": "String"
+          },
+          "actionName": {
+            "type": "String"
+          },
+          "resource": {
+            "type": "Entity",
+            "name": "PurchaseOrder"
+          }
+        }
+      },
+      "GoodsReceiptApproval": {
+        "type": "Record",
+        "attributes": {
+          "approved": {
+            "type": "Boolean"
+          },
+          "approvalId": {
+            "type": "String"
+          },
+          "actionName": {
+            "type": "String"
+          },
+          "resource": {
+            "type": "Entity",
+            "name": "GoodsReceipt"
+          }
+        }
+      }
+    },
+    "entityTypes": {
+      "Workload": {
+        "shape": {
+          "type": "WorkloadShape"
+        }
+      },
+      "P2PAccount": {
+        "shape": {
+          "type": "ScopedResource"
+        }
+      },
+      "Supplier": {
+        "shape": {
+          "type": "ScopedResource"
+        }
+      },
+      "Invoice": {
+        "shape": {
+          "type": "ScopedResource"
+        }
+      },
+      "PurchaseOrder": {
+        "shape": {
+          "type": "ScopedResource"
+        }
+      },
+      "GoodsReceipt": {
+        "shape": {
+          "type": "ScopedResource"
+        }
+      }
+    },
+    "actions": {
+      "LowRiskReadActions": {
+        "appliesTo": {
+          "principalTypes": [],
+          "resourceTypes": []
+        }
+      },
+      "ControlledWriteActions": {
+        "appliesTo": {
+          "principalTypes": [],
+          "resourceTypes": []
+        }
+      },
+      "BankDetailChangeActions": {
+        "appliesTo": {
+          "principalTypes": [],
+          "resourceTypes": []
+        }
+      },
+      "DeleteActions": {
+        "appliesTo": {
+          "principalTypes": [],
+          "resourceTypes": []
+        }
+      },
+      "GetSupplier": {
+        "memberOf": [
+          {
+            "id": "LowRiskReadActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["Supplier"]
+        }
+      },
+      "GetInvoice": {
+        "memberOf": [
+          {
+            "id": "LowRiskReadActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["Invoice"]
+        }
+      },
+      "ListInvoices": {
+        "memberOf": [
+          {
+            "id": "LowRiskReadActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["P2PAccount"]
+        }
+      },
+      "GetPurchaseOrder": {
+        "memberOf": [
+          {
+            "id": "LowRiskReadActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["PurchaseOrder"]
+        }
+      },
+      "GetGoodsReceipt": {
+        "memberOf": [
+          {
+            "id": "LowRiskReadActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["GoodsReceipt"]
+        }
+      },
+      "ListInvoiceExceptions": {
+        "memberOf": [
+          {
+            "id": "LowRiskReadActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["P2PAccount"]
+        }
+      },
+      "AddInvoiceNote": {
+        "memberOf": [
+          {
+            "id": "ControlledWriteActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["Invoice"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "approval": {
+                "type": "InvoiceApproval",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "UpdateInvoiceException": {
+        "memberOf": [
+          {
+            "id": "ControlledWriteActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["Invoice"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "approval": {
+                "type": "InvoiceApproval",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "SubmitInvoiceForReview": {
+        "memberOf": [
+          {
+            "id": "ControlledWriteActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["Invoice"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "approval": {
+                "type": "InvoiceApproval",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "AcknowledgeGoodsReceiptVariance": {
+        "memberOf": [
+          {
+            "id": "ControlledWriteActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["GoodsReceipt"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "approval": {
+                "type": "GoodsReceiptApproval",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "ChangeSupplierBankDetails": {
+        "memberOf": [
+          {
+            "id": "BankDetailChangeActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["Supplier"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "approval": {
+                "type": "SupplierApproval",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "ReplaceSupplierBankAccount": {
+        "memberOf": [
+          {
+            "id": "BankDetailChangeActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["Supplier"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "approval": {
+                "type": "SupplierApproval",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "DeleteSupplier": {
+        "memberOf": [
+          {
+            "id": "DeleteActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["Supplier"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "approval": {
+                "type": "SupplierApproval",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "DeleteInvoice": {
+        "memberOf": [
+          {
+            "id": "DeleteActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["Invoice"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "approval": {
+                "type": "InvoiceApproval",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "DeletePurchaseOrder": {
+        "memberOf": [
+          {
+            "id": "DeleteActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["PurchaseOrder"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "approval": {
+                "type": "PurchaseOrderApproval",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "DeleteGoodsReceipt": {
+        "memberOf": [
+          {
+            "id": "DeleteActions"
+          }
+        ],
+        "appliesTo": {
+          "principalTypes": ["Workload"],
+          "resourceTypes": ["GoodsReceipt"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "approval": {
+                "type": "GoodsReceiptApproval",
+                "required": false
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

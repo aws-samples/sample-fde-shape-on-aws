@@ -1,0 +1,5 @@
+{
+  "name": "skill-invoice-exception-triage",
+  "description": "Triage supplier invoice exceptions using authoritative P2P evidence, deterministic tolerance checks, and explicit escalation and approval boundaries.",
+  "version": "1.0.1"
+}

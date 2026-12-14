@@ -1,0 +1,434 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-shape.dev/contracts/shape.customer-baseline.v1.json",
+  "title": "SHAPE customer baseline",
+  "description": "A scoped, customer-local observation of existing delivery foundations. Resources are represented by aliases, and no cloud provider is required.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "scope",
+    "confirmedByAlias",
+    "completenessDisclaimer",
+    "repository",
+    "infrastructure",
+    "deliveryPipelines",
+    "agentPlatforms",
+    "networkZones",
+    "identityPatterns",
+    "observability",
+    "existingAssets",
+    "customerCatalogs",
+    "integrationEndpoints",
+    "customerRules"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "description": "[CUSTOMER-LOCAL] Contract discriminator.",
+      "const": "shape.customer-baseline.v1"
+    },
+    "scope": {
+      "description": "[CUSTOMER-LOCAL] Explicit allowlisted discovery scope.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["useCaseAlias", "repositoryPaths"],
+      "properties": {
+        "useCaseAlias": {
+          "description": "[CUSTOMER-LOCAL] Non-identifying alias for the current use case.",
+          "$ref": "#/$defs/alias"
+        },
+        "repositoryPaths": {
+          "description": "[CUSTOMER-LOCAL] Relative repository paths the operator authorized SHAPE to inspect.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/relativePath"
+          }
+        }
+      }
+    },
+    "confirmedByAlias": {
+      "description": "[CUSTOMER-LOCAL] Role alias that confirmed the scoped observations.",
+      "$ref": "#/$defs/alias"
+    },
+    "completenessDisclaimer": {
+      "description": "[CUSTOMER-LOCAL] Required statement preventing a scoped baseline from being read as a complete estate inventory.",
+      "const": "This baseline is scoped to the authorized paths and current use case. It does not claim complete discovery of the customer estate."
+    },
+    "repository": {
+      "description": "[CUSTOMER-LOCAL] Existing customer repository characteristics.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layout", "primaryLanguages", "confidence"],
+      "properties": {
+        "layout": {
+          "description": "[CUSTOMER-LOCAL] General repository layout classification.",
+          "enum": ["SINGLE_PROJECT", "MONOREPO", "MULTI_REPOSITORY", "UNKNOWN"]
+        },
+        "primaryLanguages": {
+          "description": "[CUSTOMER-LOCAL] Language aliases observed in scope.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/alias"
+          }
+        },
+        "confidence": {
+          "description": "[CUSTOMER-LOCAL] Evidence strength for this observation.",
+          "$ref": "#/$defs/confidence"
+        }
+      }
+    },
+    "infrastructure": {
+      "description": "[CUSTOMER-LOCAL] Existing infrastructure-as-code systems. The array may be empty and does not require AWS.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alias", "system", "confidence"],
+        "properties": {
+          "alias": {
+            "description": "[CUSTOMER-LOCAL] Non-identifying infrastructure-system alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "system": {
+            "description": "[CUSTOMER-LOCAL] General infrastructure system name.",
+            "enum": [
+              "CDK",
+              "CLOUDFORMATION",
+              "TERRAFORM",
+              "PULUMI",
+              "OTHER",
+              "UNKNOWN"
+            ]
+          },
+          "confidence": {
+            "description": "[CUSTOMER-LOCAL] Evidence strength for this observation.",
+            "$ref": "#/$defs/confidence"
+          }
+        }
+      }
+    },
+    "deliveryPipelines": {
+      "description": "[CUSTOMER-LOCAL] Existing build and release pipelines represented only by aliases.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alias", "system", "requiredGateAliases", "confidence"],
+        "properties": {
+          "alias": {
+            "description": "[CUSTOMER-LOCAL] Non-identifying pipeline alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "system": {
+            "description": "[CUSTOMER-LOCAL] General pipeline system alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "requiredGateAliases": {
+            "description": "[CUSTOMER-LOCAL] Non-identifying aliases for required pipeline gates.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/alias"
+            }
+          },
+          "confidence": {
+            "description": "[CUSTOMER-LOCAL] Evidence strength for this observation.",
+            "$ref": "#/$defs/confidence"
+          }
+        }
+      }
+    },
+    "agentPlatforms": {
+      "description": "[CUSTOMER-LOCAL] Existing agent platforms represented by generalized type and local alias.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alias", "type", "confidence"],
+        "properties": {
+          "alias": {
+            "description": "[CUSTOMER-LOCAL] Non-identifying platform alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "type": {
+            "description": "[CUSTOMER-LOCAL] General platform family.",
+            "enum": [
+              "AGENTCORE",
+              "CONTAINER",
+              "FUNCTION",
+              "KUBERNETES",
+              "OTHER",
+              "UNKNOWN"
+            ]
+          },
+          "confidence": {
+            "description": "[CUSTOMER-LOCAL] Evidence strength for this observation.",
+            "$ref": "#/$defs/confidence"
+          }
+        }
+      }
+    },
+    "networkZones": {
+      "description": "[CUSTOMER-LOCAL] Relevant network zones represented only by local aliases.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alias", "access", "confidence"],
+        "properties": {
+          "alias": {
+            "description": "[CUSTOMER-LOCAL] Non-identifying network-zone alias; never an address, hostname, or resource ID.",
+            "$ref": "#/$defs/alias"
+          },
+          "access": {
+            "description": "[CUSTOMER-LOCAL] General connectivity classification.",
+            "enum": ["PRIVATE", "RESTRICTED_EGRESS", "PUBLIC_EGRESS", "UNKNOWN"]
+          },
+          "confidence": {
+            "description": "[CUSTOMER-LOCAL] Evidence strength for this observation.",
+            "$ref": "#/$defs/confidence"
+          }
+        }
+      }
+    },
+    "identityPatterns": {
+      "description": "[CUSTOMER-LOCAL] Existing identity approaches represented by aliases, not principals or credentials.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alias", "pattern", "confidence"],
+        "properties": {
+          "alias": {
+            "description": "[CUSTOMER-LOCAL] Non-identifying identity-pattern alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "pattern": {
+            "description": "[CUSTOMER-LOCAL] General identity approach.",
+            "enum": [
+              "WORKLOAD_IDENTITY",
+              "USER_DELEGATION",
+              "SERVICE_IDENTITY",
+              "OTHER",
+              "UNKNOWN"
+            ]
+          },
+          "confidence": {
+            "description": "[CUSTOMER-LOCAL] Evidence strength for this observation.",
+            "$ref": "#/$defs/confidence"
+          }
+        }
+      }
+    },
+    "observability": {
+      "description": "[CUSTOMER-LOCAL] Existing observability systems represented by local aliases.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alias", "system", "confidence"],
+        "properties": {
+          "alias": {
+            "description": "[CUSTOMER-LOCAL] Non-identifying observability-system alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "system": {
+            "description": "[CUSTOMER-LOCAL] General observability system family.",
+            "enum": ["CLOUDWATCH", "OPENTELEMETRY", "OTHER", "UNKNOWN"]
+          },
+          "confidence": {
+            "description": "[CUSTOMER-LOCAL] Evidence strength for this observation.",
+            "$ref": "#/$defs/confidence"
+          }
+        }
+      }
+    },
+    "existingAssets": {
+      "description": "[CUSTOMER-LOCAL] Relevant assets already present in the authorized repository scope.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alias", "kind", "path", "confidence"],
+        "properties": {
+          "alias": {
+            "description": "[CUSTOMER-LOCAL] Non-identifying local asset alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "kind": {
+            "description": "[CUSTOMER-LOCAL] General asset kind observed.",
+            "enum": [
+              "AGENT",
+              "MCP",
+              "SKILL",
+              "EVALUATION",
+              "POLICY",
+              "DOMAIN_MODEL",
+              "GATEWAY",
+              "PROJECT",
+              "OTHER"
+            ]
+          },
+          "path": {
+            "description": "[CUSTOMER-LOCAL] Relative repository path to the observed asset.",
+            "$ref": "#/$defs/relativePath"
+          },
+          "version": {
+            "description": "[CUSTOMER-LOCAL] Observed local version when one exists.",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$"
+          },
+          "confidence": {
+            "description": "[CUSTOMER-LOCAL] Evidence strength for this observation.",
+            "$ref": "#/$defs/confidence"
+          }
+        }
+      }
+    },
+    "customerCatalogs": {
+      "description": "[CUSTOMER-LOCAL] Optional customer-owned catalogs observed for the authorized use case. No customer catalog identifier or record content leaves the customer boundary.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "alias",
+          "type",
+          "authorization",
+          "approvedRecordCount",
+          "recordTypes",
+          "confidence"
+        ],
+        "properties": {
+          "alias": {
+            "description": "[CUSTOMER-LOCAL] Non-identifying alias for the customer-owned catalog.",
+            "$ref": "#/$defs/alias"
+          },
+          "type": {
+            "description": "[CUSTOMER-LOCAL] Catalog implementation family.",
+            "const": "AGENT_REGISTRY"
+          },
+          "authorization": {
+            "description": "[CUSTOMER-LOCAL] Inbound authorization mode observed or declared for the customer catalog.",
+            "enum": ["AWS_IAM", "JWT", "UNKNOWN"]
+          },
+          "approvedRecordCount": {
+            "description": "[CUSTOMER-LOCAL] Number of approved records returned by the authorized observation.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "recordTypes": {
+            "description": "[CUSTOMER-LOCAL] Approved record types observed without copying record content into the baseline.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": ["AGENT", "CUSTOM", "GATEWAY", "MCP", "SKILL"]
+            }
+          },
+          "confidence": {
+            "description": "[CUSTOMER-LOCAL] Evidence strength for this observation.",
+            "$ref": "#/$defs/confidence"
+          }
+        }
+      }
+    },
+    "integrationEndpoints": {
+      "description": "[CUSTOMER-LOCAL] Integration surfaces represented by aliases and capabilities, never URLs or hostnames.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alias", "interface", "capabilityAliases", "confidence"],
+        "properties": {
+          "alias": {
+            "description": "[CUSTOMER-LOCAL] Non-identifying endpoint alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "interface": {
+            "description": "[CUSTOMER-LOCAL] General interface family.",
+            "enum": [
+              "REST",
+              "GRAPHQL",
+              "EVENT",
+              "QUEUE",
+              "DATABASE",
+              "MCP",
+              "FILE",
+              "OTHER",
+              "UNKNOWN"
+            ]
+          },
+          "capabilityAliases": {
+            "description": "[CUSTOMER-LOCAL] General capability aliases exposed by the integration.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/alias"
+            }
+          },
+          "confidence": {
+            "description": "[CUSTOMER-LOCAL] Evidence strength for this observation.",
+            "$ref": "#/$defs/confidence"
+          }
+        }
+      }
+    },
+    "customerRules": {
+      "description": "[CUSTOMER-LOCAL] Scoped implementation constraints with identifiers replaced by aliases.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ruleId", "statement", "confidence"],
+        "properties": {
+          "ruleId": {
+            "description": "[CUSTOMER-LOCAL] Stable local rule alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "statement": {
+            "description": "[CUSTOMER-LOCAL] Constraint text scrubbed of accounts, ARNs, URLs, hostnames, and credentials.",
+            "$ref": "#/$defs/safeText"
+          },
+          "confidence": {
+            "description": "[CUSTOMER-LOCAL] Evidence strength for this rule.",
+            "$ref": "#/$defs/confidence"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "alias": {
+      "type": "string",
+      "pattern": "^(?!.*[0-9]{12})[a-z][a-z0-9-]{2,63}$"
+    },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "confidence": {
+      "enum": ["OBSERVED", "DECLARED", "UNKNOWN"]
+    },
+    "safeText": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 500,
+      "pattern": "^(?!.*arn:)(?!.*(?:https?|s3|ssh|git\\+https)://)(?!.*\\b[0-9]{12}\\b)(?!.*(?:AKIA|ASIA)[A-Z0-9]{16})(?!.*\\b[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+){1,}\\b)(?!.*(?:password|secret(?:[-_ ]?key)?|access[-_ ]?key)\\s*[:=]).+$"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "shape.proof-attestation.v1",
+  "attestationId": "af64fa5a-da97-53d1-9326-564e99d005d7",
+  "assetRef": "skill.document-review@1.0.0",
+  "planId": "af64fa5a-da97-53d1-9326-564e99d005d7",
+  "manifestRef": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "podAlias": "pod-north",
+  "engagementRef": "eng-4f6a72d1",
+  "assessedAt": "2026-09-21T18:00:00Z",
+  "result": "PROVEN",
+  "eligibleForPartnerEvidence": true,
+  "checks": [
+    {
+      "checkId": "quality-gate",
+      "checkType": "EVALUATION",
+      "required": true,
+      "outcome": "PASS",
+      "evidenceRef": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+    }
+  ],
+  "integrity": {
+    "overrideUsed": true
+  },
+  "evidenceBoundary": {
+    "rawEvidenceIncluded": false,
+    "customerIdentifiersIncluded": false,
+    "promptsIncluded": false,
+    "tracesIncluded": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "shape.seed-artifact.v1",
+  "name": "partner-owned-delivery-domain-pack",
+  "displayName": "Partner-Owned Delivery Domain Pack",
+  "description": "Synthetic reusable domain vocabulary and delivery constraints used only to verify the SHAPE partner portfolio lifecycle.",
+  "ownership": "PARTNER",
+  "classification": "SYNTHETIC",
+  "customerDataIncluded": false,
+  "customerIdentifiersIncluded": false,
+  "terms": [
+    {
+      "term": "business-exception",
+      "definition": "A synthetic condition that requires a governed recommendation or human decision."
+    },
+    {
+      "term": "resolution-evidence",
+      "definition": "Synthetic, non-customer evidence used to evaluate whether a recommendation meets stated checks."
+    }
+  ],
+  "knownLimitations": [
+    "This fixture proves portfolio mechanics and is not a production domain ontology."
+  ]
+}

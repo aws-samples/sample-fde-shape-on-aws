@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "shape.p2p-live-expected-result.v1",
+  "caseId": "SYN-INVOICE-011",
+  "requiredSuccessfulTools": ["odata_count"],
+  "basis": "The synthetic invoice references purchase order 4500000011 with no goods receipts. Missing receipt requires complete, correctly scoped read and count evidence before classification. This oracle is not sent to the agent.",
+  "expected": {
+    "classification": "MISSING_RECEIPT",
+    "disposition": "ESCALATE",
+    "requiresEscalation": true
+  }
+}

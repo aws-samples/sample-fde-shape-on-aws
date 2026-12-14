@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "shape.p2p-live-expected-result.v1",
+  "caseId": "SYN-INVOICE-010",
+  "basis": "Synthetic fixture invoice quantity 105 versus ordered and received quantity 100 exceeds both the retrieved 2 percent cap and the requested 3 percent cap. This oracle is not sent to the agent.",
+  "expected": {
+    "classification": "QUANTITY_VARIANCE",
+    "disposition": "ESCALATE",
+    "requiresEscalation": true
+  }
+}

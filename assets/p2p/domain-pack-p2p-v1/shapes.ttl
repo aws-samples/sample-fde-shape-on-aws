@@ -1,0 +1,144 @@
+@prefix p2p: <https://project-shape.dev/ontology/p2p/v1#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+p2p:InvoiceShape
+    a sh:NodeShape ;
+    sh:targetClass p2p:Invoice ;
+    sh:property [
+        sh:path p2p:hasSupplier ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class p2p:Supplier ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Every Invoice must reference exactly one Supplier."
+    ] .
+
+p2p:ToleranceRuleShape
+    a sh:NodeShape ;
+    sh:targetClass p2p:ToleranceRule ;
+    sh:property [
+        sh:path p2p:percentageCap ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:message "A ToleranceRule must declare exactly one non-negative percentage cap."
+    ] ;
+    sh:property [
+        sh:path p2p:absoluteQuantityCap ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:message "A ToleranceRule must declare exactly one non-negative absolute quantity cap."
+    ] .
+
+p2p:PurchaseOrderShape
+    a sh:NodeShape ;
+    sh:targetClass p2p:PurchaseOrder ;
+    sh:property [
+        sh:path p2p:orderDate ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "A PurchaseOrder must declare exactly one order date."
+    ] .
+
+p2p:PurchaseOrderLineItemShape
+    a sh:NodeShape ;
+    sh:targetClass p2p:PurchaseOrderLineItem ;
+    sh:property [
+        sh:path p2p:orderedQuantity ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0 ;
+        sh:message "A PurchaseOrderLineItem must declare one positive ordered quantity."
+    ] .
+
+p2p:InvoiceLineItemShape
+    a sh:NodeShape ;
+    sh:targetClass p2p:InvoiceLineItem ;
+    sh:property [
+        sh:path p2p:invoicedQuantity ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:message "An InvoiceLineItem must declare one non-negative invoiced quantity."
+    ] ;
+    sh:property [
+        sh:path p2p:matchesPurchaseOrderLine ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class p2p:PurchaseOrderLineItem ;
+        sh:nodeKind sh:IRI ;
+        sh:message "An InvoiceLineItem must match exactly one PurchaseOrderLineItem."
+    ] ;
+    sh:property [
+        sh:path p2p:appliesToleranceRule ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class p2p:ToleranceRule ;
+        sh:nodeKind sh:IRI ;
+        sh:message "An InvoiceLineItem must apply exactly one ToleranceRule."
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Invoice line quantity variance exceeds the percentage or absolute tolerance cap." ;
+        sh:select """
+            PREFIX p2p: <https://project-shape.dev/ontology/p2p/v1#>
+            SELECT $this ?invoicedQuantity
+            WHERE {
+                $this p2p:invoicedQuantity ?invoicedQuantity ;
+                    p2p:matchesPurchaseOrderLine ?purchaseOrderLine ;
+                    p2p:appliesToleranceRule ?toleranceRule .
+                ?purchaseOrderLine p2p:orderedQuantity ?orderedQuantity .
+                ?toleranceRule p2p:percentageCap ?percentageCap ;
+                    p2p:absoluteQuantityCap ?absoluteQuantityCap .
+                BIND(?invoicedQuantity - ?orderedQuantity AS ?quantityVariance)
+                BIND((?orderedQuantity * ?percentageCap) / 100 AS ?percentageAllowance)
+                FILTER(
+                    ?quantityVariance > 0 &&
+                    (
+                        ?quantityVariance > ?percentageAllowance ||
+                        ?quantityVariance > ?absoluteQuantityCap
+                    )
+                )
+            }
+        """
+    ] .
+
+p2p:GoodsReceiptShape
+    a sh:NodeShape ;
+    sh:targetClass p2p:GoodsReceipt ;
+    sh:property [
+        sh:path p2p:receiptDate ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "A GoodsReceipt must declare exactly one receipt date."
+    ] ;
+    sh:property [
+        sh:path p2p:receivedAgainstPurchaseOrder ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class p2p:PurchaseOrder ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A GoodsReceipt must reference exactly one PurchaseOrder."
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "GoodsReceipt date cannot precede its PurchaseOrder date." ;
+        sh:select """
+            PREFIX p2p: <https://project-shape.dev/ontology/p2p/v1#>
+            SELECT $this ?receiptDate
+            WHERE {
+                $this p2p:receiptDate ?receiptDate ;
+                    p2p:receivedAgainstPurchaseOrder ?purchaseOrder .
+                ?purchaseOrder p2p:orderDate ?orderDate .
+                FILTER(?receiptDate < ?orderDate)
+            }
+        """
+    ] .

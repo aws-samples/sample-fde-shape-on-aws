@@ -1,0 +1,15 @@
+[project]
+name = "p2p-exception-resolution-agent"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+  "bedrock-agentcore==1.23.1",
+  "strands-agents==1.56.0",
+  "mcp==1.26.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9.0,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

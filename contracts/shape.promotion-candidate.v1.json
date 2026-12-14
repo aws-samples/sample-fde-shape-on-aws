@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-shape.dev/contracts/shape.promotion-candidate.v1.json",
+  "title": "SHAPE promotion candidate",
+  "description": "A customer-independent package prepared for partner review before a reusable asset is published or updated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "candidateId",
+    "assetRef",
+    "proposedVersion",
+    "preparedAt",
+    "preparedByAlias",
+    "reproduction",
+    "status",
+    "files",
+    "overlaps"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "description": "[PARTNER-SAFE] Contract discriminator.",
+      "const": "shape.promotion-candidate.v1"
+    },
+    "candidateId": {
+      "description": "[PARTNER-SAFE] Deterministic UUIDv5 of the canonical candidate body.",
+      "$ref": "#/$defs/uuidV5"
+    },
+    "assetRef": {
+      "description": "[PARTNER-SAFE] Exact reusable asset version proposed for publication.",
+      "$ref": "#/$defs/assetRef"
+    },
+    "proposedVersion": {
+      "description": "[PARTNER-SAFE] Exact immutable semantic version proposed for the asset.",
+      "$ref": "#/$defs/semver"
+    },
+    "preparedAt": {
+      "description": "[PARTNER-SAFE] Wall-clock time when the candidate package was assembled.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "preparedByAlias": {
+      "description": "[PARTNER-CONFIDENTIAL] Partner role or team alias that prepared the candidate.",
+      "$ref": "#/$defs/alias"
+    },
+    "reproduction": {
+      "description": "[PARTNER-SAFE] Declares that candidate bytes were reproduced from partner-owned or synthetic material, never copied from a customer implementation.",
+      "enum": ["PARTNER_OWNED", "SYNTHETIC"]
+    },
+    "status": {
+      "description": "[PARTNER-SAFE] Candidate lifecycle state; preparation does not publish or approve the asset.",
+      "const": "PREPARED_FOR_REVIEW"
+    },
+    "files": {
+      "description": "[PARTNER-SAFE] Explicit allowlisted files copied into the candidate package with their exact digests.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "digest"],
+        "properties": {
+          "path": {
+            "description": "[PARTNER-SAFE] Relative path inside the prepared candidate package.",
+            "$ref": "#/$defs/relativePath"
+          },
+          "digest": {
+            "description": "[PARTNER-SAFE] SHA-256 digest of the prepared file bytes.",
+            "$ref": "#/$defs/digest"
+          }
+        }
+      }
+    },
+    "overlaps": {
+      "description": "[PARTNER-CONFIDENTIAL] Deterministic same-kind catalog overlap results used during partner review.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["assetRef", "score", "band"],
+        "properties": {
+          "assetRef": {
+            "description": "[PARTNER-CONFIDENTIAL] Exact existing reusable asset version compared with the candidate.",
+            "$ref": "#/$defs/assetRef"
+          },
+          "score": {
+            "description": "[PARTNER-CONFIDENTIAL] Deterministic normalized overlap score from zero through one.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "band": {
+            "description": "[PARTNER-CONFIDENTIAL] Review band derived from the deterministic overlap score.",
+            "enum": ["LOW", "MEDIUM", "HIGH"]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "uuidV5": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^(?!.*[0-9]{12})[a-z][a-z0-9-]{2,63}$"
+    },
+    "assetRef": {
+      "type": "string",
+      "pattern": "^(?!.*[0-9]{12})[a-z][a-z0-9.-]{1,126}[a-z0-9]@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$",
+      "maxLength": 160
+    },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "minLength": 1,
+      "maxLength": 240
+    }
+  }
+}

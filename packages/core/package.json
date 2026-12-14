@@ -1,0 +1,18 @@
+{
+  "name": "@project-shape/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@aws-sdk/client-agent-registry": "3.1136.0",
+    "@aws-sdk/client-agent-registry-control": "3.1136.0",
+    "ajv": "8.20.0"
+  }
+}

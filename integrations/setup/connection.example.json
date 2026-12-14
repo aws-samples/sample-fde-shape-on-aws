@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "shape.connection.v1",
+  "mode": "customer",
+  "repositoryRoot": "/absolute/customer/project",
+  "region": "us-west-2",
+  "registryId": "YOUR_PARTNER_REGISTRY_ID",
+  "registryOwnerAccount": "111111111111",
+  "expectedAccount": "222222222222",
+  "catalogProfile": "customer-catalog-reader",
+  "capabilities": ["browse"],
+  "artifactBucket": "your-private-partner-artifacts",
+  "artifactPrefix": "artifacts/approved/",
+  "artifactReaderRoleArn": "arn:aws:iam::111111111111:role/PartnerArtifactReader",
+  "artifactReaderExternalId": "YOUR_AGREED_EXTERNAL_ID"
+}

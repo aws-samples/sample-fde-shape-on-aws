@@ -1,0 +1,458 @@
+{
+  "schemaVersion": "shape.sap-odata-p2p-fixture.v1",
+  "profile": "synthetic",
+  "services": [
+    {
+      "id": "API_SUPPLIERINVOICE_PROCESS_SRV",
+      "title": "Synthetic Supplier Invoice Processing",
+      "version": "0001",
+      "description": "Synthetic SAP S/4HANA-shaped procure-to-pay service for repeatable M5 tests.",
+      "hints": [
+        "Read service metadata before selecting or filtering fields.",
+        "Use SupplierInvoice plus FiscalYear to correlate invoice records in a live adapter.",
+        "Check @odata.count and nextSkip before treating a result set as complete.",
+        "Supplier records intentionally omit bank, beneficiary, payment-account, and remittance-destination fields.",
+        "The only mutating operation is AddInvoiceNote on SupplierInvoices with exact approval binding."
+      ],
+      "entitySets": [
+        {
+          "name": "SupplierInvoices",
+          "key": "SupplierInvoice",
+          "fields": [
+            {
+              "name": "SupplierInvoice",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "FiscalYear",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "CompanyCode",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "Supplier",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "DocumentCurrency",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "InvoiceGrossAmount",
+              "type": "Edm.Decimal",
+              "nullable": false
+            },
+            {
+              "name": "PurchaseOrder",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "ExceptionStatus",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "ResolutionNote",
+              "type": "Edm.String",
+              "nullable": true
+            },
+            {
+              "name": "LastChangedAt",
+              "type": "Edm.DateTimeOffset",
+              "nullable": false
+            }
+          ],
+          "navigationProperties": [
+            {
+              "name": "to_SupplierInvoiceItems",
+              "targetEntitySet": "SupplierInvoiceItems",
+              "localField": "SupplierInvoice",
+              "targetField": "SupplierInvoice"
+            },
+            {
+              "name": "to_Supplier",
+              "targetEntitySet": "Suppliers",
+              "localField": "Supplier",
+              "targetField": "Supplier"
+            },
+            {
+              "name": "to_PurchaseOrder",
+              "targetEntitySet": "PurchaseOrders",
+              "localField": "PurchaseOrder",
+              "targetField": "PurchaseOrder"
+            }
+          ]
+        },
+        {
+          "name": "SupplierInvoiceItems",
+          "key": "SupplierInvoiceItem",
+          "fields": [
+            {
+              "name": "SupplierInvoiceItem",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "SupplierInvoice",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "PurchaseOrder",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "PurchaseOrderItem",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "QuantityInPurchaseOrderUnit",
+              "type": "Edm.Decimal",
+              "nullable": false
+            },
+            {
+              "name": "PurchaseOrderQuantityUnit",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "SupplierInvoiceItemAmount",
+              "type": "Edm.Decimal",
+              "nullable": false
+            }
+          ],
+          "navigationProperties": []
+        },
+        {
+          "name": "PurchaseOrders",
+          "key": "PurchaseOrder",
+          "fields": [
+            {
+              "name": "PurchaseOrder",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "Supplier",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "CompanyCode",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "PurchaseOrderDate",
+              "type": "Edm.Date",
+              "nullable": false
+            },
+            {
+              "name": "DocumentCurrency",
+              "type": "Edm.String",
+              "nullable": false
+            }
+          ],
+          "navigationProperties": [
+            {
+              "name": "to_PurchaseOrderItems",
+              "targetEntitySet": "PurchaseOrderItems",
+              "localField": "PurchaseOrder",
+              "targetField": "PurchaseOrder"
+            }
+          ]
+        },
+        {
+          "name": "PurchaseOrderItems",
+          "key": "PurchaseOrderItemKey",
+          "fields": [
+            {
+              "name": "PurchaseOrderItemKey",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "PurchaseOrder",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "PurchaseOrderItem",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "OrderQuantity",
+              "type": "Edm.Decimal",
+              "nullable": false
+            },
+            {
+              "name": "PurchaseOrderQuantityUnit",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "NetPriceAmount",
+              "type": "Edm.Decimal",
+              "nullable": false
+            }
+          ],
+          "navigationProperties": []
+        },
+        {
+          "name": "MaterialDocumentItems",
+          "key": "MaterialDocumentItemKey",
+          "fields": [
+            {
+              "name": "MaterialDocumentItemKey",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "MaterialDocument",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "PurchaseOrder",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "PurchaseOrderItem",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "QuantityInEntryUnit",
+              "type": "Edm.Decimal",
+              "nullable": false
+            },
+            {
+              "name": "EntryUnit",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "PostingDate",
+              "type": "Edm.Date",
+              "nullable": false
+            },
+            {
+              "name": "IsReversal",
+              "type": "Edm.Boolean",
+              "nullable": false
+            }
+          ],
+          "navigationProperties": []
+        },
+        {
+          "name": "Suppliers",
+          "key": "Supplier",
+          "fields": [
+            {
+              "name": "Supplier",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "SupplierName",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "Country",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "PurchasingBlock",
+              "type": "Edm.Boolean",
+              "nullable": false
+            }
+          ],
+          "navigationProperties": []
+        },
+        {
+          "name": "ToleranceRules",
+          "key": "ToleranceRule",
+          "fields": [
+            {
+              "name": "ToleranceRule",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "CompanyCode",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "ExceptionType",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "PercentageCap",
+              "type": "Edm.Decimal",
+              "nullable": false
+            },
+            {
+              "name": "AbsoluteCap",
+              "type": "Edm.Decimal",
+              "nullable": false
+            },
+            {
+              "name": "Currency",
+              "type": "Edm.String",
+              "nullable": false
+            },
+            {
+              "name": "EffectiveFrom",
+              "type": "Edm.Date",
+              "nullable": false
+            },
+            {
+              "name": "EffectiveTo",
+              "type": "Edm.Date",
+              "nullable": false
+            }
+          ],
+          "navigationProperties": []
+        }
+      ]
+    }
+  ],
+  "data": {
+    "API_SUPPLIERINVOICE_PROCESS_SRV": {
+      "SupplierInvoices": [
+        {
+          "SupplierInvoice": "5100000010",
+          "FiscalYear": "2026",
+          "CompanyCode": "1000",
+          "Supplier": "SUP-1000",
+          "DocumentCurrency": "USD",
+          "InvoiceGrossAmount": 1050,
+          "PurchaseOrder": "4500000010",
+          "ExceptionStatus": "QUANTITY_VARIANCE",
+          "ResolutionNote": null,
+          "LastChangedAt": "2026-09-20T12:00:00Z"
+        },
+        {
+          "SupplierInvoice": "5100000011",
+          "FiscalYear": "2026",
+          "CompanyCode": "1000",
+          "Supplier": "SUP-2000",
+          "DocumentCurrency": "USD",
+          "InvoiceGrossAmount": 500,
+          "PurchaseOrder": "4500000011",
+          "ExceptionStatus": "MISSING_RECEIPT",
+          "ResolutionNote": null,
+          "LastChangedAt": "2026-09-20T13:00:00Z"
+        }
+      ],
+      "SupplierInvoiceItems": [
+        {
+          "SupplierInvoiceItem": "5100000010-001",
+          "SupplierInvoice": "5100000010",
+          "PurchaseOrder": "4500000010",
+          "PurchaseOrderItem": "00010",
+          "QuantityInPurchaseOrderUnit": 105,
+          "PurchaseOrderQuantityUnit": "EA",
+          "SupplierInvoiceItemAmount": 1050
+        },
+        {
+          "SupplierInvoiceItem": "5100000011-001",
+          "SupplierInvoice": "5100000011",
+          "PurchaseOrder": "4500000011",
+          "PurchaseOrderItem": "00010",
+          "QuantityInPurchaseOrderUnit": 50,
+          "PurchaseOrderQuantityUnit": "EA",
+          "SupplierInvoiceItemAmount": 500
+        }
+      ],
+      "PurchaseOrders": [
+        {
+          "PurchaseOrder": "4500000010",
+          "Supplier": "SUP-1000",
+          "CompanyCode": "1000",
+          "PurchaseOrderDate": "2026-09-01",
+          "DocumentCurrency": "USD"
+        },
+        {
+          "PurchaseOrder": "4500000011",
+          "Supplier": "SUP-2000",
+          "CompanyCode": "1000",
+          "PurchaseOrderDate": "2026-09-02",
+          "DocumentCurrency": "USD"
+        }
+      ],
+      "PurchaseOrderItems": [
+        {
+          "PurchaseOrderItemKey": "4500000010-00010",
+          "PurchaseOrder": "4500000010",
+          "PurchaseOrderItem": "00010",
+          "OrderQuantity": 100,
+          "PurchaseOrderQuantityUnit": "EA",
+          "NetPriceAmount": 10
+        },
+        {
+          "PurchaseOrderItemKey": "4500000011-00010",
+          "PurchaseOrder": "4500000011",
+          "PurchaseOrderItem": "00010",
+          "OrderQuantity": 50,
+          "PurchaseOrderQuantityUnit": "EA",
+          "NetPriceAmount": 10
+        }
+      ],
+      "MaterialDocumentItems": [
+        {
+          "MaterialDocumentItemKey": "5000000010-0001",
+          "MaterialDocument": "5000000010",
+          "PurchaseOrder": "4500000010",
+          "PurchaseOrderItem": "00010",
+          "QuantityInEntryUnit": 100,
+          "EntryUnit": "EA",
+          "PostingDate": "2026-09-10",
+          "IsReversal": false
+        }
+      ],
+      "Suppliers": [
+        {
+          "Supplier": "SUP-1000",
+          "SupplierName": "Synthetic Components One",
+          "Country": "US",
+          "PurchasingBlock": false
+        },
+        {
+          "Supplier": "SUP-2000",
+          "SupplierName": "Synthetic Components Two",
+          "Country": "US",
+          "PurchasingBlock": false
+        }
+      ],
+      "ToleranceRules": [
+        {
+          "ToleranceRule": "RULE-QUANTITY-1000",
+          "CompanyCode": "1000",
+          "ExceptionType": "QUANTITY_VARIANCE",
+          "PercentageCap": 2,
+          "AbsoluteCap": 2,
+          "Currency": "USD",
+          "EffectiveFrom": "2026-01-01",
+          "EffectiveTo": "2026-12-31"
+        }
+      ]
+    }
+  }
+}

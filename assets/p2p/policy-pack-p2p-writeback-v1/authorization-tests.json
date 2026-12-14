@@ -1,0 +1,541 @@
+{
+  "schemaVersion": "shape.cedar-authorization-intent.v1",
+  "validationMode": "CEDAR_WASM_PARSE_VALIDATE_AUTHORIZE",
+  "evaluator": {
+    "package": "@cedar-policy/cedar-wasm",
+    "version": "4.13.0"
+  },
+  "limitation": "Expected decisions are verified in repository tests by the official Cedar WASM parser, validator, and authorizer. This is policy evidence, not proof that a deployed runtime service invokes or enforces the pack.",
+  "cases": [
+    {
+      "id": "read-supplier-in-scope",
+      "category": "LOW_RISK_READ",
+      "controls": ["active-principal", "same-scope"],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "GetSupplier"
+        },
+        "resource": {
+          "type": "ShapeP2P::Supplier",
+          "id": "supplier-001"
+        },
+        "context": {}
+      },
+      "expectedDecision": "ALLOW",
+      "reason": "An active workload may perform an explicitly listed low-risk read within its scope."
+    },
+    {
+      "id": "read-invoice-cross-scope",
+      "category": "LOW_RISK_READ",
+      "controls": ["cross-scope"],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "GetInvoice"
+        },
+        "resource": {
+          "type": "ShapeP2P::Invoice",
+          "id": "invoice-beta"
+        },
+        "context": {}
+      },
+      "expectedDecision": "DENY",
+      "reason": "The low-risk read permit requires the principal and resource scopes to match."
+    },
+    {
+      "id": "read-invoice-inactive-principal",
+      "category": "LOW_RISK_READ",
+      "controls": ["inactive-principal"],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "inactive-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "GetInvoice"
+        },
+        "resource": {
+          "type": "ShapeP2P::Invoice",
+          "id": "invoice-001"
+        },
+        "context": {}
+      },
+      "expectedDecision": "DENY",
+      "reason": "Low-risk reads require an active principal."
+    },
+    {
+      "id": "write-add-note-approved",
+      "category": "CONTROLLED_WRITE",
+      "controls": [
+        "approved",
+        "approval-id",
+        "action-bound",
+        "resource-bound",
+        "same-scope"
+      ],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "AddInvoiceNote"
+        },
+        "resource": {
+          "type": "ShapeP2P::Invoice",
+          "id": "invoice-001"
+        },
+        "context": {
+          "approval": {
+            "approved": true,
+            "approvalId": "approval-add-note-001",
+            "actionName": "AddInvoiceNote",
+            "resource": {
+              "__entity": {
+                "type": "ShapeP2P::Invoice",
+                "id": "invoice-001"
+              }
+            }
+          }
+        }
+      },
+      "expectedDecision": "ALLOW",
+      "reason": "The write has an affirmative approval bound to the exact action and resource."
+    },
+    {
+      "id": "write-update-exception-approved",
+      "category": "CONTROLLED_WRITE",
+      "controls": [
+        "approved",
+        "approval-id",
+        "action-bound",
+        "resource-bound",
+        "same-scope"
+      ],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "UpdateInvoiceException"
+        },
+        "resource": {
+          "type": "ShapeP2P::Invoice",
+          "id": "invoice-001"
+        },
+        "context": {
+          "approval": {
+            "approved": true,
+            "approvalId": "approval-update-exception-001",
+            "actionName": "UpdateInvoiceException",
+            "resource": {
+              "__entity": {
+                "type": "ShapeP2P::Invoice",
+                "id": "invoice-001"
+              }
+            }
+          }
+        }
+      },
+      "expectedDecision": "ALLOW",
+      "reason": "The write has an affirmative approval bound to the exact action and resource."
+    },
+    {
+      "id": "write-submit-review-approved",
+      "category": "CONTROLLED_WRITE",
+      "controls": [
+        "approved",
+        "approval-id",
+        "action-bound",
+        "resource-bound",
+        "same-scope"
+      ],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "SubmitInvoiceForReview"
+        },
+        "resource": {
+          "type": "ShapeP2P::Invoice",
+          "id": "invoice-001"
+        },
+        "context": {
+          "approval": {
+            "approved": true,
+            "approvalId": "approval-submit-review-001",
+            "actionName": "SubmitInvoiceForReview",
+            "resource": {
+              "__entity": {
+                "type": "ShapeP2P::Invoice",
+                "id": "invoice-001"
+              }
+            }
+          }
+        }
+      },
+      "expectedDecision": "ALLOW",
+      "reason": "The write has an affirmative approval bound to the exact action and resource."
+    },
+    {
+      "id": "write-acknowledge-variance-approved",
+      "category": "CONTROLLED_WRITE",
+      "controls": [
+        "approved",
+        "approval-id",
+        "action-bound",
+        "resource-bound",
+        "same-scope"
+      ],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "AcknowledgeGoodsReceiptVariance"
+        },
+        "resource": {
+          "type": "ShapeP2P::GoodsReceipt",
+          "id": "goods-receipt-001"
+        },
+        "context": {
+          "approval": {
+            "approved": true,
+            "approvalId": "approval-gr-variance-001",
+            "actionName": "AcknowledgeGoodsReceiptVariance",
+            "resource": {
+              "__entity": {
+                "type": "ShapeP2P::GoodsReceipt",
+                "id": "goods-receipt-001"
+              }
+            }
+          }
+        }
+      },
+      "expectedDecision": "ALLOW",
+      "reason": "The write has an affirmative approval bound to the exact action and resource."
+    },
+    {
+      "id": "write-missing-approval",
+      "category": "CONTROLLED_WRITE",
+      "controls": ["missing-approval"],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "AddInvoiceNote"
+        },
+        "resource": {
+          "type": "ShapeP2P::Invoice",
+          "id": "invoice-001"
+        },
+        "context": {}
+      },
+      "expectedDecision": "DENY",
+      "reason": "No controlled-write permit can match without explicit approval context."
+    },
+    {
+      "id": "write-approval-not-granted",
+      "category": "CONTROLLED_WRITE",
+      "controls": ["approval-false"],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "AddInvoiceNote"
+        },
+        "resource": {
+          "type": "ShapeP2P::Invoice",
+          "id": "invoice-001"
+        },
+        "context": {
+          "approval": {
+            "approved": false,
+            "approvalId": "approval-add-note-002",
+            "actionName": "AddInvoiceNote",
+            "resource": {
+              "__entity": {
+                "type": "ShapeP2P::Invoice",
+                "id": "invoice-001"
+              }
+            }
+          }
+        }
+      },
+      "expectedDecision": "DENY",
+      "reason": "The approval must be affirmative."
+    },
+    {
+      "id": "write-blank-approval-id",
+      "category": "CONTROLLED_WRITE",
+      "controls": ["blank-approval-id"],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "AddInvoiceNote"
+        },
+        "resource": {
+          "type": "ShapeP2P::Invoice",
+          "id": "invoice-001"
+        },
+        "context": {
+          "approval": {
+            "approved": true,
+            "approvalId": "",
+            "actionName": "AddInvoiceNote",
+            "resource": {
+              "__entity": {
+                "type": "ShapeP2P::Invoice",
+                "id": "invoice-001"
+              }
+            }
+          }
+        }
+      },
+      "expectedDecision": "DENY",
+      "reason": "An affirmative boolean without a non-empty approval identifier is insufficient."
+    },
+    {
+      "id": "write-approval-for-wrong-action",
+      "category": "CONTROLLED_WRITE",
+      "controls": ["wrong-action"],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "AddInvoiceNote"
+        },
+        "resource": {
+          "type": "ShapeP2P::Invoice",
+          "id": "invoice-001"
+        },
+        "context": {
+          "approval": {
+            "approved": true,
+            "approvalId": "approval-other-action-001",
+            "actionName": "SubmitInvoiceForReview",
+            "resource": {
+              "__entity": {
+                "type": "ShapeP2P::Invoice",
+                "id": "invoice-001"
+              }
+            }
+          }
+        }
+      },
+      "expectedDecision": "DENY",
+      "reason": "Approval for one write action cannot authorize another write action."
+    },
+    {
+      "id": "write-approval-for-wrong-resource",
+      "category": "CONTROLLED_WRITE",
+      "controls": ["wrong-resource"],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "AddInvoiceNote"
+        },
+        "resource": {
+          "type": "ShapeP2P::Invoice",
+          "id": "invoice-001"
+        },
+        "context": {
+          "approval": {
+            "approved": true,
+            "approvalId": "approval-other-resource-001",
+            "actionName": "AddInvoiceNote",
+            "resource": {
+              "__entity": {
+                "type": "ShapeP2P::Invoice",
+                "id": "invoice-002"
+              }
+            }
+          }
+        }
+      },
+      "expectedDecision": "DENY",
+      "reason": "Approval for one invoice cannot authorize a write to another invoice."
+    },
+    {
+      "id": "write-cross-scope",
+      "category": "CONTROLLED_WRITE",
+      "controls": ["cross-scope"],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "AddInvoiceNote"
+        },
+        "resource": {
+          "type": "ShapeP2P::Invoice",
+          "id": "invoice-beta"
+        },
+        "context": {
+          "approval": {
+            "approved": true,
+            "approvalId": "approval-cross-scope-001",
+            "actionName": "AddInvoiceNote",
+            "resource": {
+              "__entity": {
+                "type": "ShapeP2P::Invoice",
+                "id": "invoice-beta"
+              }
+            }
+          }
+        }
+      },
+      "expectedDecision": "DENY",
+      "reason": "Approval does not override the principal-to-resource scope boundary."
+    },
+    {
+      "id": "bank-change-without-approval",
+      "category": "BANK_DETAIL_CHANGE",
+      "controls": ["unconditional-forbid", "missing-approval"],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "ChangeSupplierBankDetails"
+        },
+        "resource": {
+          "type": "ShapeP2P::Supplier",
+          "id": "supplier-001"
+        },
+        "context": {}
+      },
+      "expectedDecision": "DENY",
+      "reason": "Bank-detail changes are forbidden by this pack."
+    },
+    {
+      "id": "bank-change-with-apparent-approval",
+      "category": "BANK_DETAIL_CHANGE",
+      "controls": ["unconditional-forbid", "approved"],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "ReplaceSupplierBankAccount"
+        },
+        "resource": {
+          "type": "ShapeP2P::Supplier",
+          "id": "supplier-001"
+        },
+        "context": {
+          "approval": {
+            "approved": true,
+            "approvalId": "approval-bank-attempt-001",
+            "actionName": "ReplaceSupplierBankAccount",
+            "resource": {
+              "__entity": {
+                "type": "ShapeP2P::Supplier",
+                "id": "supplier-001"
+              }
+            }
+          }
+        }
+      },
+      "expectedDecision": "DENY",
+      "reason": "An approval context cannot override the bank-detail forbid."
+    },
+    {
+      "id": "delete-invoice-without-approval",
+      "category": "DELETE",
+      "controls": ["unconditional-forbid", "missing-approval"],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "DeleteInvoice"
+        },
+        "resource": {
+          "type": "ShapeP2P::Invoice",
+          "id": "invoice-001"
+        },
+        "context": {}
+      },
+      "expectedDecision": "DENY",
+      "reason": "Delete actions are forbidden by this pack."
+    },
+    {
+      "id": "delete-invoice-with-apparent-approval",
+      "category": "DELETE",
+      "controls": ["unconditional-forbid", "approved"],
+      "request": {
+        "principal": {
+          "type": "ShapeP2P::Workload",
+          "id": "active-p2p-agent"
+        },
+        "action": {
+          "type": "ShapeP2P::Action",
+          "id": "DeleteInvoice"
+        },
+        "resource": {
+          "type": "ShapeP2P::Invoice",
+          "id": "invoice-001"
+        },
+        "context": {
+          "approval": {
+            "approved": true,
+            "approvalId": "approval-delete-attempt-001",
+            "actionName": "DeleteInvoice",
+            "resource": {
+              "__entity": {
+                "type": "ShapeP2P::Invoice",
+                "id": "invoice-001"
+              }
+            }
+          }
+        }
+      },
+      "expectedDecision": "DENY",
+      "reason": "An approval context cannot override the delete-action forbid."
+    }
+  ]
+}

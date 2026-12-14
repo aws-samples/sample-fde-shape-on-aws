@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-shape.dev/contracts/shape.proof-attestation.v1.json",
+  "title": "SHAPE proof attestation",
+  "description": "A partner-safe summary of explicit customer-local checks. It contains digests and outcomes, never raw prompts, traces, cases, endpoints, or customer identifiers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "attestationId",
+    "assetRef",
+    "planId",
+    "manifestRef",
+    "podAlias",
+    "engagementRef",
+    "assessedAt",
+    "result",
+    "eligibleForPartnerEvidence",
+    "checks",
+    "integrity",
+    "evidenceBoundary"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "description": "[PARTNER-SAFE] Contract discriminator.",
+      "const": "shape.proof-attestation.v1"
+    },
+    "attestationId": {
+      "description": "[PARTNER-SAFE] Deterministic UUIDv5 of the canonical sanitized attestation body.",
+      "$ref": "#/$defs/uuidV5"
+    },
+    "assetRef": {
+      "description": "[PARTNER-SAFE] Exact reusable asset version assessed.",
+      "$ref": "#/$defs/assetRef"
+    },
+    "planId": {
+      "description": "[PARTNER-SAFE] Deterministic UUIDv5 of the customer-local activation plan; it carries no customer identity.",
+      "$ref": "#/$defs/uuidV5"
+    },
+    "manifestRef": {
+      "description": "[PARTNER-SAFE] Digest of the customer-local activation manifest, not its content or location.",
+      "$ref": "#/$defs/digest"
+    },
+    "podAlias": {
+      "description": "[PARTNER-CONFIDENTIAL] Partner pod alias.",
+      "$ref": "#/$defs/alias"
+    },
+    "engagementRef": {
+      "description": "[PARTNER-CONFIDENTIAL] Partner-generated opaque engagement reference that must not encode a customer name or account.",
+      "type": "string",
+      "pattern": "^eng-[a-z0-9]{8,32}$"
+    },
+    "assessedAt": {
+      "description": "[PARTNER-SAFE] Wall-clock time when the explicit checks were assembled.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "result": {
+      "description": "[PARTNER-SAFE] Overall factual proof result.",
+      "enum": ["PROVEN", "NOT_PROVEN", "INELIGIBLE"]
+    },
+    "eligibleForPartnerEvidence": {
+      "description": "[PARTNER-SAFE] Whether this sanitized attestation may contribute to partner aggregate evidence.",
+      "type": "boolean"
+    },
+    "checks": {
+      "description": "[PARTNER-SAFE] Sanitized check outcomes with evidence represented only by digests.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "checkId",
+          "checkType",
+          "required",
+          "outcome",
+          "evidenceRef"
+        ],
+        "properties": {
+          "checkId": {
+            "description": "[PARTNER-SAFE] Generalized check alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "checkType": {
+            "description": "[PARTNER-SAFE] General check category.",
+            "enum": [
+              "EVALUATION",
+              "POLICY",
+              "DOMAIN",
+              "SKILL",
+              "MCP",
+              "HARNESS",
+              "OTHER"
+            ]
+          },
+          "required": {
+            "description": "[PARTNER-SAFE] Whether this check gates the overall result.",
+            "type": "boolean"
+          },
+          "outcome": {
+            "description": "[PARTNER-SAFE] Factual check outcome.",
+            "enum": ["PASS", "FAIL", "NOT_RUN"]
+          },
+          "metricAlias": {
+            "description": "[PARTNER-SAFE] General metric alias, when a numeric score exists.",
+            "$ref": "#/$defs/alias"
+          },
+          "observedValue": {
+            "description": "[PARTNER-SAFE] Numeric result without raw evaluation content.",
+            "type": "number"
+          },
+          "threshold": {
+            "description": "[PARTNER-SAFE] Numeric gate applied to the result.",
+            "type": "number"
+          },
+          "evidenceRef": {
+            "description": "[PARTNER-SAFE] Digest of customer-local evidence; never a path, URL, ARN, trace, or prompt.",
+            "$ref": "#/$defs/digest"
+          }
+        }
+      }
+    },
+    "integrity": {
+      "description": "[PARTNER-SAFE] Whether any activated source used an explicit digest override.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overrideUsed"],
+      "properties": {
+        "overrideUsed": {
+          "description": "[PARTNER-SAFE] True makes the attestation ineligible and prevents PROVEN.",
+          "type": "boolean"
+        }
+      }
+    },
+    "evidenceBoundary": {
+      "description": "[PARTNER-SAFE] Machine-enforced statement that no customer material is present.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rawEvidenceIncluded",
+        "customerIdentifiersIncluded",
+        "promptsIncluded",
+        "tracesIncluded"
+      ],
+      "properties": {
+        "rawEvidenceIncluded": {
+          "description": "[PARTNER-SAFE] Must remain false.",
+          "const": false
+        },
+        "customerIdentifiersIncluded": {
+          "description": "[PARTNER-SAFE] Must remain false.",
+          "const": false
+        },
+        "promptsIncluded": {
+          "description": "[PARTNER-SAFE] Must remain false.",
+          "const": false
+        },
+        "tracesIncluded": {
+          "description": "[PARTNER-SAFE] Must remain false.",
+          "const": false
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "integrity": {
+            "description": "[PARTNER-SAFE] Conditional inspection of source-integrity status.",
+            "type": "object",
+            "properties": {
+              "overrideUsed": {
+                "description": "[PARTNER-SAFE] Conditional check for an explicit digest override.",
+                "const": true
+              }
+            },
+            "required": ["overrideUsed"]
+          }
+        },
+        "required": ["integrity"]
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "description": "[PARTNER-SAFE] An overridden activation cannot be reported as proven.",
+            "enum": ["NOT_PROVEN", "INELIGIBLE"]
+          },
+          "eligibleForPartnerEvidence": {
+            "description": "[PARTNER-SAFE] An overridden activation is not eligible for partner aggregate evidence.",
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "description": "[PARTNER-SAFE] Conditional check for a proven attestation.",
+            "const": "PROVEN"
+          }
+        },
+        "required": ["result"]
+      },
+      "then": {
+        "properties": {
+          "eligibleForPartnerEvidence": {
+            "description": "[PARTNER-SAFE] A proven sanitized attestation is eligible for partner aggregate evidence.",
+            "const": true
+          },
+          "integrity": {
+            "description": "[PARTNER-SAFE] Integrity condition required for a proven attestation.",
+            "type": "object",
+            "properties": {
+              "overrideUsed": {
+                "description": "[PARTNER-SAFE] A proven attestation cannot use a digest override.",
+                "const": false
+              }
+            }
+          },
+          "checks": {
+            "description": "[PARTNER-SAFE] Required checks must pass for a proven attestation.",
+            "type": "array",
+            "items": {
+              "if": {
+                "type": "object",
+                "properties": {
+                  "required": {
+                    "description": "[PARTNER-SAFE] Conditional check for a gating proof check.",
+                    "const": true
+                  }
+                },
+                "required": ["required"]
+              },
+              "then": {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "description": "[PARTNER-SAFE] A required proof check must pass for a proven attestation.",
+                    "const": "PASS"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "uuidV5": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^(?!.*[0-9]{12})[a-z][a-z0-9-]{2,63}$"
+    },
+    "assetRef": {
+      "type": "string",
+      "pattern": "^(?!.*[0-9]{12})[a-z][a-z0-9.-]{1,126}[a-z0-9]@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$",
+      "maxLength": 160
+    }
+  }
+}

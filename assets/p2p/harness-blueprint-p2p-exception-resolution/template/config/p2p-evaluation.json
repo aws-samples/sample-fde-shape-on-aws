@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "shape.p2p-agentcore-evaluation-binding.v1",
+  "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+  "manifestPath": "evaluations/p2p/manifest.json",
+  "customerOverlayPath": "evaluations/customer-overlay/cases.json",
+  "registration": "OPERATOR_REQUIRED",
+  "execution": "OPERATOR_REQUIRED",
+  "publishCustomerCases": false,
+  "publishCustomerTraces": false
+}

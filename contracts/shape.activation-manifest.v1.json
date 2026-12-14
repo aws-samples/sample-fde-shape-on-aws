@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-shape.dev/contracts/shape.activation-manifest.v1.json",
+  "title": "SHAPE activation manifest",
+  "description": "An append-only customer-local record of exact partner assets placed into a customer repository and their current local state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "manifestRevision", "entries"],
+  "properties": {
+    "schemaVersion": {
+      "description": "[CUSTOMER-LOCAL] Contract discriminator.",
+      "const": "shape.activation-manifest.v1"
+    },
+    "manifestRevision": {
+      "description": "[CUSTOMER-LOCAL] Monotonically increasing append revision.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "entries": {
+      "description": "[CUSTOMER-LOCAL] Append-only activation records in ascending sequence order.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sequence",
+          "assetRef",
+          "recipeRef",
+          "sourceDigest",
+          "currentDigest",
+          "targetPaths",
+          "planId",
+          "activatedAt",
+          "actorAlias",
+          "state",
+          "digestVerification",
+          "provenance"
+        ],
+        "properties": {
+          "sequence": {
+            "description": "[CUSTOMER-LOCAL] Monotonically increasing entry sequence.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "assetRef": {
+            "description": "[PARTNER-ASSET-REFERENCE] Exact reusable asset version activated.",
+            "$ref": "#/$defs/assetRef"
+          },
+          "recipeRef": {
+            "description": "[PARTNER-ASSET-REFERENCE] Exact recipe version used for placement.",
+            "$ref": "#/$defs/recipeRef"
+          },
+          "sourceDigest": {
+            "description": "[PARTNER-ASSET-REFERENCE] Expected SHA-256 digest from the asset envelope.",
+            "$ref": "#/$defs/digest"
+          },
+          "currentDigest": {
+            "description": "[CUSTOMER-LOCAL] SHA-256 digest of the activated local content at the time of this entry.",
+            "$ref": "#/$defs/digest"
+          },
+          "targetPaths": {
+            "description": "[CUSTOMER-LOCAL] Relative customer-repository paths affected by activation.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/relativePath"
+            }
+          },
+          "planId": {
+            "description": "[CUSTOMER-LOCAL] Deterministic UUIDv5 of the activation plan.",
+            "$ref": "#/$defs/uuidV5"
+          },
+          "activatedAt": {
+            "description": "[CUSTOMER-LOCAL] Wall-clock activation time. This field is not part of canonical plan generation.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "actorAlias": {
+            "description": "[CUSTOMER-LOCAL] Role alias that invoked activation; never a principal ARN or person identifier.",
+            "$ref": "#/$defs/alias"
+          },
+          "state": {
+            "description": "[CUSTOMER-LOCAL] Current relationship between activated content, customer edits, and upstream versions.",
+            "enum": [
+              "UNCHANGED",
+              "CUSTOMER_MODIFIED",
+              "UPSTREAM_AVAILABLE",
+              "CONFLICT_STAGED"
+            ]
+          },
+          "digestVerification": {
+            "description": "[CUSTOMER-LOCAL] Integrity result. Overrides are explicit, local, and ineligible for proven status.",
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["status"],
+                "properties": {
+                  "status": {
+                    "description": "[CUSTOMER-LOCAL] The source artifact matched its expected digest.",
+                    "const": "VERIFIED"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "status",
+                  "observedDigest",
+                  "reason",
+                  "actorAcknowledged"
+                ],
+                "properties": {
+                  "status": {
+                    "description": "[CUSTOMER-LOCAL] The operator explicitly accepted a digest mismatch.",
+                    "const": "OVERRIDDEN"
+                  },
+                  "observedDigest": {
+                    "description": "[CUSTOMER-LOCAL] Actual digest observed before the override.",
+                    "$ref": "#/$defs/digest"
+                  },
+                  "reason": {
+                    "description": "[CUSTOMER-LOCAL] Operator rationale without credentials or external identifiers.",
+                    "$ref": "#/$defs/safeText"
+                  },
+                  "actorAcknowledged": {
+                    "description": "[CUSTOMER-LOCAL] Explicit acknowledgement required for an override.",
+                    "const": true
+                  }
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "description": "[CUSTOMER-LOCAL] Local linkage from the activated files to the reusable source and plan.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["origin", "originAssetRef", "appliedPlanId"],
+            "properties": {
+              "origin": {
+                "description": "[CUSTOMER-LOCAL] Declares that the reusable origin is a partner asset, not customer source.",
+                "const": "PARTNER_ASSET"
+              },
+              "originAssetRef": {
+                "description": "[PARTNER-ASSET-REFERENCE] Exact reusable origin asset.",
+                "$ref": "#/$defs/assetRef"
+              },
+              "appliedPlanId": {
+                "description": "[CUSTOMER-LOCAL] Deterministic activation plan that produced the local placement.",
+                "$ref": "#/$defs/uuidV5"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "uuidV5": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^(?!.*[0-9]{12})[a-z][a-z0-9-]{2,63}$"
+    },
+    "assetRef": {
+      "type": "string",
+      "pattern": "^(?!.*[0-9]{12})[a-z][a-z0-9.-]{1,126}[a-z0-9]@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$",
+      "maxLength": 160
+    },
+    "recipeRef": {
+      "type": "string",
+      "pattern": "^recipe\\.[a-z0-9](?:[a-z0-9.-]{0,124}[a-z0-9])?@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "maxLength": 160
+    },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "safeText": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300,
+      "pattern": "^(?!.*arn:)(?!.*(?:https?|s3|ssh|git\\+https)://)(?!.*\\b[0-9]{12}\\b)(?!.*(?:AKIA|ASIA)[A-Z0-9]{16})(?!.*(?:password|secret(?:[-_ ]?key)?|access[-_ ]?key)\\s*[:=]).+$"
+    }
+  }
+}

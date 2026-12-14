@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "shape.asset.v1",
+  "kind": "DOMAIN_PACK",
+  "recordType": "CUSTOM",
+  "name": "p2p-v1",
+  "displayName": "Customer-Independent P2P Domain Pack",
+  "version": "1.0.1",
+  "owner": {
+    "primary": "domain-modeling",
+    "secondary": "delivery-engineering"
+  },
+  "tier": "COMMUNITY",
+  "description": "Provides a reusable procure-to-pay vocabulary, SHACL constraints, synthetic fixtures, and retrieval checks for consistent supplier invoice exception reasoning.",
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-14",
+      "change": "Added the non-production notice and updated exact sample recipe and dependency references.",
+      "authorAlias": "domain-modeling"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-09-21",
+      "change": "Introduced the reusable P2P ontology, shapes, and synthetic fixtures.",
+      "authorAlias": "domain-modeling"
+    }
+  ],
+  "source": {
+    "license": "MIT-0",
+    "provenance": "ORIGINAL"
+  },
+  "applicability": {
+    "useCaseFamilies": ["procure-to-pay"],
+    "businessTasks": [
+      "invoice-exception-resolution",
+      "three-way-match",
+      "tolerance-evaluation"
+    ],
+    "compatibleTargets": [
+      "agentcore-harness",
+      "rdf-knowledge-layer",
+      "shacl-validation"
+    ],
+    "prerequisites": [
+      "Customer-local mappings from authoritative business fields to the reusable vocabulary",
+      "Customer-approved units, currencies, and tolerance semantics"
+    ],
+    "incompatibleWhen": [
+      "The use case cannot map authoritative records to the declared P2P concepts",
+      "Required comparisons use ungoverned unit or currency conversions"
+    ]
+  },
+  "dependencies": [],
+  "activationRecipeRefs": [
+    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
+    "recipe.p2p-exception-resolution.extend@1.0.1",
+    "recipe.p2p-exception-resolution.adapt@1.0.1"
+  ],
+  "proof": {
+    "enforcement": "DOCUMENTED",
+    "knownLimitations": [
+      "Quantity tolerance is expressed in source line-item units; unit conversion is outside this version.",
+      "Only positive invoiced-over-ordered quantity variance is constrained.",
+      "Currency, price, tax, duplicate-invoice, and partial-receipt rules are outside this version."
+    ]
+  },
+  "dataBoundary": {
+    "customerDataIncluded": false,
+    "customerIdentifiersIncluded": false,
+    "sanitizedForReuse": true
+  },
+  "lineage": {
+    "derivedFrom": [],
+    "replaces": ["domain-pack.p2p-v1@1.0.0"],
+    "supersededBy": []
+  },
+  "classification": {
+    "pathway": "GROUND"
+  },
+  "publicationState": "PUBLISHED"
+}

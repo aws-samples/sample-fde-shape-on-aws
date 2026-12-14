@@ -1,0 +1,6 @@
+@prefix ex: <https://project-shape.dev/fixtures/p2p/invalid/missing-supplier#> .
+@prefix p2p: <https://project-shape.dev/ontology/p2p/v1#> .
+
+ex:invoice
+    a p2p:Invoice ;
+    p2p:documentReference "INVOICE-MISSING-SUPPLIER" .

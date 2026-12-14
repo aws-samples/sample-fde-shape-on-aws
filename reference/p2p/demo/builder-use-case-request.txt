@@ -1,0 +1,5 @@
+Help me extend this customer's existing AgentCore-based procure-to-pay agent so it can triage SAP invoice quantity and price exceptions.
+
+Find reusable partner assets for domain reasoning, SAP OData tools, evaluation, policy, and a deployable harness blueprint. Customer data, credentials, endpoints, prompts, traces, and local changes must stay in this repository.
+
+Show me the candidate assets, exact versions, why each one matches, prerequisites, and known limits. Do not select or fetch anything until I approve the exact selection. After selection, SHAPE may verify and fetch the approved immutable artifacts into private staging so it can prepare a dry-run plan. Do not modify the customer repository, deploy, or publish anything until I separately approve the exact activation plan.

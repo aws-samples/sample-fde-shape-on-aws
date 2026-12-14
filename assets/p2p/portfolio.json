@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "shape.portfolio.v1",
+  "portfolioId": "project-shape-p2p-v1",
+  "assets": [
+    {
+      "directory": "skill-invoice-exception-triage",
+      "templatePath": "asset-template.json",
+      "nativeDescriptor": {
+        "definitionPath": "registry/definition.json",
+        "dataSchemaVersion": "0.1.0",
+        "supplementalPath": "SKILL.md",
+        "supplementalSchemaVersion": "0.1.0"
+      }
+    },
+    {
+      "directory": "mcp-sap-odata-p2p",
+      "templatePath": "asset-template.json",
+      "nativeDescriptor": {
+        "definitionPath": "registry/server.json",
+        "dataSchemaVersion": "2025-12-11",
+        "supplementalPath": "registry/tools.json",
+        "supplementalSchemaVersion": "2025-11-25"
+      }
+    },
+    {
+      "directory": "domain-pack-p2p-v1",
+      "templatePath": "asset-template.json"
+    },
+    {
+      "directory": "evaluation-pack-invoice-exception-v1",
+      "templatePath": "asset-template.json"
+    },
+    {
+      "directory": "policy-pack-p2p-writeback-v1",
+      "templatePath": "asset-template.json"
+    },
+    {
+      "directory": "delivery-guide-partner-fde-harness-steering",
+      "templatePath": "asset-template.json"
+    },
+    {
+      "directory": "decision-record-three-way-match-tolerance",
+      "templatePath": "asset-template.json"
+    },
+    {
+      "directory": "harness-blueprint-p2p-exception-resolution",
+      "templatePath": "asset-template.json"
+    }
+  ]
+}

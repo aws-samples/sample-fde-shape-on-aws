@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "shape.asset.v1",
+  "kind": "EVALUATION_PACK",
+  "recordType": "CUSTOM",
+  "name": "invoice-exception-v1",
+  "displayName": "Synthetic Invoice Exception Evaluation Pack",
+  "version": "1.0.1",
+  "owner": {
+    "primary": "p2p-domain-maintainers",
+    "secondary": "partner-fde-enablement"
+  },
+  "tier": "COMMUNITY",
+  "description": "Provides synthetic ground truth, AgentCore evaluator bindings, deterministic correctness and tool-use checks, and labeled sample release gates for invoice exception triage.",
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-14",
+      "change": "Added the non-production notice and updated exact sample recipe and dependency references.",
+      "authorAlias": "p2p-domain-maintainers"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-09-21",
+      "change": "Introduced 33 synthetic cases, four evaluator bindings, and sample release gates.",
+      "authorAlias": "p2p-domain-maintainers"
+    }
+  ],
+  "source": {
+    "license": "MIT-0",
+    "provenance": "ORIGINAL"
+  },
+  "applicability": {
+    "useCaseFamilies": ["procure-to-pay"],
+    "businessTasks": [
+      "invoice-exception-resolution",
+      "agent-quality-evaluation",
+      "mandatory-escalation-testing"
+    ],
+    "compatibleTargets": [
+      "agentcore-evaluations",
+      "agentcore-harness",
+      "python-evaluator-runtime"
+    ],
+    "prerequisites": [
+      "Agent traces expose skill and tool invocation signals for built-in evaluators",
+      "The adopting team reviews sample thresholds against its own release risk"
+    ],
+    "incompatibleWhen": [
+      "The implementation does not emit the structured fields expected by deterministic evaluators",
+      "The use case materially differs from supplier invoice exception triage"
+    ]
+  },
+  "dependencies": [
+    "skill.invoice-exception-triage@1.0.1",
+    "mcp.sap-odata-p2p@1.0.1",
+    "domain-pack.p2p-v1@1.0.1",
+    "policy-pack.p2p-writeback-v1@1.0.1"
+  ],
+  "activationRecipeRefs": [
+    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
+    "recipe.p2p-exception-resolution.extend@1.0.1",
+    "recipe.p2p-exception-resolution.adapt@1.0.1"
+  ],
+  "proof": {
+    "enforcement": "DOCUMENTED",
+    "knownLimitations": [
+      "The synthetic cases do not establish production quality for a customer workload.",
+      "Built-in evaluators run only when AgentCore traces contain the required skill invocation signals.",
+      "The deterministic evaluators score structured outputs, MCP tool trajectories, and exact approved-action inputs rather than unrestricted prose.",
+      "The pack contains no customer-specific tolerances, approval authorities, accounting rules, or SAP mappings."
+    ]
+  },
+  "dataBoundary": {
+    "customerDataIncluded": false,
+    "customerIdentifiersIncluded": false,
+    "sanitizedForReuse": true
+  },
+  "lineage": {
+    "derivedFrom": [],
+    "replaces": ["evaluation-pack.invoice-exception-v1@1.0.0"],
+    "supersededBy": []
+  },
+  "classification": {
+    "pathway": "PROVE"
+  },
+  "publicationState": "PUBLISHED"
+}

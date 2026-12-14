@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "shape.asset.v1",
+  "kind": "DELIVERY_GUIDE",
+  "recordType": "CUSTOM",
+  "name": "partner-fde-harness-steering",
+  "displayName": "Partner FDE Harness Steering",
+  "version": "1.0.1",
+  "owner": {
+    "primary": "partner-fde-enablement",
+    "secondary": "agent-platform-maintainers"
+  },
+  "tier": "COMMUNITY",
+  "description": "Guides customer-estate-first agent delivery through exact asset selection, reviewed extension, native execution, local proof, provenance, and customer-safe generalization.",
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-14",
+      "change": "Updated exact sample recipe and dependency references.",
+      "authorAlias": "partner-fde-enablement"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-09-21",
+      "change": "Introduced reusable delivery steering for partner FDE engagements.",
+      "authorAlias": "partner-fde-enablement"
+    }
+  ],
+  "source": {
+    "license": "MIT-0",
+    "provenance": "ORIGINAL"
+  },
+  "applicability": {
+    "useCaseFamilies": ["agent-delivery", "procure-to-pay"],
+    "businessTasks": [
+      "customer-estate-assessment",
+      "harness-integration",
+      "reusable-asset-activation"
+    ],
+    "compatibleTargets": [
+      "agentcore-harness",
+      "coding-agent-workspace",
+      "strands-runtime"
+    ],
+    "prerequisites": [
+      "Authorized access to the scoped customer repository and relevant deployed state",
+      "An approved catalog and artifact retrieval path",
+      "A human FDE accountable for asset selection and architectural decisions"
+    ],
+    "incompatibleWhen": [
+      "The engagement requires unreviewed replacement of the customer platform",
+      "Customer material cannot remain inside the customer boundary",
+      "No accountable human can approve high-impact delivery decisions"
+    ]
+  },
+  "dependencies": [],
+  "activationRecipeRefs": [
+    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
+    "recipe.p2p-exception-resolution.extend@1.0.1",
+    "recipe.p2p-exception-resolution.adapt@1.0.1"
+  ],
+  "proof": {
+    "enforcement": "DOCUMENTED",
+    "knownLimitations": [
+      "The guide does not discover a complete customer estate or replace architecture, security, legal, or operational review.",
+      "The guide does not grant deployment, publication, data-transfer, or financial-action authority.",
+      "Project-specific commands and controls must be supplied by the customer-owned implementation."
+    ]
+  },
+  "dataBoundary": {
+    "customerDataIncluded": false,
+    "customerIdentifiersIncluded": false,
+    "sanitizedForReuse": true
+  },
+  "lineage": {
+    "derivedFrom": [],
+    "replaces": ["delivery-guide.partner-fde-harness-steering@1.0.0"],
+    "supersededBy": []
+  },
+  "classification": {
+    "pathway": "ORCHESTRATE"
+  },
+  "publicationState": "PUBLISHED"
+}

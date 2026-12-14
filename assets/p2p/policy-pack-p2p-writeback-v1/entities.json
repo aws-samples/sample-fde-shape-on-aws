@@ -1,0 +1,115 @@
+[
+  {
+    "uid": {
+      "type": "ShapeP2P::Workload",
+      "id": "active-p2p-agent"
+    },
+    "attrs": {
+      "active": true,
+      "scope": "scope-alpha",
+      "subjectAlias": "active-p2p-agent"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "ShapeP2P::Workload",
+      "id": "inactive-p2p-agent"
+    },
+    "attrs": {
+      "active": false,
+      "scope": "scope-alpha",
+      "subjectAlias": "inactive-p2p-agent"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "ShapeP2P::Workload",
+      "id": "other-scope-agent"
+    },
+    "attrs": {
+      "active": true,
+      "scope": "scope-beta",
+      "subjectAlias": "other-scope-agent"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "ShapeP2P::P2PAccount",
+      "id": "account-alpha"
+    },
+    "attrs": {
+      "recordAlias": "account-alpha",
+      "scope": "scope-alpha"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "ShapeP2P::Supplier",
+      "id": "supplier-001"
+    },
+    "attrs": {
+      "recordAlias": "supplier-001",
+      "scope": "scope-alpha"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "ShapeP2P::Invoice",
+      "id": "invoice-001"
+    },
+    "attrs": {
+      "recordAlias": "invoice-001",
+      "scope": "scope-alpha"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "ShapeP2P::Invoice",
+      "id": "invoice-002"
+    },
+    "attrs": {
+      "recordAlias": "invoice-002",
+      "scope": "scope-alpha"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "ShapeP2P::Invoice",
+      "id": "invoice-beta"
+    },
+    "attrs": {
+      "recordAlias": "invoice-beta",
+      "scope": "scope-beta"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "ShapeP2P::PurchaseOrder",
+      "id": "purchase-order-001"
+    },
+    "attrs": {
+      "recordAlias": "purchase-order-001",
+      "scope": "scope-alpha"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "ShapeP2P::GoodsReceipt",
+      "id": "goods-receipt-001"
+    },
+    "attrs": {
+      "recordAlias": "goods-receipt-001",
+      "scope": "scope-alpha"
+    },
+    "parents": []
+  }
+]

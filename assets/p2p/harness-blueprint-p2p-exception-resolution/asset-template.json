@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "shape.asset.v1",
+  "kind": "HARNESS_BLUEPRINT",
+  "recordType": "CUSTOM",
+  "name": "p2p-exception-resolution",
+  "displayName": "P2P Exception Resolution Harness Blueprint",
+  "version": "1.0.1",
+  "owner": {
+    "primary": "agent-platform-maintainers",
+    "secondary": "partner-fde-enablement"
+  },
+  "tier": "COMMUNITY",
+  "description": "Provides a customer-independent AgentCore CLI project template and bootstrap, extend, and adapt recipes for policy-bounded supplier-invoice exception resolution.",
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-14",
+      "change": "Added the non-production notice and updated exact sample recipe and dependency references.",
+      "authorAlias": "agent-platform-maintainers"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-09-21",
+      "change": "Introduced the AgentCore CLI-native project template and three customer-safe activation recipes.",
+      "authorAlias": "agent-platform-maintainers"
+    }
+  ],
+  "source": {
+    "license": "MIT-0",
+    "provenance": "ORIGINAL"
+  },
+  "applicability": {
+    "useCaseFamilies": ["procure-to-pay"],
+    "businessTasks": [
+      "invoice-exception-resolution",
+      "supplier-invoice-triage",
+      "controlled-erp-writeback"
+    ],
+    "compatibleTargets": [
+      "agentcore-project",
+      "agentcore-harness",
+      "strands-runtime"
+    ],
+    "prerequisites": [
+      "A customer-owned repository and accountable operator",
+      "Authorized access to the required invoice evidence",
+      "Customer-local model, integration, identity, network, and approval configuration"
+    ],
+    "incompatibleWhen": [
+      "The delivery requires unreviewed replacement of existing customer controls",
+      "The integration cannot fail closed before financial write operations",
+      "No operator can review staged conflicts or native deployment and evaluation operations"
+    ]
+  },
+  "dependencies": [
+    "skill.invoice-exception-triage@1.0.1",
+    "mcp.sap-odata-p2p@1.0.1",
+    "domain-pack.p2p-v1@1.0.1",
+    "evaluation-pack.invoice-exception-v1@1.0.1",
+    "policy-pack.p2p-writeback-v1@1.0.1",
+    "delivery-guide.partner-fde-harness-steering@1.0.1",
+    "decision-record.three-way-match-tolerance@1.0.1"
+  ],
+  "activationRecipeRefs": [
+    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
+    "recipe.p2p-exception-resolution.extend@1.0.1",
+    "recipe.p2p-exception-resolution.adapt@1.0.1"
+  ],
+  "proof": {
+    "baselineEvaluation": "evaluation-pack.invoice-exception-v1@1.0.1",
+    "enforcement": "GATED",
+    "knownLimitations": [
+      "The template does not choose customer model, identity, network, endpoint, credential, or release configuration.",
+      "The synthetic evaluation pack does not establish production quality for a customer workload.",
+      "Native AgentCore validation, packaging, deployment, and evaluation remain operator-controlled handoffs."
+    ]
+  },
+  "dataBoundary": {
+    "customerDataIncluded": false,
+    "customerIdentifiersIncluded": false,
+    "sanitizedForReuse": true
+  },
+  "lineage": {
+    "derivedFrom": [],
+    "replaces": ["harness-blueprint.p2p-exception-resolution@1.0.0"],
+    "supersededBy": []
+  },
+  "classification": {
+    "pathway": "ORCHESTRATE"
+  },
+  "publicationState": "PUBLISHED"
+}

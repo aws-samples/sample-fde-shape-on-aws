@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sap-odata-p2p": {
+      "command": "node",
+      "args": ["dist/server.js"]
+    }
+  }
+}

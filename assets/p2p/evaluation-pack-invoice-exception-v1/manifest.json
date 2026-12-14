@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "shape.evaluation-pack-manifest.v1",
+  "assetId": "evaluation-pack.invoice-exception-v1",
+  "displayName": "Synthetic Invoice Exception Evaluation Pack",
+  "version": "1.0.1",
+  "kind": "EVALUATION_PACK",
+  "recordType": "CUSTOM",
+  "description": "Provides synthetic ground truth, evaluator bindings, deterministic correctness and tool-use checks, and reference release gates for supplier invoice exception triage.",
+  "ownerRoles": [
+    "p2p-domain-maintainers",
+    "partner-fde-enablement"
+  ],
+  "classification": "SYNTHETIC",
+  "customerIndependent": true,
+  "customerDataIncluded": false,
+  "customerIdentifiersIncluded": false,
+  "dataset": {
+    "path": "cases/invoice-exception-cases.jsonl",
+    "format": "JSON_LINES",
+    "declaredCaseCount": 33,
+    "minimumCaseCount": 30,
+    "minimumMandatoryEscalationCases": 5
+  },
+  "evaluatorDefinitions": "evaluators.json",
+  "evaluatorAliases": {
+    "skill_selection": {
+      "type": "BUILTIN",
+      "preferredEvaluatorId": "Builtin.SkillSelectionAccuracy",
+      "binding": "WHEN_SUPPORTED",
+      "unsupportedBehavior": "REPORT_UNAVAILABLE_DO_NOT_SUBSTITUTE"
+    },
+    "instruction_following": {
+      "type": "BUILTIN",
+      "preferredEvaluatorId": "Builtin.SkillInstructionFollowing",
+      "binding": "WHEN_SUPPORTED",
+      "unsupportedBehavior": "REPORT_UNAVAILABLE_DO_NOT_SUBSTITUTE"
+    },
+    "correctness": {
+      "type": "CUSTOM_CODE",
+      "entrypoint": "src/evaluators/correctness.py",
+      "deterministic": true,
+      "requiresModelCall": false
+    },
+    "trajectory_tool_use": {
+      "type": "CUSTOM_CODE",
+      "entrypoint": "src/evaluators/trajectory.py",
+      "deterministic": true,
+      "requiresModelCall": false
+    }
+  },
+  "releaseGate": "gate.json",
+  "compatibility": {
+    "python": ">=3.12",
+    "agentcoreEvaluation": "The two built-in skill evaluators are TOOL_CALL evaluators and require detectable skill invocation signals; custom code evaluators must be registered explicitly.",
+    "execution": "Custom evaluator CLIs accept a JSON envelope from a file or standard input."
+  },
+  "knownLimitations": [
+    "The cases exercise a synthetic contract and do not establish production quality for a customer workload.",
+    "Built-in skill evaluators produce results only when the target AgentCore traces contain detectable skill invocations.",
+    "The deterministic evaluators score structured outputs, MCP tool trajectories, and exact approved-action inputs; they do not judge free-form prose.",
+    "The pack does not contain customer-specific tolerances, approval authorities, accounting rules, or SAP mappings."
+  ]
+}
