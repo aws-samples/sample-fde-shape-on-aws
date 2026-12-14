@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "shape.retrieval-baseline.v1",
+  "dataset": "fixtures/valid.ttl",
+  "description": "Ten deterministic entity-retrieval checks over the customer-independent synthetic P2P fixture.",
+  "queries": [
+    {
+      "id": "suppliers",
+      "question": "Which suppliers are represented?",
+      "sparql": "PREFIX p2p: <https://project-shape.dev/ontology/p2p/v1#>\nSELECT DISTINCT ?entity WHERE { ?entity a p2p:Supplier . } ORDER BY ?entity",
+      "expectedEntitySet": [
+        "https://project-shape.dev/fixtures/p2p/valid#supplier-001"
+      ]
+    },
+    {
+      "id": "invoices",
+      "question": "Which invoices are represented?",
+      "sparql": "PREFIX p2p: <https://project-shape.dev/ontology/p2p/v1#>\nSELECT DISTINCT ?entity WHERE { ?entity a p2p:Invoice . } ORDER BY ?entity",
+      "expectedEntitySet": [
+        "https://project-shape.dev/fixtures/p2p/valid#invoice-001"
+      ]
+    },
+    {
+      "id": "purchase-orders",
+      "question": "Which purchase orders are represented?",
+      "sparql": "PREFIX p2p: <https://project-shape.dev/ontology/p2p/v1#>\nSELECT DISTINCT ?entity WHERE { ?entity a p2p:PurchaseOrder . } ORDER BY ?entity",
+      "expectedEntitySet": [
+        "https://project-shape.dev/fixtures/p2p/valid#po-001"
+      ]
+    },
+    {
+      "id": "goods-receipts",
+      "question": "Which goods receipts are represented?",
+      "sparql": "PREFIX p2p: <https://project-shape.dev/ontology/p2p/v1#>\nSELECT DISTINCT ?entity WHERE { ?entity a p2p:GoodsReceipt . } ORDER BY ?entity",
+      "expectedEntitySet": [
+        "https://project-shape.dev/fixtures/p2p/valid#receipt-001"
+      ]
+    },
+    {
+      "id": "line-items",
+      "question": "Which invoice and purchase-order line items are represented?",
+      "sparql": "PREFIX p2p: <https://project-shape.dev/ontology/p2p/v1#>\nSELECT DISTINCT ?entity WHERE { VALUES ?type { p2p:InvoiceLineItem p2p:PurchaseOrderLineItem } ?entity a ?type . } ORDER BY ?entity",
+      "expectedEntitySet": [
+        "https://project-shape.dev/fixtures/p2p/valid#invoice-line-001",
+        "https://project-shape.dev/fixtures/p2p/valid#invoice-line-002",
+        "https://project-shape.dev/fixtures/p2p/valid#po-line-001",
+        "https://project-shape.dev/fixtures/p2p/valid#po-line-002"
+      ]
+    },
+    {
+      "id": "exception-types",
+      "question": "Which exception types are represented?",
+      "sparql": "PREFIX p2p: <https://project-shape.dev/ontology/p2p/v1#>\nSELECT DISTINCT ?entity WHERE { ?entity a p2p:ExceptionType . } ORDER BY ?entity",
+      "expectedEntitySet": [
+        "https://project-shape.dev/fixtures/p2p/valid#quantity-variance"
+      ]
+    },
+    {
+      "id": "tolerance-rules",
+      "question": "Which tolerance rules are represented?",
+      "sparql": "PREFIX p2p: <https://project-shape.dev/ontology/p2p/v1#>\nSELECT DISTINCT ?entity WHERE { ?entity a p2p:ToleranceRule . } ORDER BY ?entity",
+      "expectedEntitySet": [
+        "https://project-shape.dev/fixtures/p2p/valid#tolerance-small-line",
+        "https://project-shape.dev/fixtures/p2p/valid#tolerance-standard"
+      ]
+    },
+    {
+      "id": "approval-authorities",
+      "question": "Which approval authorities are represented?",
+      "sparql": "PREFIX p2p: <https://project-shape.dev/ontology/p2p/v1#>\nSELECT DISTINCT ?entity WHERE { ?entity a p2p:ApprovalAuthority . } ORDER BY ?entity",
+      "expectedEntitySet": [
+        "https://project-shape.dev/fixtures/p2p/valid#invoice-reviewer"
+      ]
+    },
+    {
+      "id": "invoice-suppliers",
+      "question": "Which supplier is referenced by an invoice?",
+      "sparql": "PREFIX p2p: <https://project-shape.dev/ontology/p2p/v1#>\nSELECT DISTINCT ?entity WHERE { ?invoice a p2p:Invoice ; p2p:hasSupplier ?entity . } ORDER BY ?entity",
+      "expectedEntitySet": [
+        "https://project-shape.dev/fixtures/p2p/valid#supplier-001"
+      ]
+    },
+    {
+      "id": "matched-po-lines",
+      "question": "Which purchase-order lines are matched by invoice lines?",
+      "sparql": "PREFIX p2p: <https://project-shape.dev/ontology/p2p/v1#>\nSELECT DISTINCT ?entity WHERE { ?invoiceLine a p2p:InvoiceLineItem ; p2p:matchesPurchaseOrderLine ?entity . } ORDER BY ?entity",
+      "expectedEntitySet": [
+        "https://project-shape.dev/fixtures/p2p/valid#po-line-001",
+        "https://project-shape.dev/fixtures/p2p/valid#po-line-002"
+      ]
+    }
+  ]
+}

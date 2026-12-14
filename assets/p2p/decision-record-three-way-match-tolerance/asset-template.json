@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "shape.asset.v1",
+  "kind": "DECISION_RECORD",
+  "recordType": "CUSTOM",
+  "name": "three-way-match-tolerance",
+  "displayName": "Three-Way-Match Tolerance Decision",
+  "version": "1.0.1",
+  "owner": {
+    "primary": "p2p-domain-maintainers",
+    "secondary": "risk-control-reviewers"
+  },
+  "tier": "COMMUNITY",
+  "description": "Records the reusable decision to require both percentage and absolute variance caps, its rejected alternatives, escalation cases, consequences, and validation boundary.",
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-14",
+      "change": "Updated exact sample recipe and dependency references.",
+      "authorAlias": "p2p-domain-maintainers"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-09-21",
+      "change": "Recorded the reusable two-cap tolerance decision and its limits.",
+      "authorAlias": "p2p-domain-maintainers"
+    }
+  ],
+  "source": {
+    "license": "MIT-0",
+    "provenance": "ORIGINAL"
+  },
+  "applicability": {
+    "useCaseFamilies": ["procure-to-pay"],
+    "businessTasks": [
+      "three-way-match",
+      "invoice-exception-resolution",
+      "tolerance-evaluation"
+    ],
+    "compatibleTargets": [
+      "agentcore-harness",
+      "policy-evaluation",
+      "strands-runtime"
+    ],
+    "prerequisites": [
+      "Customer-approved percentage and absolute tolerance caps",
+      "Authoritative unit, currency, tax, and rounding normalization rules",
+      "Line-level purchase-order and goods-receipt evidence"
+    ],
+    "incompatibleWhen": [
+      "Policy intentionally uses only one tolerance dimension",
+      "Values cannot be normalized to comparable units and currencies",
+      "A percentage basis is invalid and policy does not define handling"
+    ]
+  },
+  "dependencies": ["domain-pack.p2p-v1@1.0.1"],
+  "activationRecipeRefs": [
+    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
+    "recipe.p2p-exception-resolution.extend@1.0.1",
+    "recipe.p2p-exception-resolution.adapt@1.0.1"
+  ],
+  "proof": {
+    "enforcement": "DOCUMENTED",
+    "knownLimitations": [
+      "The record defines no customer threshold values, approval authority, accounting treatment, or materiality policy.",
+      "The formula applies only after authoritative unit, currency, tax, and rounding normalization.",
+      "Customer-specific treatment of zero or negative reference values remains a local decision."
+    ]
+  },
+  "dataBoundary": {
+    "customerDataIncluded": false,
+    "customerIdentifiersIncluded": false,
+    "sanitizedForReuse": true
+  },
+  "lineage": {
+    "derivedFrom": [],
+    "replaces": ["decision-record.three-way-match-tolerance@1.0.0"],
+    "supersededBy": []
+  },
+  "classification": {
+    "pathway": "GROUND"
+  },
+  "publicationState": "PUBLISHED"
+}

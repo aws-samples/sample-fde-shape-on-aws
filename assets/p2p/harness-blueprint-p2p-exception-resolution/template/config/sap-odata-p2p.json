@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "shape.p2p-mcp-binding.v1",
+  "assetRef": "mcp.sap-odata-p2p@1.0.1",
+  "profileAliasEnvironmentVariable": "P2P_SAP_PROFILE_ALIAS",
+  "credentialReferenceEnvironmentVariable": "P2P_SAP_CREDENTIAL_REFERENCE",
+  "writesEnabledEnvironmentVariable": "P2P_WRITEBACK_ENABLED",
+  "defaultWritesEnabled": false,
+  "requiredReadTools": [
+    "find_sap_services",
+    "get_metadata",
+    "get_service_hints",
+    "odata_read",
+    "odata_count"
+  ],
+  "controlledWriteTools": ["odata_execute_approved_action"],
+  "supportedControlledActions": ["AddInvoiceNote"],
+  "alwaysDeniedCapabilities": [
+    "delete",
+    "supplier-bank-detail-change",
+    "generic-create",
+    "generic-update"
+  ]
+}

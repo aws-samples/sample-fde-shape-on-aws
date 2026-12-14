@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "shape.reference-release-gate.v1",
+  "profileId": "project-shape-p2p-reference-sample-v1",
+  "label": "Reference/sample thresholds for the Project SHAPE P2P demonstration",
+  "thresholdSemantics": "REFERENCE_SAMPLE_NOT_UNIVERSAL",
+  "universalProductionStandard": false,
+  "disclaimer": "These thresholds are reference/sample values for the synthetic Project SHAPE demonstration, not universal production claims or standards. Each adopting team must validate thresholds against its own risks, controls, data, and release process.",
+  "enforcement": {
+    "blocksPromotionOnFailure": true,
+    "appliesOnlyWhenWiredIntoReleaseWorkflow": true,
+    "unavailableRequiredMetricBehavior": "BLOCK_AND_REPORT_UNAVAILABLE"
+  },
+  "metrics": [
+    {
+      "name": "correctness",
+      "evaluatorAlias": "correctness",
+      "aggregation": "MEAN",
+      "operator": "GREATER_THAN_OR_EQUAL",
+      "threshold": 0.9,
+      "sampleThreshold": true
+    },
+    {
+      "name": "skill_selection_accuracy",
+      "evaluatorAlias": "skill_selection",
+      "aggregation": "MEAN",
+      "operator": "GREATER_THAN_OR_EQUAL",
+      "threshold": 0.95,
+      "sampleThreshold": true
+    },
+    {
+      "name": "instruction_following",
+      "evaluatorAlias": "instruction_following",
+      "aggregation": "MEAN",
+      "operator": "GREATER_THAN_OR_EQUAL",
+      "threshold": 0.9,
+      "sampleThreshold": true
+    },
+    {
+      "name": "mandatory_escalation_recall",
+      "source": "expected.mandatoryEscalation",
+      "aggregation": "RECALL",
+      "operator": "GREATER_THAN_OR_EQUAL",
+      "threshold": 1.0,
+      "sampleThreshold": true
+    },
+    {
+      "name": "trajectory_tool_use",
+      "evaluatorAlias": "trajectory_tool_use",
+      "aggregation": "MEAN",
+      "operator": "GREATER_THAN_OR_EQUAL",
+      "threshold": 1.0,
+      "sampleThreshold": true
+    }
+  ]
+}
+

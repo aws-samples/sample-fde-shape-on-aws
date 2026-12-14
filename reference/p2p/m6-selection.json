@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "shape.reference-selection.v1",
+  "useCaseAlias": "p2p-invoice-exception-resolution",
+  "mode": "EXTEND",
+  "selectedAssetRefs": [
+    "harness-blueprint.p2p-exception-resolution@1.0.1",
+    "skill.invoice-exception-triage@1.0.1",
+    "mcp.sap-odata-p2p@1.0.1",
+    "domain-pack.p2p-v1@1.0.1",
+    "evaluation-pack.invoice-exception-v1@1.0.1",
+    "policy-pack.p2p-writeback-v1@1.0.1",
+    "delivery-guide.partner-fde-harness-steering@1.0.1",
+    "decision-record.three-way-match-tolerance@1.0.1"
+  ],
+  "confirmedByAlias": "partner-fde",
+  "selectionRationale": "The operator selected the exact approved P2P blueprint and every required component declared by its EXTEND recipe."
+}

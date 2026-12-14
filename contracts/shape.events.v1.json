@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-shape.dev/contracts/shape.events.v1.json",
+  "title": "SHAPE partner lifecycle event",
+  "description": "A minimal partner-side lifecycle fact for aggregate activation and reuse evidence. The schema has no free-form payload and rejects customer, account, ARN, endpoint, prompt, and trace property names.",
+  "type": "object",
+  "additionalProperties": false,
+  "propertyNames": {
+    "not": {
+      "pattern": "(?:[Aa][Cc][Cc][Oo][Uu][Nn][Tt]|[Aa][Rr][Nn]|[Ee][Nn][Dd][Pp][Oo][Ii][Nn][Tt]|[Hh][Oo][Ss][Tt]|[Cc][Uu][Ss][Tt][Oo][Mm][Ee][Rr][-_]?(?:[Nn][Aa][Mm][Ee]|[Ii][Dd])|[Pp][Rr][Oo][Mm][Pp][Tt]|[Tt][Rr][Aa][Cc][Ee])"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "eventType",
+    "occurredAt",
+    "assetRef",
+    "podAlias",
+    "engagementRef",
+    "source"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "description": "[PARTNER-SAFE] Contract discriminator.",
+      "const": "shape.events.v1"
+    },
+    "eventId": {
+      "description": "[PARTNER-SAFE] Deterministic UUIDv5 used for idempotent ingestion.",
+      "$ref": "#/$defs/uuidV5"
+    },
+    "eventType": {
+      "description": "[PARTNER-SAFE] Lifecycle transition observed by SHAPE.",
+      "enum": [
+        "SHAPE.AssetDiscovered",
+        "SHAPE.AssetFetched",
+        "SHAPE.AssetActivated",
+        "SHAPE.AssetProven",
+        "SHAPE.AssetPromoted",
+        "SHAPE.AssetRediscovered"
+      ]
+    },
+    "occurredAt": {
+      "description": "[PARTNER-SAFE] Wall-clock time of the lifecycle fact.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "assetRef": {
+      "description": "[PARTNER-SAFE] Exact reusable asset version involved.",
+      "$ref": "#/$defs/assetRef"
+    },
+    "podAlias": {
+      "description": "[PARTNER-CONFIDENTIAL] Partner pod alias; no team member or customer identity.",
+      "$ref": "#/$defs/alias"
+    },
+    "engagementRef": {
+      "description": "[PARTNER-CONFIDENTIAL] Opaque partner-generated engagement reference that cannot encode customer or account identity.",
+      "type": "string",
+      "pattern": "^eng-[a-z0-9]{8,32}$"
+    },
+    "source": {
+      "description": "[PARTNER-SAFE] Producer of the lifecycle event.",
+      "enum": ["SHAPE_CLI", "SHAPE_MCP"]
+    },
+    "activationMode": {
+      "description": "[PARTNER-SAFE] Activation posture, required only for AssetActivated.",
+      "enum": ["BOOTSTRAP", "EXTEND", "ADAPT"]
+    },
+    "proofResult": {
+      "description": "[PARTNER-SAFE] Sanitized proof outcome, required only for AssetProven.",
+      "enum": ["PROVEN", "NOT_PROVEN", "INELIGIBLE"]
+    },
+    "attestationRef": {
+      "description": "[PARTNER-SAFE] Digest of the sanitized proof attestation, required only for AssetProven.",
+      "$ref": "#/$defs/digest"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "description": "[PARTNER-SAFE] Conditional check for an activation lifecycle fact.",
+            "const": "SHAPE.AssetActivated"
+          }
+        },
+        "required": ["eventType"]
+      },
+      "then": {
+        "properties": {
+          "activationMode": {
+            "description": "[PARTNER-SAFE] Activation posture required for an activation lifecycle fact.",
+            "enum": ["BOOTSTRAP", "EXTEND", "ADAPT"]
+          }
+        },
+        "required": ["activationMode"]
+      },
+      "else": {
+        "not": {
+          "required": ["activationMode"]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "description": "[PARTNER-SAFE] Conditional check for a proof lifecycle fact.",
+            "const": "SHAPE.AssetProven"
+          }
+        },
+        "required": ["eventType"]
+      },
+      "then": {
+        "properties": {
+          "proofResult": {
+            "description": "[PARTNER-SAFE] Sanitized proof outcome required for a proof lifecycle fact.",
+            "enum": ["PROVEN", "NOT_PROVEN", "INELIGIBLE"]
+          },
+          "attestationRef": {
+            "description": "[PARTNER-SAFE] Sanitized proof-attestation digest required for a proof lifecycle fact.",
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "required": ["proofResult", "attestationRef"]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": ["proofResult"]
+            },
+            {
+              "required": ["attestationRef"]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "uuidV5": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^(?!.*[0-9]{12})[a-z][a-z0-9-]{2,63}$"
+    },
+    "assetRef": {
+      "type": "string",
+      "pattern": "^(?!.*[0-9]{12})(?!.*arn:)[a-z][a-z0-9.-]{1,126}[a-z0-9]@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$",
+      "maxLength": 160
+    }
+  }
+}

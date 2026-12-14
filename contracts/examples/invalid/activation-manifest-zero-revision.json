@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "shape.activation-manifest.v1",
+  "manifestRevision": 0,
+  "entries": [
+    {
+      "sequence": 1,
+      "assetRef": "skill.document-review@1.0.0",
+      "recipeRef": "recipe.harness-foundation.extend@1.0.0",
+      "sourceDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "currentDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "targetPaths": ["skills/document-review/SKILL.md"],
+      "planId": "af64fa5a-da97-53d1-9326-564e99d005d7",
+      "activatedAt": "2026-09-21T17:30:00Z",
+      "actorAlias": "partner-fde",
+      "state": "UNCHANGED",
+      "digestVerification": {
+        "status": "VERIFIED"
+      },
+      "provenance": {
+        "origin": "PARTNER_ASSET",
+        "originAssetRef": "skill.document-review@1.0.0",
+        "appliedPlanId": "af64fa5a-da97-53d1-9326-564e99d005d7"
+      }
+    }
+  ]
+}

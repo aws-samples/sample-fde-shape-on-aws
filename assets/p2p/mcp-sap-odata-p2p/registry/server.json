@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.project-shape/sap-odata-p2p",
+  "title": "SAP OData-Shaped P2P",
+  "description": "SAP-shaped procure-to-pay reads and approval-bound invoice-note actions.",
+  "repository": {
+    "url": "https://github.com/OWNER/REPOSITORY",
+    "source": "github",
+    "subfolder": "assets/p2p/mcp-sap-odata-p2p"
+  },
+  "version": "1.0.1"
+}

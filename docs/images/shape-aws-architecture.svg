@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="910" viewBox="0 0 1440 910" role="img" aria-labelledby="title description">
+  <title id="title">SHAPE on AWS: partner catalog and customer-controlled reuse</title>
+  <desc id="description">An authorized code repository checkout supplies development source to the partner builder outside the AWS account boundary. The partner stores records in AWS Agent Registry and versioned bundles in Amazon S3. Builders and curators use local SHAPE tools. In a customer-authorized workspace, a coding agent connects to Registry MCP and SHAPE. Discovery and artifact reads use separate identities. SHAPE writes approved assets and provenance to the customer repository. Customer AWS execution is optional. This is a topology, not a numbered data flow.</desc>
+  <defs>
+    <!-- Official AWS artwork: Category-Icons_07312026/Arch-Category_48/Arch-Category_Artificial-Intelligence_48.svg -->
+    <symbol id="aws-ai-category" viewBox="0 0 74 74">
+<g id="aws-ai-category-part-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="aws-ai-category-part-1" fill="#01A88D" x="5" y="5" width="64" height="64"></rect>
+        <rect id="aws-ai-category-part-2" stroke="#879196" stroke-width="2" x="1" y="1" width="72" height="72"></rect>
+        <g id="aws-ai-category-part-3" transform="translate(15.000000, 15.000000)" fill="#FFFFFF">
+            <path d="M30,22.0003893 C30,18.6103893 27.853,15.5773893 24.657,14.4523893 L25.321,12.5653893 C29.316,13.9713893 32,17.7633893 32,22.0003893 C32,26.2323893 29.32,30.0213893 25.333,31.4313893 L24.667,29.5453893 C27.856,28.4183893 30,25.3863893 30,22.0003893 L30,22.0003893 Z M43.925,26.5133893 L40.749,34.2293893 C40.645,34.4833893 40.439,34.6833893 40.183,34.7813893 C39.926,34.8803893 39.64,34.8683893 39.392,34.7493893 L37,33.6013893 C36.034,34.8513893 34.918,35.9713893 33.667,36.9443893 L34.827,39.3343893 C34.947,39.5823893 34.96,39.8683893 34.863,40.1253893 C34.766,40.3823893 34.566,40.5883893 34.312,40.6943893 L26.611,43.9043893 C26.488,43.9563893 26.357,43.9813893 26.227,43.9813893 C26.088,43.9813893 25.949,43.9533893 25.819,43.8953893 C25.568,43.7833893 25.374,43.5733893 25.283,43.3133893 L24.128,40.0273893 L26.015,39.3643893 L26.819,41.6513893 L32.565,39.2553893 L31.507,37.0733893 C31.293,36.6333893 31.429,36.1043893 31.828,35.8213893 C33.403,34.7033893 34.763,33.3393893 35.868,31.7663893 C36.149,31.3673893 36.679,31.2293893 37.119,31.4403893 L39.303,32.4883893 L41.672,26.7303893 L39.386,25.9383893 C38.924,25.7793893 38.646,25.3083893 38.727,24.8263893 C39.05,22.9243893 39.045,20.9983893 38.713,19.1003893 C38.629,18.6183893 38.905,18.1463893 39.367,17.9843893 L41.651,17.1813893 L39.256,11.4343893 L37.07,12.4953893 C36.629,12.7083893 36.101,12.5723893 35.818,12.1743893 C34.702,10.6033893 33.338,9.24538932 31.764,8.13938932 C31.364,7.85838932 31.226,7.32938932 31.437,6.88838932 L32.488,4.69838932 L26.73,2.32838932 L25.935,4.62538932 L24.044,3.97138932 L25.187,0.673389317 C25.277,0.413389317 25.47,0.201389317 25.721,0.0883893173 C25.973,-0.0246106827 26.259,-0.0296106827 26.513,0.0753893173 L34.229,3.25138932 C34.482,3.35638932 34.683,3.56138932 34.781,3.81738932 C34.88,4.07438932 34.868,4.36038932 34.749,4.60838932 L33.599,7.00738932 C34.849,7.97238932 35.969,9.08738932 36.941,10.3343893 L39.335,9.17338932 C39.584,9.05338932 39.87,9.04138932 40.126,9.13738932 C40.383,9.23438932 40.589,9.43438932 40.694,9.68738932 L43.904,17.3893893 C44.011,17.6433893 44.007,17.9303893 43.895,18.1813893 C43.783,18.4323893 43.572,18.6263893 43.313,18.7173893 L40.812,19.5963893 C41.014,21.1663893 41.018,22.7483893 40.822,24.3193893 L43.327,25.1873893 C43.587,25.2773893 43.799,25.4703893 43.912,25.7213893 C44.024,25.9723893 44.029,26.2583893 43.925,26.5133893 L43.925,26.5133893 Z M17,28.0483893 L17,23.9923893 C17,23.6273893 16.802,23.2923893 16.482,23.1163893 L12,20.6503893 L12,17.3713893 L16.486,14.8723893 C16.804,14.6963893 17,14.3613893 17,13.9993893 L17,8.00038932 L15,8.00038932 L15,13.4113893 L11.021,15.6263893 L7,13.3753893 L7,8.16838932 L10,6.17938932 L10,11.0003893 L12,11.0003893 L12,4.85338932 L16.031,2.18038932 L20.08,4.57138932 L20.079,19.7823893 L16.671,17.8053893 L15.667,19.5363893 L20.079,22.0943893 L20.079,26.2743893 L17,28.0483893 Z M20.079,39.4293893 L16.062,41.8023893 L12.079,38.8573893 L16.939,35.7503893 L15.861,34.0653893 L10.357,37.5843893 L7,35.1023893 L7,30.1203893 L11.169,27.7183893 L10.171,25.9853893 L5.999,28.3883893 L2.001,25.8993893 L2.001,22.2483893 L6.334,19.7523893 L5.336,18.0193893 L2.001,19.9403893 L2.001,17.3713893 L6.032,15.1253893 L10,17.3473893 L10,20.7243893 L5.424,23.3603893 L6.422,25.0933893 L11.065,22.4183893 L15,24.5833893 L15,29.2003893 L9.977,32.0933893 L10.975,33.8273893 L20.079,28.5823893 L20.079,39.4293893 Z M21.589,3.13938932 L16.509,0.139389317 C16.179,-0.0556106827 15.766,-0.0446106827 15.447,0.167389317 L5.447,6.79838932 C5.168,6.98438932 5,7.29638932 5,7.63238932 L5,13.4113893 L0.515,15.9103893 C0.197,16.0863893 0.001,16.4203893 0.001,16.7833893 L0.001,17.2213893 C0,17.2363893 0,17.2503893 0,17.2663893 L0,25.9733893 C0,25.9883893 0,26.0023893 0.001,26.0173893 L0.001,26.4553893 C0.001,26.8003893 0.18,27.1213893 0.473,27.3043893 L5,30.1223893 L5,35.6063893 C5,35.9243893 5.15,36.2223893 5.405,36.4113893 L15.405,43.8043893 C15.581,43.9343893 15.79,44.0003893 16,44.0003893 C16.176,44.0003893 16.352,43.9543893 16.509,43.8613893 L21.588,40.8613893 C21.893,40.6813893 22,40.3543893 22,40.0003893 L22,4.00038932 C22,3.64638932 21.894,3.31938932 21.589,3.13938932 L21.589,3.13938932 Z" id="aws-ai-category-part-4"></path>
+        </g>
+    </g>
+    </symbol>
+    <!-- Official AWS artwork: Architecture-Service-Icons_07312026/Arch_Storage/48/Arch_Amazon-Simple-Storage-Service_48.svg -->
+    <symbol id="aws-s3" viewBox="0 0 64 64">
+<g id="aws-s3-part-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="aws-s3-part-1" fill="#7AA116">
+            <rect id="aws-s3-part-2" x="0" y="0" width="64" height="64"></rect>
+        </g>
+        <g id="aws-s3-part-3" transform="translate(10.999800, 10.000200)" fill="#FFFFFF">
+            <path d="M36.759,23.948 L36.993,22.131 C39.166,23.385 39.842,24.121 40.037,24.424 C39.713,24.485 38.832,24.509 36.759,23.948 L36.759,23.948 Z M19.5,11 C9.125,11 2.382,8.488 2,6.696 L2,6.511 C2.349,5.392 8.14,2 19.5,2 C30.84,2 36.632,5.381 37,6.505 L37,6.616 C36.724,8.446 29.961,11 19.5,11 L19.5,11 Z M34.818,23.362 C30.053,21.797 23.912,18.979 21.594,17.888 C21.535,16.786 20.628,15.906 19.512,15.906 C18.358,15.906 17.418,16.845 17.418,18 C17.418,19.154 18.358,20.094 19.512,20.094 C19.969,20.094 20.389,19.942 20.733,19.693 C23.132,20.822 29.619,23.798 34.558,25.38 L32.837,38.724 C32.583,40.352 27.919,42 19.497,42 C11.072,42 6.405,40.352 6.155,38.751 L2.435,9.814 C5.945,11.915 12.749,13 19.5,13 C26.25,13 33.054,11.915 36.565,9.815 L34.818,23.362 Z M39,6.5 C39,3.431 30.661,0 19.5,0 C8.339,0 -3.55271368e-15,3.431 -3.55271368e-15,6.5 L-3.55271368e-15,7.043 L4.174,39.033 C4.875,43.516 15.123,44 19.497,44 C23.869,44 34.113,43.516 34.818,39.007 L36.501,25.947 C37.778,26.279 38.812,26.456 39.616,26.455 C40.606,26.455 41.273,26.203 41.697,25.697 C42.047,25.281 42.185,24.756 42.085,24.221 C41.857,23 40.403,21.712 37.37,20.044 L37.27,19.989 L39,7.044 L39,6.5 Z" id="aws-s3-part-4"></path>
+        </g>
+    </g>
+    </symbol>
+    <!-- Official AWS artwork: Architecture-Service-Icons_07312026/Arch_Security-Identity/48/Arch_AWS-Resource-Access-Manager_48.svg -->
+    <symbol id="aws-ram" viewBox="0 0 64 64">
+<g id="aws-ram-part-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="aws-ram-part-1" fill="#DD344C">
+            <rect id="aws-ram-part-2" x="0" y="0" width="64" height="64"></rect>
+        </g>
+        <path d="M26.071,47.571 C26.071,47.256 25.815,47 25.5,47 C25.184,47 24.928,47.256 24.928,47.571 C24.928,47.886 25.184,48.143 25.5,48.143 C25.815,48.143 26.071,47.886 26.071,47.571 L26.071,47.571 Z M28.071,47.571 C28.071,48.989 26.918,50.143 25.5,50.143 C24.082,50.143 22.928,48.989 22.928,47.571 C22.928,46.153 24.082,45 25.5,45 C26.918,45 28.071,46.153 28.071,47.571 L28.071,47.571 Z M42.586,48 L41.586,47 L30.772,47 C30.33,47 29.94,46.709 29.814,46.285 C29.25,44.393 27.476,43.071 25.5,43.071 C23.018,43.071 21,45.09 21,47.571 C21,50.052 23.018,52.071 25.5,52.071 C27.276,52.071 28.835,51.113 29.567,49.571 C29.733,49.222 30.085,49 30.47,49 L32.571,49 C32.828,49 33.076,49.099 33.261,49.277 L34.142,50.117 L35.023,49.277 C35.209,49.099 35.457,49 35.714,49 L37.286,49 C37.543,49 37.791,49.099 37.976,49.277 L38.857,50.117 L39.738,49.277 C39.924,49.099 40.172,49 40.428,49 L41.586,49 L42.586,48 Z M44.707,47.293 C45.097,47.683 45.097,48.316 44.707,48.707 L42.707,50.707 C42.519,50.894 42.265,51 42,51 L40.829,51 L39.548,52.223 C39.161,52.592 38.553,52.592 38.167,52.223 L36.885,51 L36.114,51 L34.833,52.223 C34.446,52.592 33.839,52.592 33.452,52.223 L32.171,51 L31.066,51 C29.909,52.909 27.832,54.071 25.5,54.071 C21.916,54.071 19,51.155 19,47.571 C19,43.987 21.916,41.071 25.5,41.071 C28.098,41.071 30.455,42.654 31.47,45 L42,45 C42.265,45 42.519,45.105 42.707,45.293 L44.707,47.293 Z M37.479,20.446 L42,24.636 L46.52,20.45 L42,16.35 L37.479,20.446 Z M41.32,26.733 L35.32,21.171 C35.114,20.98 34.998,20.712 34.9999746,20.431 C35.002,20.151 35.121,19.884 35.328,19.696 L41.328,14.258 C41.709,13.914 42.291,13.913 42.672,14.259 L48.672,19.702 C48.88,19.89 48.999,20.157 49.0000064,20.437 C49.001,20.717 48.884,20.986 48.679,21.176 L42.679,26.734 C42.488,26.911 42.244,27 42,27 C41.756,27 41.511,26.911 41.32,26.733 L41.32,26.733 Z M26.899,23 L22.5,17.586 L18.1,23 L26.899,23 Z M29,25 L16,25 C15.614,25 15.262,24.778 15.096,24.429 C14.931,24.081 14.98,23.669 15.223,23.369 L21.723,15.369 C22.104,14.902 22.895,14.902 23.276,15.369 L29.776,23.369 C30.019,23.669 30.068,24.081 29.903,24.429 C29.737,24.778 29.385,25 29,25 L29,25 Z M18,34 C18,36.205 19.794,38 22,38 C24.206,38 26,36.205 26,34 C26,31.794 24.206,30 22,30 C19.794,30 18,31.794 18,34 L18,34 Z M16,34 C16,30.691 18.691,28 22,28 C25.308,28 28,30.691 28,34 C28,37.308 25.308,40 22,40 C18.691,40 16,37.308 16,34 L16,34 Z M38,38 L45,38 L45,31 L38,31 L38,38 Z M47,39 C47,39.552 46.552,40 46,40 L37,40 C36.447,40 36,39.552 36,39 L36,30 C36,29.447 36.447,29 37,29 L46,29 C46.552,29 47,29.447 47,30 L47,39 Z M54,11 L54,50 C54,50.552 53.552,51 53,51 L47,51 L47,49 L52,49 L52,12 L12,12 L12,49 L17,49 L17,51 L11,51 C10.447,51 10,50.552 10,50 L10,11 C10,10.447 10.447,10 11,10 L53,10 C53.552,10 54,10.447 54,11 L54,11 Z" id="aws-ram-part-3" fill="#FFFFFF"></path>
+    </g>
+    </symbol>
+    <!-- Official AWS artwork: Architecture-Service-Icons_07312026/Arch_Security-Identity/48/Arch_AWS-Identity-and-Access-Management_48.svg -->
+    <symbol id="aws-iam" viewBox="0 0 64 64">
+<g id="aws-iam-part-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="aws-iam-part-1" fill="#DD344C">
+            <rect id="aws-iam-part-2" x="0" y="0" width="64" height="64"></rect>
+        </g>
+        <path d="M12,47 L52,47 L52,18 L12,18 L12,47 Z M54,17 L54,48 C54,48.552 53.553,49 53,49 L11,49 C10.447,49 10,48.552 10,48 L10,17 C10,16.448 10.447,16 11,16 L53,16 C53.553,16 54,16.448 54,17 L54,17 Z M35,39 L47,39 L47,37 L35,37 L35,39 Z M45,35 L49,35 L49,33 L45,33 L45,35 Z M35,35 L41,35 L41,33 L35,33 L35,35 Z M22.5,37.5 C22.5,37.776 22.725,38 23,38 C23.275,38 23.5,37.776 23.5,37.5 C23.5,37.224 23.275,37 23,37 C22.725,37 22.5,37.224 22.5,37.5 L22.5,37.5 Z M25.5,37.5 C25.5,38.522 24.882,39.401 24,39.788 L24,42 L22,42 L22,39.788 C21.118,39.401 20.5,38.522 20.5,37.5 C20.5,36.122 21.621,35 23,35 C24.379,35 25.5,36.122 25.5,37.5 L25.5,37.5 Z M16,42.995 L29.995,43 L29.996,41 L27,41 L27,39 L29.997,39 L29.998,37 L27,37 L27,35 L29.999,35 L30,33.005 L16.005,33 L16,42.995 Z M18,31.001 L28.001,31.004 L28.002,26 C28.002,24.976 27.2,24.273 26.722,23.945 C25.847,23.345 24.174,23 23.002,23 L23,23 C20.873,23 18.003,24.232 18.002,26 L18,31.001 Z M14.293,44.701 C14.105,44.513 14,44.259 14,43.994 L14.005,32 C14.005,31.447 14.453,31 15.005,31 L16,31 L16.002,26 C16.003,22.911 19.876,21 23,21 L23.002,21 C24.567,21 26.653,21.473 27.854,22.295 C29.239,23.246 30.003,24.562 30.002,26 L30.001,31.005 L31,31.006 C31.266,31.006 31.52,31.111 31.707,31.299 C31.895,31.487 32,31.741 32,32.006 L31.995,44 C31.995,44.553 31.547,45 30.995,45 L15,44.994 C14.734,44.994 14.48,44.889 14.293,44.701 L14.293,44.701 Z M47,30 L49,30 L49,28 L47,28 L47,30 Z M35,30 L44,30 L44,28 L35,28 L35,30 Z" id="aws-iam-part-3" fill="#FFFFFF"></path>
+    </g>
+    </symbol>
+    <!-- Official AWS artwork: Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/48/Arch_Amazon-Bedrock-AgentCore_48.svg -->
+    <symbol id="aws-agentcore" viewBox="0 0 64 64" fill="none">
+<g clip-path="url(#aws-agentcore-part-0)">
+<rect width="64" height="64" fill="#01A88D"/>
+<path d="M53.3721 21.0727L50.8965 20.0801L49.9326 17.6343C49.7812 17.2519 49.4131 17.001 49.0019 17.001C48.5908 17.0015 48.2217 17.2529 48.0713 17.6357L47.0976 20.1157L44.6377 21.0703C44.2529 21.2197 43.999 21.5913 44 22.0049C44.0009 22.4184 44.2568 22.7891 44.6426 22.9365L47.1553 23.897L48.0625 26.3481C48.2051 26.7353 48.5723 26.9946 48.9853 27.001H49C49.4072 27.001 49.7744 26.7539 49.9277 26.375L50.9385 23.8686L53.3603 22.9341C53.7432 22.7856 53.9971 22.4184 54 22.0073C54.0029 21.5967 53.7539 21.2256 53.3721 21.0727ZM49.8135 22.1592C49.5557 22.2593 49.3496 22.4614 49.2461 22.7183L49.04 23.2285L48.873 22.7773C48.7734 22.5073 48.5615 22.2934 48.293 22.1904L47.7822 21.9951L48.2305 21.8213C48.4902 21.7202 48.6973 21.5146 48.7988 21.2544L49.0039 20.7319L49.1592 21.1265C49.25 21.437 49.4883 21.6855 49.793 21.792L50.2695 21.9834L49.8135 22.1592ZM51.2148 30.853L44.0078 27.9629L41.1973 20.8379C41.0078 20.3569 40.5508 20.0459 40.0342 20.0459C39.5166 20.0464 39.0586 20.3574 38.8701 20.8394L36.0312 28.0747L33.0011 29.2507L33.0019 13.998C33.0019 13.6191 32.788 13.2729 32.4492 13.1035L26.4472 10.1055C26.1513 9.95849 25.8027 9.96581 25.5146 10.126L16.5146 15.126C16.1972 15.3022 16 15.6367 16 16V23.3818L10.5527 26.1055C10.2138 26.2749 9.99997 26.6211 9.99997 27V37C9.99997 37.3511 10.1845 37.6768 10.4853 37.8574L15 40.5664V47C15 47.3657 15.2002 47.7026 15.5214 47.8779L26.5215 53.8779C26.6709 53.9594 26.8349 54 27 54C27.1787 54 27.3564 53.9521 27.5146 53.8574L32.5146 50.8574C32.8154 50.6767 33 50.351 33 50L33.0008 34.7649L36.2138 35.9927L38.8662 43.1616C39.0459 43.6494 39.499 43.9697 40.0185 43.9775C40.0253 43.9775 40.0322 43.978 40.039 43.978C40.5507 43.978 41.0039 43.6733 41.1982 43.1953L44.1396 35.9053L51.1992 33.1797C51.6816 32.9941 51.9961 32.5395 52 32.022C52.0029 31.5044 51.6953 31.0454 51.2148 30.853ZM26.9766 51.8481L23.7745 50.1015L27.5146 47.8574L26.4853 46.1426L21.7383 48.9908L17 46.4062V40.5662L21.5146 37.8574L20.4853 36.1426L16 38.8338L12 36.4336V32.6182L17.4472 29.8945L16.5527 28.1055L12 30.3818V27.6182L16.9563 25.14L21 27.5662V30.3818L17.5527 32.1055L18.4472 33.8945L22.0026 32.1169L25.5566 33.877L26.4433 32.085L23 30.3797V27.5664L27.5146 24.8574C27.8154 24.6768 28 24.3511 28 24V19H26V23.4336L22 25.8338L18 23.4338V16.5884L21 14.9217V21H23V13.8106L26.0244 12.1304L31.0019 14.6162L31.0007 36.4504L20.4629 43.1563L21.5371 44.8438L31.0006 38.8215L31 49.4336L26.9766 51.8481ZM43.0146 34.1953C42.7568 34.2954 42.5508 34.4976 42.4473 34.7544L40.0683 40.6494L37.9316 34.8735C37.832 34.6035 37.6201 34.3896 37.3516 34.2866L33.0009 32.6238L33.001 31.3955L37.1631 29.7803C37.4238 29.6792 37.6308 29.4736 37.7324 29.2134L40.0361 23.3438L42.2431 28.9385C42.3183 29.2905 42.5849 29.5747 42.9258 29.6841L48.7021 32L43.0146 34.1953Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="aws-agentcore-part-0">
+<rect width="64" height="64" fill="white"/>
+</clipPath>
+</defs>
+    </symbol>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#526579"/></marker>
+  </defs>
+  <rect width="1440" height="910" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#232f3e">
+    <text x="40" y="52" font-size="34" font-weight="700">SHAPE on AWS</text>
+    <text x="40" y="86" font-size="20" fill="#526579">The partner owns the catalog. The customer controls what enters its project.</text>
+    <g id="partner-authoring-workspace">
+      <rect x="40" y="120" width="520" height="92" rx="10" fill="#f2f5fa" stroke="#bcc9d6"/>
+      <text x="64" y="148" font-size="20" font-weight="700">Partner builder and curator workspace</text>
+      <g id="partner-code-repository">
+        <g id="generic-repository-symbol" fill="none" stroke="#526579" stroke-width="1.8">
+          <rect x="64" y="160" width="30" height="25" rx="4"/>
+          <path d="M73 166V179H84M73 172H84"/>
+          <circle cx="73" cy="166" r="2.3" fill="#f2f5fa"/>
+          <circle cx="84" cy="172" r="2.3" fill="#f2f5fa"/>
+          <circle cx="84" cy="179" r="2.3" fill="#f2f5fa"/>
+        </g>
+        <text x="108" y="177" font-size="17" font-weight="700">Code repository · development source</text>
+      </g>
+      <text x="64" y="200" font-size="15" fill="#526579">GitHub / GitLab / other · checkout → SHAPE CLI / API / MCP</text>
+    </g>
+    <path d="M300 212V250" fill="none" stroke="#526579" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="318" y="235" font-size="14" fill="#526579">Separate publisher and curator roles</text>
+    <g id="partner-aws-account">
+      <rect x="40" y="250" width="520" height="430" rx="12" fill="#ffffff" stroke="#dba547" stroke-width="2"/>
+      <text x="64" y="287" font-size="23" font-weight="700">Partner AWS account</text>
+      <g id="partner-registry">
+        <rect x="72" y="315" width="456" height="110" rx="9" fill="#f1faf8" stroke="#a7d9cc"/>
+        <use href="#aws-ai-category" x="92" y="337" width="60" height="60"/>
+        <text x="172" y="350" font-size="22" font-weight="700">AWS Agent Registry</text>
+        <text x="172" y="378" font-size="16">Catalog metadata, descriptors and status</text>
+        <text x="172" y="403" font-size="16" fill="#526579">Native submission, approval and discovery</text>
+      </g>
+      <g id="partner-artifact-store">
+        <rect x="72" y="455" width="456" height="110" rx="9" fill="#f6faee" stroke="#c7dba4"/>
+        <use href="#aws-s3" x="96" y="478" width="56" height="56"/>
+        <text x="172" y="490" font-size="22" font-weight="700">Amazon S3</text>
+        <text x="172" y="518" font-size="17">Private, versioned reusable bundles</text>
+        <text x="172" y="542" font-size="16" fill="#526579">Code, decisions, tests and asset metadata</text>
+      </g>
+      <g id="partner-access-controls">
+        <rect x="72" y="595" width="456" height="60" rx="8" fill="#fff6f7" stroke="#e8c3c8"/>
+        <use href="#aws-iam" x="88" y="605" width="40" height="40"/>
+        <use href="#aws-ram" x="144" y="605" width="40" height="40"/>
+        <text x="208" y="619" font-size="18" font-weight="700">AWS IAM + AWS RAM</text>
+        <text x="208" y="643" font-size="14" fill="#526579">Catalog permission ≠ artifact permission</text>
+      </g>
+    </g>
+    <g id="customer-authorized-workspace">
+      <rect x="840" y="120" width="560" height="560" rx="12" fill="#f5f9ff" stroke="#0972d3" stroke-width="2"/>
+      <text x="868" y="157" font-size="23" font-weight="700">Customer-authorized workspace</text>
+      <text x="868" y="184" font-size="17" fill="#526579">Customer identity, coding agent and project</text>
+      <g id="coding-agent">
+        <rect x="872" y="215" width="496" height="75" rx="9" fill="#ffffff" stroke="#a5b8ce"/>
+        <text x="1120" y="247" text-anchor="middle" font-size="22" font-weight="700">Coding agent</text>
+        <text x="1120" y="273" text-anchor="middle" font-size="16" fill="#526579">Uses its configured model to choose tools and assets</text>
+      </g>
+      <path d="M980 290V345" fill="none" stroke="#526579" stroke-width="2" marker-end="url(#arrow)"/>
+      <path d="M1244 290V345" fill="none" stroke="#526579" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="1115" y="324" text-anchor="middle" font-size="15" fill="#526579">Two MCP connections</text>
+      <g id="official-registry-mcp-connection">
+        <rect x="872" y="345" width="216" height="112" rx="9" fill="#ffffff" stroke="#a7d9cc"/>
+        <text x="980" y="376" text-anchor="middle" font-size="19" font-weight="700">Registry MCP</text>
+        <text x="980" y="404" text-anchor="middle" font-size="16">Official AWS SigV4 proxy</text>
+        <text x="980" y="434" text-anchor="middle" font-size="13" fill="#526579">Customer catalog-reader identity</text>
+      </g>
+      <g id="shape-local-tools">
+        <rect x="1120" y="345" width="248" height="112" rx="9" fill="#f6f3ff" stroke="#a79ae7"/>
+        <text x="1244" y="377" text-anchor="middle" font-size="22" font-weight="700" fill="#5542aa">SHAPE</text>
+        <text x="1244" y="405" text-anchor="middle" font-size="17">MCP / CLI / TypeScript API</text>
+        <text x="1244" y="434" text-anchor="middle" font-size="14" fill="#526579">Verify, plan, activate and retain origin</text>
+      </g>
+      <g id="customer-repository">
+        <rect x="872" y="580" width="496" height="72" rx="9" fill="#ffffff" stroke="#a5b8ce"/>
+        <text x="896" y="611" font-size="21" font-weight="700">Customer repository</text>
+        <text x="896" y="636" font-size="15" fill="#526579">Selected assets + decisions · private local receipts and proof</text>
+      </g>
+      <path d="M1326 457V580" fill="none" stroke="#5542aa" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="1308" y="561" text-anchor="end" font-size="14" fill="#5542aa">Approved local writes</text>
+    </g>
+    <g id="catalog-connection">
+      <path d="M872 390H708V370H528" fill="none" stroke="#526579" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <text x="687" y="324" text-anchor="middle" font-size="19" font-weight="700">Catalog discovery</text>
+      <text x="687" y="349" text-anchor="middle" font-size="15" fill="#526579">Signed requests and record metadata</text>
+      <path d="M1120 400H1104V474H810V390" fill="none" stroke="#718096" stroke-width="1.8"/>
+      <circle cx="810" cy="390" r="3.5" fill="#526579"/>
+      <text x="982" y="497" text-anchor="middle" font-size="13" fill="#526579">SHAPE refreshes exact approved metadata</text>
+    </g>
+    <g id="artifact-connection">
+      <path d="M1244 457V513H528" fill="none" stroke="#526579" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <text x="690" y="488" text-anchor="middle" font-size="19" font-weight="700">Exact bundle reads</text>
+      <text x="690" y="541" text-anchor="middle" font-size="15" fill="#526579">Separate IAM / STS artifact access</text>
+    </g>
+    <g id="reference-supporting-resources">
+      <rect x="40" y="726" width="520" height="122" rx="10" fill="#f8f9fb" stroke="#b6c2ce" stroke-dasharray="6 5"/>
+      <text x="64" y="758" font-size="19" font-weight="700">Also provisioned by the partner reference stack</text>
+      <text x="64" y="791" font-size="17" fill="#526579">KMS encryption · CloudTrail · access-log storage</text>
+      <text x="64" y="822" font-size="17" fill="#526579">Optional evidence reporting: S3, Glue and Athena</text>
+    </g>
+    <g id="optional-customer-execution">
+      <rect x="840" y="726" width="560" height="122" rx="10" fill="#ffffff" stroke="#b6c2ce" stroke-dasharray="6 5"/>
+      <text x="864" y="756" font-size="19" font-weight="700">Customer AWS account · optional execution</text>
+      <use href="#aws-agentcore" x="868" y="779" width="48" height="48"/>
+      <text x="934" y="797" font-size="19">AgentCore reference or your own runtime</text>
+      <text x="934" y="824" font-size="15" fill="#526579">Separate execution identity, configuration and validation</text>
+    </g>
+    <path d="M1368 414H1418V706H1290V726" fill="none" stroke="#718096" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+    <text x="1288" y="704" text-anchor="end" font-size="14" fill="#526579">Installed native gate only</text>
+    <text x="40" y="886" font-size="16" fill="#526579">SHAPE runs on the builder host, not as a hosted AWS service. Discovery and activation do not automatically export customer evidence.</text>
+  </g>
+</svg>

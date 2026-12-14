@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="450" viewBox="0 0 1100 450" role="img" aria-labelledby="title description">
+  <title id="title">SHAPE connects the partner portfolio to customer delivery</title>
+  <desc id="description">The partner catalogs reviewed assets and their decisions. A coding agent uses SHAPE to resolve exact versions and obtain approval for installation. The customer team adapts and validates in its own project. Only permitted learning returns through partner review for future reuse.</desc>
+  <defs>
+    <marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#b39aff"/>
+    </marker>
+    <marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#48c8f5"/>
+    </marker>
+    <marker id="teal-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#00d6b5"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="450" rx="16" fill="#0a0f1e"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="40" y="48" font-size="24" font-weight="700" fill="#f1f5fb">A stronger starting point for the next engagement</text>
+    <text x="40" y="78" font-size="17" fill="#b8c5d6">Find the asset. Understand the decisions. Adapt and validate it.</text>
+
+    <rect x="40" y="110" width="300" height="205" rx="12" fill="#11182a" stroke="#00d6b5" stroke-width="1.5"/>
+    <text x="60" y="149" font-size="22" font-weight="700" fill="#00d6b5">Partner portfolio</text>
+    <text x="60" y="186" font-size="18" fill="#f1f5fb">Catalog reviewed assets</text>
+    <text x="60" y="216" font-size="18" fill="#f1f5fb">Keep decisions and limitations</text>
+    <text x="60" y="246" font-size="18" fill="#f1f5fb">Maintain owners and versions</text>
+    <text x="60" y="286" font-size="15" fill="#b8c5d6">AWS Agent Registry + source stores</text>
+
+    <path d="M 350 212 H 365" fill="none" stroke="#b39aff" stroke-width="3" marker-end="url(#purple-arrow)"/>
+    <rect x="400" y="110" width="300" height="205" rx="12" fill="#182032" stroke="#b39aff" stroke-width="1.5"/>
+    <text x="420" y="149" font-size="22" font-weight="700" fill="#b39aff">Coding agent + SHAPE</text>
+    <text x="420" y="186" font-size="18" fill="#f1f5fb">Discover for the problem</text>
+    <text x="420" y="216" font-size="18" fill="#f1f5fb">Resolve and verify versions</text>
+    <text x="420" y="246" font-size="18" fill="#f1f5fb">Review and approve installation</text>
+    <text x="420" y="286" font-size="15" fill="#b8c5d6">MCP workflows, CLI and API</text>
+
+    <path d="M 710 212 H 725" fill="none" stroke="#48c8f5" stroke-width="3" marker-end="url(#blue-arrow)"/>
+    <rect x="760" y="110" width="300" height="205" rx="12" fill="#11182a" stroke="#48c8f5" stroke-width="1.5"/>
+    <text x="780" y="149" font-size="22" font-weight="700" fill="#48c8f5">Customer project</text>
+    <text x="780" y="186" font-size="18" fill="#f1f5fb">Adapt in the existing repository</text>
+    <text x="780" y="216" font-size="18" fill="#f1f5fb">Run and validate natively</text>
+    <text x="780" y="246" font-size="18" fill="#f1f5fb">Record changes and evidence</text>
+    <text x="780" y="286" font-size="15" fill="#b8c5d6">Customer permissions and tooling</text>
+
+    <path d="M 910 315 V 365 H 190 V 325" fill="none" stroke="#00d6b5" stroke-width="2" marker-end="url(#teal-arrow)"/>
+    <rect x="285" y="342" width="530" height="46" rx="7" fill="#182032" stroke="#00d6b5"/>
+    <text x="550" y="371" text-anchor="middle" font-size="18" font-weight="700" fill="#f1f5fb">Permitted learning → partner review → next version</text>
+    <text x="550" y="425" text-anchor="middle" font-size="16" fill="#b8c5d6">Customer data and proprietary work are not automatically exported.</text>
+  </g>
+</svg>

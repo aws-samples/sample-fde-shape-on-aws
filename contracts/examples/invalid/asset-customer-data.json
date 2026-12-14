@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "shape.asset.v1",
+  "kind": "HARNESS_BLUEPRINT",
+  "recordType": "CUSTOM",
+  "name": "foundation",
+  "displayName": "Reusable Agent Foundation",
+  "version": "1.0.0",
+  "owner": {
+    "primary": "agent-platform-team",
+    "secondary": "delivery-engineering"
+  },
+  "tier": "COMMUNITY",
+  "description": "Provides a reusable project foundation with explicit placement recipes, native tool handoffs, validation expectations, and customer-boundary controls.",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-09-21",
+      "change": "Introduced the first generalized and customer-independent foundation.",
+      "authorAlias": "delivery-engineering"
+    }
+  ],
+  "source": {
+    "uri": "https://artifacts.example.org/foundation/releases/1.0.0",
+    "immutableRef": "release-1.0.0",
+    "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "license": "MIT-0",
+    "provenance": "ORIGINAL"
+  },
+  "applicability": {
+    "useCaseFamilies": ["document-operations"],
+    "businessTasks": ["document-review"],
+    "compatibleTargets": ["agent-project"],
+    "prerequisites": ["A customer-owned source repository"],
+    "incompatibleWhen": ["The project does not permit external reusable assets"]
+  },
+  "dependencies": ["skill.document-review@1.0.0"],
+  "activationRecipeRefs": ["recipe.harness-foundation.extend@1.0.0"],
+  "proof": {
+    "enforcement": "DOCUMENTED",
+    "knownLimitations": [
+      "The blueprint does not choose customer identity, network, or release controls."
+    ]
+  },
+  "dataBoundary": {
+    "customerDataIncluded": true,
+    "customerIdentifiersIncluded": false,
+    "sanitizedForReuse": true
+  },
+  "lineage": {
+    "derivedFrom": [],
+    "replaces": [],
+    "supersededBy": []
+  },
+  "publicationState": "PUBLISHED"
+}

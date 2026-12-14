@@ -1,0 +1,7 @@
+@prefix ex: <https://project-shape.dev/fixtures/p2p/invalid/missing-absolute-cap#> .
+@prefix p2p: <https://project-shape.dev/ontology/p2p/v1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:tolerance
+    a p2p:ToleranceRule ;
+    p2p:percentageCap "5"^^xsd:decimal .

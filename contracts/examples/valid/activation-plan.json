@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "shape.activation-plan.v1",
+  "planId": "af64fa5a-da97-53d1-9326-564e99d005d7",
+  "mode": "EXTEND",
+  "baselineRef": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "recipeRef": "recipe.harness-foundation.extend@1.0.0",
+  "assetRefs": [
+    "harness-blueprint.foundation@1.0.0",
+    "skill.document-review@1.0.0"
+  ],
+  "dryRun": true,
+  "actions": [
+    {
+      "actionId": "add-document-skill",
+      "classification": "ADD_NEW",
+      "assetRef": "skill.document-review@1.0.0",
+      "sourcePath": "skills/document-review/SKILL.md",
+      "sourceDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "targetPath": "skills/document-review/SKILL.md",
+      "rationale": "The scoped baseline contains no equivalent document review skill at the target path.",
+      "dependsOn": []
+    }
+  ],
+  "handoffs": [
+    {
+      "tool": "agentcore",
+      "operation": "deploy",
+      "workingDirectory": ".",
+      "execution": "OPERATOR_REQUIRED"
+    }
+  ],
+  "unresolved": []
+}

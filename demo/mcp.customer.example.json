@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "shape": {
+      "command": "/ABSOLUTE/PATH/TO/SUPPORTED/node",
+      "args": ["/ABSOLUTE/PATH/TO/SHAPE/packages/mcp-server/dist/index.js"],
+      "env": {
+        "SHAPE_WORKFLOW_CONFIG": "/ABSOLUTE/PRIVATE/PATH/customer-workflows.json",
+        "SHAPE_WORKFLOW_ADAPTER_MODULE": "/ABSOLUTE/PATH/TO/SHAPE/integrations/aws/configured-workflows.mjs"
+      }
+    },
+    "agent-registry": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "mcp-proxy-for-aws-cli==1.8.0",
+        "mcp-proxy-for-aws",
+        "https://agent-registry.AWS_REGION.api.aws/registry/PARTNER_REGISTRY_ID/mcp",
+        "--service",
+        "agent-registry",
+        "--region",
+        "AWS_REGION",
+        "--profile",
+        "CUSTOMER_CATALOG_READER_PROFILE",
+        "--disable-telemetry"
+      ]
+    }
+  }
+}

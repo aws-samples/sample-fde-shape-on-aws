@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "shape.customer-baseline.v1",
+  "scope": {
+    "useCaseAlias": "document-review",
+    "repositoryPaths": ["agent", "skills", "evaluations"]
+  },
+  "confirmedByAlias": "platform-owner",
+  "completenessDisclaimer": "This baseline is scoped to the authorized paths and current use case. It does not claim complete discovery of the customer estate.",
+  "repository": {
+    "layout": "MONOREPO",
+    "primaryLanguages": ["python", "typescript"],
+    "confidence": "OBSERVED"
+  },
+  "infrastructure": [],
+  "deliveryPipelines": [],
+  "agentPlatforms": [],
+  "networkZones": [],
+  "identityPatterns": [],
+  "observability": [],
+  "existingAssets": [],
+  "customerCatalogs": [],
+  "integrationEndpoints": [
+    {
+      "alias": "service.internal.example",
+      "interface": "REST",
+      "capabilityAliases": ["read-document"],
+      "confidence": "DECLARED"
+    }
+  ],
+  "customerRules": [
+    {
+      "ruleId": "review-before-release",
+      "statement": "All changes require security review before deployment to the managed runtime",
+      "confidence": "DECLARED"
+    }
+  ]
+}

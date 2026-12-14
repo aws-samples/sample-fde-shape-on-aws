@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/cli" },
+    { "path": "packages/mcp-server" },
+    { "path": "infra/partner" },
+    { "path": "infra/customer-fixture" },
+    { "path": "tsconfig.tests.json" }
+  ]
+}

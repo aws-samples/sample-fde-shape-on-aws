@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "shape.events.v1",
+  "eventId": "af64fa5a-da97-53d1-9326-564e99d005d7",
+  "eventType": "SHAPE.AssetActivated",
+  "occurredAt": "2026-09-21T17:30:00Z",
+  "assetRef": "skill.document-review@1.0.0",
+  "podAlias": "pod-north",
+  "engagementRef": "eng-4f6a72d1",
+  "source": "SHAPE_CLI",
+  "activationMode": "EXTEND"
+}

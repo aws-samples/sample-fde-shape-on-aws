@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "shape.fixture-history.v1",
+  "commits": [
+    {
+      "message": "Establish customer delivery foundation",
+      "timestamp": "2026-09-01T16:00:00Z",
+      "files": [
+        {
+          "source": "infra/customer-fixture/repository/README.md",
+          "target": "README.md"
+        },
+        {
+          "source": "infra/customer-fixture/repository/package.json",
+          "target": "package.json"
+        },
+        {
+          "source": "infra/customer-fixture/repository/package-lock.json",
+          "target": "package-lock.json"
+        },
+        {
+          "source": "infra/customer-fixture/repository/scripts/cdk-bundle-remediation.mjs",
+          "target": "scripts/cdk-bundle-remediation.mjs"
+        },
+        {
+          "source": "infra/customer-fixture/repository/scripts/repair-cdk-minimatch.mjs",
+          "target": "scripts/repair-cdk-minimatch.mjs"
+        },
+        {
+          "source": "infra/customer-fixture/repository/.gitignore",
+          "target": ".gitignore"
+        },
+        {
+          "source": "infra/customer-fixture/repository/tsconfig.json",
+          "target": "tsconfig.json"
+        },
+        {
+          "source": "infra/customer-fixture/repository/cdk.json",
+          "target": "cdk.json"
+        },
+        {
+          "source": "infra/customer-fixture/repository/infra/bin/app.ts",
+          "target": "infra/bin/app.ts"
+        },
+        {
+          "source": "infra/customer-fixture/src/customer-foundation-stack.ts",
+          "target": "infra/lib/customer-foundation-stack.ts"
+        }
+      ]
+    },
+    {
+      "message": "Add customer release controls",
+      "timestamp": "2026-09-05T16:00:00Z",
+      "files": [
+        {
+          "source": "infra/customer-fixture/repository/.github/workflows/release.yml",
+          "target": ".github/workflows/release.yml"
+        }
+      ]
+    },
+    {
+      "message": "Add initial AgentCore runtime project",
+      "timestamp": "2026-09-10T16:00:00Z",
+      "files": [
+        {
+          "source": "infra/customer-fixture/repository/history/agentcore-v1.json",
+          "target": "agentcore/agentcore.json"
+        },
+        {
+          "source": "infra/customer-fixture/repository/app/existing_agent/main.py",
+          "target": "app/existing_agent/main.py"
+        },
+        {
+          "source": "infra/customer-fixture/repository/app/existing_agent/pyproject.toml",
+          "target": "app/existing_agent/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "message": "Add customer evaluation overlay",
+      "timestamp": "2026-09-15T16:00:00Z",
+      "files": [
+        {
+          "source": "infra/customer-fixture/repository/agentcore/agentcore.json",
+          "target": "agentcore/agentcore.json"
+        },
+        {
+          "source": "infra/customer-fixture/repository/skills/customer-invoice-review/SKILL.md",
+          "target": "skills/customer-invoice-review/SKILL.md"
+        },
+        {
+          "source": "infra/customer-fixture/repository/evaluations/customer-overlay/cases.json",
+          "target": "evaluations/customer-overlay/cases.json"
+        }
+      ]
+    }
+  ]
+}

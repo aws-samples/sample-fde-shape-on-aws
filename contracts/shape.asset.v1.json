@@ -1,0 +1,489 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-shape.dev/contracts/shape.asset.v1.json",
+  "title": "SHAPE reusable asset envelope",
+  "description": "A strict, content-free envelope for a reusable partner delivery asset. Field descriptions begin with their privacy classification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "recordType",
+    "name",
+    "displayName",
+    "version",
+    "owner",
+    "tier",
+    "description",
+    "changelog",
+    "source",
+    "applicability",
+    "dependencies",
+    "activationRecipeRefs",
+    "proof",
+    "dataBoundary",
+    "lineage",
+    "publicationState"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "description": "[PARTNER-SAFE] Contract discriminator.",
+      "const": "shape.asset.v1"
+    },
+    "kind": {
+      "description": "[PARTNER-SAFE] SHAPE asset kind. Partner extensions use a reverse-domain name.",
+      "oneOf": [
+        {
+          "enum": [
+            "SKILL",
+            "MCP",
+            "AGENT",
+            "HARNESS_BLUEPRINT",
+            "EVALUATION_PACK",
+            "DOMAIN_PACK",
+            "POLICY_PACK",
+            "DELIVERY_GUIDE",
+            "DECISION_RECORD"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^com\\.[a-z0-9]+(?:[.-][a-z0-9]+)*\\.[a-z][a-z0-9-]*$",
+          "maxLength": 128
+        }
+      ]
+    },
+    "recordType": {
+      "description": "[PARTNER-SAFE] Agent Registry record type used to publish the asset.",
+      "enum": ["SKILL", "MCP", "AGENT", "CUSTOM"]
+    },
+    "name": {
+      "description": "[PARTNER-SAFE] Stable lower-case asset name without a version.",
+      "type": "string",
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$",
+      "maxLength": 64
+    },
+    "displayName": {
+      "description": "[PARTNER-SAFE] Human-readable asset label.",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "version": {
+      "description": "[PARTNER-SAFE] Exact immutable semantic version.",
+      "$ref": "#/$defs/semver"
+    },
+    "owner": {
+      "description": "[PARTNER-CONFIDENTIAL] Partner team or role aliases accountable for the asset.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "secondary"],
+      "properties": {
+        "primary": {
+          "description": "[PARTNER-CONFIDENTIAL] Primary owner alias; not a person name or email address.",
+          "$ref": "#/$defs/alias"
+        },
+        "secondary": {
+          "description": "[PARTNER-CONFIDENTIAL] Secondary owner alias; not a person name or email address.",
+          "$ref": "#/$defs/alias"
+        }
+      }
+    },
+    "tier": {
+      "description": "[PARTNER-SAFE] Partner trust tier for this exact asset version.",
+      "enum": ["COMMUNITY", "VERIFIED"]
+    },
+    "description": {
+      "description": "[PARTNER-SAFE] Plain-language purpose, appropriate use, and boundary statement.",
+      "type": "string",
+      "minLength": 100,
+      "maxLength": 300
+    },
+    "changelog": {
+      "description": "[PARTNER-SAFE] Newest-first version history. The first version must equal the envelope version; this cross-field invariant is checked by SHAPE core.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["version", "date", "change", "authorAlias"],
+        "properties": {
+          "version": {
+            "description": "[PARTNER-SAFE] Exact version changed.",
+            "$ref": "#/$defs/semver"
+          },
+          "date": {
+            "description": "[PARTNER-SAFE] Calendar date of the change.",
+            "type": "string",
+            "format": "date"
+          },
+          "change": {
+            "description": "[PARTNER-SAFE] Generalized change summary without customer details.",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 240
+          },
+          "authorAlias": {
+            "description": "[PARTNER-CONFIDENTIAL] Partner role or team alias responsible for the change.",
+            "$ref": "#/$defs/alias"
+          }
+        }
+      }
+    },
+    "source": {
+      "description": "[PARTNER-CONFIDENTIAL] Immutable artifact location and integrity metadata. Artifact content is not embedded.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "immutableRef", "digest", "license", "provenance"],
+      "properties": {
+        "uri": {
+          "description": "[PARTNER-CONFIDENTIAL] Artifact repository or object URI. Mutable ref suffixes are rejected.",
+          "type": "string",
+          "format": "uri",
+          "maxLength": 1024,
+          "not": {
+            "pattern": "(?:@(?:latest|main|master)$|:latest$|/(?:main|master)$)"
+          }
+        },
+        "immutableRef": {
+          "description": "[PARTNER-SAFE] Immutable commit, object version, image digest, or release tag.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:+/-]{6,255}$"
+        },
+        "digest": {
+          "description": "[PARTNER-SAFE] SHA-256 digest of the resolved artifact bytes.",
+          "$ref": "#/$defs/digest"
+        },
+        "license": {
+          "description": "[PUBLIC] SPDX license expression or identifier.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-.+ ()]*$",
+          "maxLength": 100
+        },
+        "provenance": {
+          "description": "[PARTNER-SAFE] How this reusable asset originated, without customer identity or content.",
+          "enum": ["ORIGINAL", "GENERALIZED", "DERIVED"]
+        }
+      }
+    },
+    "applicability": {
+      "description": "[PARTNER-SAFE] Search and selection metadata for appropriate reuse.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "useCaseFamilies",
+        "businessTasks",
+        "compatibleTargets",
+        "prerequisites",
+        "incompatibleWhen"
+      ],
+      "properties": {
+        "useCaseFamilies": {
+          "description": "[PARTNER-SAFE] Generalized use-case family slugs.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/slug"
+          }
+        },
+        "businessTasks": {
+          "description": "[PARTNER-SAFE] Generalized business-task slugs.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/slug"
+          }
+        },
+        "compatibleTargets": {
+          "description": "[PARTNER-SAFE] Runtime or project target aliases known to be compatible.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/slug"
+          }
+        },
+        "prerequisites": {
+          "description": "[PARTNER-SAFE] Generalized prerequisites; no environment identifiers.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 160
+          }
+        },
+        "incompatibleWhen": {
+          "description": "[PARTNER-SAFE] Generalized conditions under which the asset should not be selected.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 160
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "description": "[PARTNER-SAFE] Exact reusable asset versions required by this asset.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/assetRef"
+      }
+    },
+    "activationRecipeRefs": {
+      "description": "[PARTNER-SAFE] Exact recipe versions that describe supported activation modes.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/recipeRef"
+      }
+    },
+    "proof": {
+      "description": "[PARTNER-SAFE] Reusable validation expectations and known limits.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enforcement", "knownLimitations"],
+      "properties": {
+        "baselineEvaluation": {
+          "description": "[PARTNER-SAFE] Exact evaluation-pack asset used as a reusable baseline.",
+          "$ref": "#/$defs/assetRef"
+        },
+        "enforcement": {
+          "description": "[PARTNER-SAFE] Strength of the reusable validation expectation.",
+          "enum": ["NONE", "DOCUMENTED", "GATED"]
+        },
+        "knownLimitations": {
+          "description": "[PARTNER-SAFE] Explicit limits; an empty list is not accepted.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 240
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "enforcement": {
+                "description": "[PARTNER-SAFE] Conditional check for gated proof enforcement.",
+                "const": "GATED"
+              }
+            },
+            "required": ["enforcement"]
+          },
+          "then": {
+            "properties": {
+              "baselineEvaluation": {
+                "description": "[PARTNER-SAFE] Exact evaluation-pack asset required by gated proof enforcement.",
+                "$ref": "#/$defs/assetRef"
+              }
+            },
+            "required": ["baselineEvaluation"]
+          }
+        }
+      ]
+    },
+    "dataBoundary": {
+      "description": "[PARTNER-SAFE] Machine-enforced statement that the reusable asset is customer-independent.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "customerDataIncluded",
+        "customerIdentifiersIncluded",
+        "sanitizedForReuse"
+      ],
+      "properties": {
+        "customerDataIncluded": {
+          "description": "[PARTNER-SAFE] Must remain false for any partner-catalog asset.",
+          "const": false
+        },
+        "customerIdentifiersIncluded": {
+          "description": "[PARTNER-SAFE] Must remain false for any partner-catalog asset.",
+          "const": false
+        },
+        "sanitizedForReuse": {
+          "description": "[PARTNER-SAFE] Confirms that reusable content was generalized outside the customer implementation.",
+          "const": true
+        }
+      }
+    },
+    "lineage": {
+      "description": "[PARTNER-SAFE] Exact reusable asset lineage; never customer repository lineage.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["derivedFrom", "replaces", "supersededBy"],
+      "properties": {
+        "derivedFrom": {
+          "description": "[PARTNER-SAFE] Exact reusable parent asset versions.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/assetRef"
+          }
+        },
+        "replaces": {
+          "description": "[PARTNER-SAFE] Exact older assets replaced by this version.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/assetRef"
+          }
+        },
+        "supersededBy": {
+          "description": "[PARTNER-SAFE] Exact newer asset versions, when known.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/assetRef"
+          }
+        }
+      }
+    },
+    "classification": {
+      "description": "[PARTNER-CONFIDENTIAL] Optional partner portfolio metadata. It is not copied into customer implementations.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "intakeCategory": {
+          "description": "[PARTNER-CONFIDENTIAL] Partner-defined intake category used for internal portfolio reporting.",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "harnessLayer": {
+          "description": "[PARTNER-CONFIDENTIAL] Optional partner-defined harness-layer index used for internal classification.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "pathway": {
+          "description": "[PARTNER-CONFIDENTIAL] Optional strategic pathway classification.",
+          "enum": ["GROUND", "ORCHESTRATE", "PROVE"]
+        }
+      }
+    },
+    "publicationState": {
+      "description": "[PARTNER-SAFE] Partner publication lifecycle state, distinct from Registry approval status.",
+      "enum": ["DRAFT", "PUBLISHED", "DEPRECATED", "QUARANTINED"]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "description": "[PARTNER-SAFE] Conditional check for the native skill kind.",
+            "const": "SKILL"
+          }
+        },
+        "required": ["kind"]
+      },
+      "then": {
+        "properties": {
+          "recordType": {
+            "description": "[PARTNER-SAFE] Native Registry record type required for a skill.",
+            "const": "SKILL"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "description": "[PARTNER-SAFE] Conditional check for the native MCP kind.",
+            "const": "MCP"
+          }
+        },
+        "required": ["kind"]
+      },
+      "then": {
+        "properties": {
+          "recordType": {
+            "description": "[PARTNER-SAFE] Native Registry record type required for an MCP server.",
+            "const": "MCP"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "description": "[PARTNER-SAFE] Conditional check for the native agent kind.",
+            "const": "AGENT"
+          }
+        },
+        "required": ["kind"]
+      },
+      "then": {
+        "properties": {
+          "recordType": {
+            "description": "[PARTNER-SAFE] Native Registry record type required for an agent.",
+            "const": "AGENT"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "description": "[PARTNER-SAFE] Conditional check for a SHAPE custom kind.",
+            "not": {
+              "enum": ["SKILL", "MCP", "AGENT"]
+            }
+          }
+        },
+        "required": ["kind"]
+      },
+      "then": {
+        "properties": {
+          "recordType": {
+            "description": "[PARTNER-SAFE] Registry custom record type required for non-native SHAPE kinds.",
+            "const": "CUSTOM"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "alias": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,63}$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$",
+      "maxLength": 64
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "assetRef": {
+      "type": "string",
+      "pattern": "^(?!.*[0-9]{12})[a-z][a-z0-9.-]{1,126}[a-z0-9]@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$",
+      "maxLength": 160
+    },
+    "recipeRef": {
+      "type": "string",
+      "pattern": "^recipe\\.[a-z0-9](?:[a-z0-9.-]{0,124}[a-z0-9])?@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "maxLength": 160
+    }
+  }
+}

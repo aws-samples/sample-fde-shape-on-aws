@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "shape.asset.v1",
+  "kind": "MCP",
+  "recordType": "MCP",
+  "name": "sap-odata-p2p",
+  "displayName": "SAP OData-Shaped P2P MCP",
+  "version": "1.0.1",
+  "owner": {
+    "primary": "p2p-domain-maintainers",
+    "secondary": "partner-fde-enablement"
+  },
+  "tier": "COMMUNITY",
+  "description": "Provides a customer-independent MCP server with bounded SAP OData-shaped P2P reads and one approval-bound invoice-note action; live endpoints and credentials remain customer-local.",
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-14",
+      "change": "Added the non-production notice and updated exact sample recipe and dependency references.",
+      "authorAlias": "p2p-domain-maintainers"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-09-21",
+      "change": "Introduced the stable synthetic SAP-shaped adapter, native MCP descriptors, and controlled-write boundary.",
+      "authorAlias": "p2p-domain-maintainers"
+    }
+  ],
+  "source": {
+    "license": "MIT-0",
+    "provenance": "ORIGINAL"
+  },
+  "applicability": {
+    "useCaseFamilies": ["procure-to-pay"],
+    "businessTasks": [
+      "invoice-exception-resolution",
+      "supplier-invoice-triage"
+    ],
+    "compatibleTargets": [
+      "agentcore-gateway",
+      "mcp-stdio-client",
+      "strands-runtime"
+    ],
+    "prerequisites": [
+      "A customer-owned adapter, authentication path, field allowlist, and approval verifier for live SAP use",
+      "An enforced authorization decision before constructing approval evidence for the controlled write"
+    ],
+    "incompatibleWhen": [
+      "The workflow requires delete, supplier bank-detail mutation, generic updates, or unapproved writes",
+      "The consumer cannot keep live SAP endpoints, credentials, records, and audit evidence inside the customer boundary"
+    ]
+  },
+  "dependencies": ["policy-pack.p2p-writeback-v1@1.0.1"],
+  "activationRecipeRefs": [
+    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
+    "recipe.p2p-exception-resolution.extend@1.0.1",
+    "recipe.p2p-exception-resolution.adapt@1.0.1"
+  ],
+  "proof": {
+    "baselineEvaluation": "evaluation-pack.invoice-exception-v1@1.0.1",
+    "enforcement": "GATED",
+    "knownLimitations": [
+      "The public fixture is SAP-shaped and does not prove live SAP connectivity, authorization, metadata compatibility, or write behavior.",
+      "The contract omits arbitrary OData expressions, batches, deletes, function imports, and generic create or update operations.",
+      "A trusted customer-local verifier must supply approval evidence in live deployments."
+    ]
+  },
+  "dataBoundary": {
+    "customerDataIncluded": false,
+    "customerIdentifiersIncluded": false,
+    "sanitizedForReuse": true
+  },
+  "lineage": {
+    "derivedFrom": [],
+    "replaces": ["mcp.sap-odata-p2p@1.0.0"],
+    "supersededBy": []
+  },
+  "classification": {
+    "pathway": "GROUND"
+  },
+  "publicationState": "PUBLISHED"
+}

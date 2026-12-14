@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "shape.evaluator-bindings.v1",
+  "evaluators": [
+    {
+      "alias": "skill_selection",
+      "type": "BUILTIN",
+      "evaluatorId": "Builtin.SkillSelectionAccuracy",
+      "level": "TOOL_CALL",
+      "availability": "WHEN_SUPPORTED",
+      "referenceField": "referenceInputs.expectedSkillSelections"
+    },
+    {
+      "alias": "instruction_following",
+      "type": "BUILTIN",
+      "evaluatorId": "Builtin.SkillInstructionFollowing",
+      "level": "TOOL_CALL",
+      "availability": "WHEN_SUPPORTED",
+      "referenceField": "referenceInputs.assertions"
+    },
+    {
+      "alias": "correctness",
+      "type": "CUSTOM_CODE",
+      "level": "SESSION",
+      "entrypoint": "src/evaluators/correctness.py",
+      "inputContract": "shape.local-evaluator-input.v1",
+      "outputContract": "shape.local-evaluator-result.v1",
+      "deterministic": true
+    },
+    {
+      "alias": "trajectory_tool_use",
+      "type": "CUSTOM_CODE",
+      "level": "SESSION",
+      "entrypoint": "src/evaluators/trajectory.py",
+      "inputContract": "shape.local-evaluator-input.v1",
+      "outputContract": "shape.local-evaluator-result.v1",
+      "deterministic": true
+    }
+  ]
+}

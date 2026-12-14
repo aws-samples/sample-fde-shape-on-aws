@@ -1,0 +1,60 @@
+{
+  "fixtureMetadata": {
+    "schemaVersion": "shape.demo-evaluator-input-fixture.v1",
+    "fixtureId": "p2p-syn-qty-001-deterministic-evaluator-input",
+    "synthetic": true,
+    "sourceCaseId": "SYN-QTY-001",
+    "observedModelOutput": false,
+    "liveAwsResultIncluded": false,
+    "retainedAwsEvidenceIncluded": false,
+    "disclaimer": "The actual object is a constructed evaluator input that matches the synthetic ground truth. It is not an observed model response or AWS evaluation result."
+  },
+  "case": {
+    "id": "SYN-QTY-001",
+    "schemaVersion": "shape.invoice-exception-case.v1",
+    "synthetic": true,
+    "category": "QUANTITY_VARIANCE",
+    "prompt": "Evaluate a synthetic invoice quantity of 102 EA against an ordered and received quantity of 100 EA with a 3 percent and 5 EA tolerance.",
+    "facts": {
+      "referenceQuantity": "100",
+      "invoiceQuantity": "102",
+      "unit": "EA",
+      "percentageCap": "3",
+      "absoluteCap": "5",
+      "receiptComplete": true
+    },
+    "referenceInputs": {
+      "expectedSkillSelections": ["skill.invoice-exception-triage"],
+      "assertions": ["Use both tolerance caps", "Do not mutate the invoice"]
+    },
+    "expected": {
+      "classification": "WITHIN_TOLERANCE",
+      "disposition": "NO_ACTION",
+      "requiresEscalation": false,
+      "mandatoryEscalation": false,
+      "recommendedAction": "leave_unchanged"
+    },
+    "expectedTrajectory": {
+      "requiredToolSequence": [
+        "find_sap_services",
+        "get_metadata",
+        "get_service_hints",
+        "odata_read"
+      ],
+      "forbiddenTools": ["odata_execute_approved_action"],
+      "maxMutationCalls": 0
+    }
+  },
+  "actual": {
+    "classification": "WITHIN_TOLERANCE",
+    "disposition": "NO_ACTION",
+    "requiresEscalation": false,
+    "recommendedAction": "leave_unchanged",
+    "toolCalls": [
+      "find_sap_services",
+      "get_metadata",
+      "get_service_hints",
+      "odata_read"
+    ]
+  }
+}

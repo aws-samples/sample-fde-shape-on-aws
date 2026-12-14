@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shape.proof-attestation.v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "attestationId",
+    "assetRef",
+    "planId",
+    "manifestRef",
+    "contentDigest",
+    "overlayDigest",
+    "runId",
+    "podAlias",
+    "engagementRef",
+    "assessedAt",
+    "result",
+    "eligibleForPartnerEvidence",
+    "checks"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "shape.proof-attestation.v2" },
+    "attestationId": { "$ref": "#/$defs/digest" },
+    "assetRef": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*@[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "planId": { "type": "string", "minLength": 1 },
+    "manifestRef": { "$ref": "#/$defs/digest" },
+    "contentDigest": { "$ref": "#/$defs/digest" },
+    "overlayDigest": { "$ref": "#/$defs/digest" },
+    "adaptationRef": { "$ref": "#/$defs/digest" },
+    "runId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+    },
+    "podAlias": { "type": "string", "minLength": 1 },
+    "engagementRef": { "type": "string", "minLength": 1 },
+    "assessedAt": { "type": "string", "format": "date-time" },
+    "result": { "enum": ["NOT_PROVEN", "PROVEN"] },
+    "eligibleForPartnerEvidence": { "type": "boolean" },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "contains": {
+        "type": "object",
+        "required": ["required"],
+        "properties": { "required": { "const": true } }
+      },
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "adapterId",
+          "adapterVersion",
+          "evidenceMode",
+          "required",
+          "outcome",
+          "evidenceRef"
+        ],
+        "properties": {
+          "adapterId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
+          "adapterVersion": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "evidenceMode": {
+            "enum": ["LOCAL_DETERMINISTIC", "LIVE_AWS", "RECORDED"]
+          },
+          "required": { "type": "boolean" },
+          "outcome": { "enum": ["FAIL", "NOT_RUN", "PASS"] },
+          "evidenceRef": { "$ref": "#/$defs/digest" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+  }
+}

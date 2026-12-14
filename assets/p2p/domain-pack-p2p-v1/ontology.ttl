@@ -1,0 +1,185 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix p2p: <https://project-shape.dev/ontology/p2p/v1#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://project-shape.dev/ontology/p2p/v1>
+    a owl:Ontology ;
+    owl:versionIRI <https://project-shape.dev/ontology/p2p/v1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "Project SHAPE procure-to-pay ontology" ;
+    rdfs:comment "Customer-independent vocabulary for synthetic procure-to-pay matching and exception handling." .
+
+p2p:ProcurementDocument
+    a owl:Class ;
+    rdfs:label "Procurement document" .
+
+p2p:Supplier
+    a owl:Class ;
+    rdfs:label "Supplier" ;
+    rdfs:comment "An organization that supplies goods or services." .
+
+p2p:Invoice
+    a owl:Class ;
+    rdfs:subClassOf p2p:ProcurementDocument,
+        [
+            a owl:Restriction ;
+            owl:onProperty p2p:hasSupplier ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass p2p:Supplier
+        ] ;
+    rdfs:label "Invoice" .
+
+p2p:PurchaseOrder
+    a owl:Class ;
+    rdfs:subClassOf p2p:ProcurementDocument ;
+    rdfs:label "Purchase order" .
+
+p2p:GoodsReceipt
+    a owl:Class ;
+    rdfs:subClassOf p2p:ProcurementDocument ;
+    rdfs:label "Goods receipt" .
+
+p2p:LineItem
+    a owl:Class ;
+    rdfs:label "Line item" ;
+    rdfs:comment "A quantity-bearing row in a procurement document." .
+
+p2p:InvoiceLineItem
+    a owl:Class ;
+    rdfs:subClassOf p2p:LineItem ;
+    rdfs:label "Invoice line item" .
+
+p2p:PurchaseOrderLineItem
+    a owl:Class ;
+    rdfs:subClassOf p2p:LineItem ;
+    rdfs:label "Purchase order line item" .
+
+p2p:ExceptionType
+    a owl:Class ;
+    rdfs:label "Exception type" ;
+    rdfs:comment "A reusable classification for a procure-to-pay discrepancy." .
+
+p2p:ToleranceRule
+    a owl:Class ;
+    rdfs:label "Tolerance rule" ;
+    rdfs:comment "A rule containing both percentage and absolute quantity variance caps." .
+
+p2p:ApprovalAuthority
+    a owl:Class ;
+    rdfs:label "Approval authority" ;
+    rdfs:comment "A role authorized to decide or escalate a classified exception." .
+
+p2p:hasSupplier
+    a owl:ObjectProperty ;
+    rdfs:range p2p:Supplier ;
+    rdfs:label "has supplier" .
+
+p2p:hasLineItem
+    a owl:ObjectProperty ;
+    rdfs:domain p2p:ProcurementDocument ;
+    rdfs:range p2p:LineItem ;
+    rdfs:label "has line item" .
+
+p2p:referencesPurchaseOrder
+    a owl:ObjectProperty ;
+    rdfs:domain p2p:Invoice ;
+    rdfs:range p2p:PurchaseOrder ;
+    rdfs:label "references purchase order" .
+
+p2p:matchesPurchaseOrderLine
+    a owl:ObjectProperty ;
+    rdfs:domain p2p:InvoiceLineItem ;
+    rdfs:range p2p:PurchaseOrderLineItem ;
+    rdfs:label "matches purchase order line" .
+
+p2p:appliesToleranceRule
+    a owl:ObjectProperty ;
+    rdfs:domain p2p:LineItem ;
+    rdfs:range p2p:ToleranceRule ;
+    rdfs:label "applies tolerance rule" .
+
+p2p:receivedAgainstPurchaseOrder
+    a owl:ObjectProperty ;
+    rdfs:domain p2p:GoodsReceipt ;
+    rdfs:range p2p:PurchaseOrder ;
+    rdfs:label "received against purchase order" .
+
+p2p:hasExceptionType
+    a owl:ObjectProperty ;
+    rdfs:range p2p:ExceptionType ;
+    rdfs:label "has exception type" .
+
+p2p:requiresApprovalAuthority
+    a owl:ObjectProperty ;
+    rdfs:range p2p:ApprovalAuthority ;
+    rdfs:label "requires approval authority" .
+
+p2p:supplierReference
+    a owl:DatatypeProperty ;
+    rdfs:domain p2p:Supplier ;
+    rdfs:range xsd:string ;
+    rdfs:label "supplier reference" .
+
+p2p:documentReference
+    a owl:DatatypeProperty ;
+    rdfs:domain p2p:ProcurementDocument ;
+    rdfs:range xsd:string ;
+    rdfs:label "document reference" .
+
+p2p:lineNumber
+    a owl:DatatypeProperty ;
+    rdfs:domain p2p:LineItem ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "line number" .
+
+p2p:orderedQuantity
+    a owl:DatatypeProperty ;
+    rdfs:domain p2p:PurchaseOrderLineItem ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "ordered quantity" .
+
+p2p:invoicedQuantity
+    a owl:DatatypeProperty ;
+    rdfs:domain p2p:InvoiceLineItem ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "invoiced quantity" .
+
+p2p:percentageCap
+    a owl:DatatypeProperty ;
+    rdfs:domain p2p:ToleranceRule ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "percentage cap" ;
+    rdfs:comment "Maximum positive quantity variance as a percentage of ordered quantity; 5 means five percent." .
+
+p2p:absoluteQuantityCap
+    a owl:DatatypeProperty ;
+    rdfs:domain p2p:ToleranceRule ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "absolute quantity cap" ;
+    rdfs:comment "Maximum positive quantity variance in the line item's quantity unit." .
+
+p2p:orderDate
+    a owl:DatatypeProperty ;
+    rdfs:domain p2p:PurchaseOrder ;
+    rdfs:range xsd:date ;
+    rdfs:label "order date" .
+
+p2p:receiptDate
+    a owl:DatatypeProperty ;
+    rdfs:domain p2p:GoodsReceipt ;
+    rdfs:range xsd:date ;
+    rdfs:label "receipt date" .
+
+p2p:exceptionCode
+    a owl:DatatypeProperty ;
+    rdfs:domain p2p:ExceptionType ;
+    rdfs:range xsd:string ;
+    rdfs:label "exception code" .
+
+p2p:authorityRole
+    a owl:DatatypeProperty ;
+    rdfs:domain p2p:ApprovalAuthority ;
+    rdfs:range xsd:string ;
+    rdfs:label "authority role" .

@@ -1,0 +1,71 @@
+@prefix ex: <https://project-shape.dev/fixtures/p2p/valid#> .
+@prefix p2p: <https://project-shape.dev/ontology/p2p/v1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:supplier-001
+    a p2p:Supplier ;
+    p2p:supplierReference "SUPPLIER-001" .
+
+ex:po-001
+    a p2p:PurchaseOrder ;
+    p2p:documentReference "PO-001" ;
+    p2p:hasSupplier ex:supplier-001 ;
+    p2p:hasLineItem ex:po-line-001, ex:po-line-002 ;
+    p2p:orderDate "2026-01-10"^^xsd:date .
+
+ex:po-line-001
+    a p2p:PurchaseOrderLineItem ;
+    p2p:lineNumber 1 ;
+    p2p:orderedQuantity "100"^^xsd:decimal .
+
+ex:po-line-002
+    a p2p:PurchaseOrderLineItem ;
+    p2p:lineNumber 2 ;
+    p2p:orderedQuantity "50"^^xsd:decimal .
+
+ex:tolerance-standard
+    a p2p:ToleranceRule ;
+    p2p:percentageCap "5"^^xsd:decimal ;
+    p2p:absoluteQuantityCap "6"^^xsd:decimal .
+
+ex:tolerance-small-line
+    a p2p:ToleranceRule ;
+    p2p:percentageCap "10"^^xsd:decimal ;
+    p2p:absoluteQuantityCap "2"^^xsd:decimal .
+
+ex:invoice-001
+    a p2p:Invoice ;
+    p2p:documentReference "INVOICE-001" ;
+    p2p:hasSupplier ex:supplier-001 ;
+    p2p:referencesPurchaseOrder ex:po-001 ;
+    p2p:hasLineItem ex:invoice-line-001, ex:invoice-line-002 ;
+    p2p:hasExceptionType ex:quantity-variance .
+
+ex:invoice-line-001
+    a p2p:InvoiceLineItem ;
+    p2p:lineNumber 1 ;
+    p2p:invoicedQuantity "105"^^xsd:decimal ;
+    p2p:matchesPurchaseOrderLine ex:po-line-001 ;
+    p2p:appliesToleranceRule ex:tolerance-standard .
+
+ex:invoice-line-002
+    a p2p:InvoiceLineItem ;
+    p2p:lineNumber 2 ;
+    p2p:invoicedQuantity "52"^^xsd:decimal ;
+    p2p:matchesPurchaseOrderLine ex:po-line-002 ;
+    p2p:appliesToleranceRule ex:tolerance-small-line .
+
+ex:receipt-001
+    a p2p:GoodsReceipt ;
+    p2p:documentReference "RECEIPT-001" ;
+    p2p:receivedAgainstPurchaseOrder ex:po-001 ;
+    p2p:receiptDate "2026-01-12"^^xsd:date .
+
+ex:quantity-variance
+    a p2p:ExceptionType ;
+    p2p:exceptionCode "QUANTITY_VARIANCE" ;
+    p2p:requiresApprovalAuthority ex:invoice-reviewer .
+
+ex:invoice-reviewer
+    a p2p:ApprovalAuthority ;
+    p2p:authorityRole "invoice-reviewer" .

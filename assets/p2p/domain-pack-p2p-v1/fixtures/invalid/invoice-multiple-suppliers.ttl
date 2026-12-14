@@ -1,0 +1,10 @@
+@prefix ex: <https://project-shape.dev/fixtures/p2p/invalid/multiple-suppliers#> .
+@prefix p2p: <https://project-shape.dev/ontology/p2p/v1#> .
+
+ex:supplier-a a p2p:Supplier .
+ex:supplier-b a p2p:Supplier .
+
+ex:invoice
+    a p2p:Invoice ;
+    p2p:documentReference "INVOICE-MULTIPLE-SUPPLIERS" ;
+    p2p:hasSupplier ex:supplier-a, ex:supplier-b .

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "shape.promotion-candidate.v1",
+  "candidateId": "af64fa5a-da97-53d1-9326-564e99d005d7",
+  "assetRef": "skill.document-review@1.1.0",
+  "proposedVersion": "1.1.0",
+  "preparedAt": "2026-09-21T19:00:00Z",
+  "preparedByAlias": "delivery-engineering",
+  "reproduction": "PARTNER_OWNED",
+  "status": "PREPARED_FOR_REVIEW",
+  "files": [
+    {
+      "path": "skills/document-review/SKILL.md",
+      "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    }
+  ],
+  "overlaps": [
+    {
+      "assetRef": "skill.document-review@1.0.0",
+      "score": 0.62,
+      "band": "MEDIUM"
+    }
+  ]
+}

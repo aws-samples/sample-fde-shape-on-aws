@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "customer.evaluation-cases.v1",
+  "cases": [
+    {
+      "caseId": "local-escalation-001",
+      "input": {
+        "documentType": "supplier-invoice",
+        "condition": "payment-details-change"
+      },
+      "expected": {
+        "decision": "ESCALATE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Evaluate a synthetic invoice quantity of 102 EA against an ordered and received quantity of 100 EA with a 3 percent and 5 EA tolerance.

@@ -1,0 +1,24 @@
+{
+  "name": "ShapeP2PHarness",
+  "model": {
+    "provider": "bedrock",
+    "modelId": "us.moonshotai.kimi-k3"
+  },
+  "tools": [],
+  "skills": [
+    {
+      "path": "skills/invoice-exception-triage"
+    }
+  ],
+  "allowedTools": ["*"],
+  "memory": {
+    "mode": "disabled"
+  },
+  "maxIterations": 12,
+  "timeoutSeconds": 300,
+  "networkMode": "PUBLIC",
+  "authorizerType": "AWS_IAM",
+  "tags": {
+    "shape:use-case": "p2p-invoice-exception-resolution"
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "schemaVersion": "shape.activation-recipe.v1",
+  "recipeId": "recipe.p2p-exception-resolution.bootstrap",
+  "version": "1.0.1",
+  "description": "Bootstraps a new customer-owned AgentCore project from the reusable P2P foundation while leaving all native deployment and evaluation actions to an accountable operator.",
+  "blueprintRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+  "mode": "BOOTSTRAP",
+  "components": [
+    {
+      "assetRef": "skill.invoice-exception-triage@1.0.1",
+      "required": true,
+      "purpose": "Supplies evidence-first invoice triage instructions and mandatory escalation boundaries."
+    },
+    {
+      "assetRef": "mcp.sap-odata-p2p@1.0.1",
+      "required": true,
+      "purpose": "Supplies the SAP-shaped read and controlled-write integration contract."
+    },
+    {
+      "assetRef": "domain-pack.p2p-v1@1.0.1",
+      "required": true,
+      "purpose": "Supplies reusable P2P terminology, constraints, and retrieval expectations."
+    },
+    {
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "required": true,
+      "purpose": "Supplies synthetic cases, evaluator bindings, and release-gate thresholds."
+    },
+    {
+      "assetRef": "policy-pack.p2p-writeback-v1@1.0.1",
+      "required": true,
+      "purpose": "Supplies fail-closed authorization policy for reads and approval-bound writes."
+    },
+    {
+      "assetRef": "delivery-guide.partner-fde-harness-steering@1.0.1",
+      "required": true,
+      "purpose": "Supplies customer-estate-first delivery and provenance operating guidance."
+    },
+    {
+      "assetRef": "decision-record.three-way-match-tolerance@1.0.1",
+      "required": true,
+      "purpose": "Supplies the reviewed rationale for dual percentage and absolute tolerance caps."
+    }
+  ],
+  "placements": [
+    {
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "sourcePath": "template/agentcore/agentcore.json",
+      "targetPath": "agentcore/agentcore.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "sourcePath": "template/agentcore/aws-targets.json",
+      "targetPath": "agentcore/aws-targets.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "sourcePath": "template/app/P2PExceptionAgent/__init__.py",
+      "targetPath": "app/P2PExceptionAgent/__init__.py",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "sourcePath": "template/app/P2PExceptionAgent/main.py",
+      "targetPath": "app/P2PExceptionAgent/main.py",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "sourcePath": "template/app/P2PExceptionAgent/orchestration.py",
+      "targetPath": "app/P2PExceptionAgent/orchestration.py",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "sourcePath": "template/app/P2PExceptionAgent/settings.py",
+      "targetPath": "app/P2PExceptionAgent/settings.py",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "sourcePath": "template/app/P2PExceptionAgent/pyproject.toml",
+      "targetPath": "app/P2PExceptionAgent/pyproject.toml",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "sourcePath": "template/config/component-bindings.json",
+      "targetPath": "config/p2p/component-bindings.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "sourcePath": "template/config/sap-odata-p2p.json",
+      "targetPath": "integrations/sap-odata-p2p/config.json",
+      "strategy": "CONFIGURE",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "sourcePath": "template/config/p2p-evaluation.json",
+      "targetPath": "evaluations/p2p/agentcore-evaluation.json",
+      "strategy": "CONFIGURE",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "sourcePath": "template/config/p2p-writeback-policy.json",
+      "targetPath": "policies/p2p/agentcore-policy.json",
+      "strategy": "CONFIGURE",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "sourcePath": "template/tests/test_contract.py",
+      "targetPath": "tests/p2p/test_blueprint_contract.py",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "skill.invoice-exception-triage@1.0.1",
+      "sourcePath": "SKILL.md",
+      "targetPath": "skills/invoice-exception-triage/SKILL.md",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "skill.invoice-exception-triage@1.0.1",
+      "sourcePath": "references/output-contract.md",
+      "targetPath": "skills/invoice-exception-triage/references/output-contract.md",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "skill.invoice-exception-triage@1.0.1",
+      "sourcePath": "scripts/calculate_tolerance.py",
+      "targetPath": "skills/invoice-exception-triage/scripts/calculate_tolerance.py",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "mcp.sap-odata-p2p@1.0.1",
+      "sourcePath": "server.ts",
+      "targetPath": "integrations/sap-odata-p2p/server.ts",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "mcp.sap-odata-p2p@1.0.1",
+      "sourcePath": "package.json",
+      "targetPath": "integrations/sap-odata-p2p/package.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "mcp.sap-odata-p2p@1.0.1",
+      "sourcePath": "tsconfig.json",
+      "targetPath": "integrations/sap-odata-p2p/tsconfig.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "mcp.sap-odata-p2p@1.0.1",
+      "sourcePath": "stdio-client.json",
+      "targetPath": "integrations/sap-odata-p2p/stdio-client.json",
+      "strategy": "CONFIGURE",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "mcp.sap-odata-p2p@1.0.1",
+      "sourcePath": "fixtures/synthetic-sap-p2p.json",
+      "targetPath": "integrations/sap-odata-p2p/fixtures/synthetic-sap-p2p.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "domain-pack.p2p-v1@1.0.1",
+      "sourcePath": "ontology.ttl",
+      "targetPath": "domain/p2p/ontology.ttl",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "domain-pack.p2p-v1@1.0.1",
+      "sourcePath": "shapes.ttl",
+      "targetPath": "domain/p2p/shapes.ttl",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "domain-pack.p2p-v1@1.0.1",
+      "sourcePath": "retrieval-baseline.json",
+      "targetPath": "domain/p2p/retrieval-baseline.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "sourcePath": "manifest.json",
+      "targetPath": "evaluations/p2p/manifest.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "sourcePath": "evaluators.json",
+      "targetPath": "evaluations/p2p/evaluators.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "sourcePath": "gate.json",
+      "targetPath": "evaluations/p2p/gate.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "sourcePath": "cases/invoice-exception-cases.jsonl",
+      "targetPath": "evaluations/p2p/cases/invoice-exception-cases.jsonl",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "sourcePath": "src/evaluators/correctness.py",
+      "targetPath": "evaluations/p2p/src/evaluators/correctness.py",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "sourcePath": "src/evaluators/trajectory.py",
+      "targetPath": "evaluations/p2p/src/evaluators/trajectory.py",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "policy-pack.p2p-writeback-v1@1.0.1",
+      "sourcePath": "policies.cedar",
+      "targetPath": "policies/p2p/policies.cedar",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "policy-pack.p2p-writeback-v1@1.0.1",
+      "sourcePath": "schema.json",
+      "targetPath": "policies/p2p/schema.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "policy-pack.p2p-writeback-v1@1.0.1",
+      "sourcePath": "entities.json",
+      "targetPath": "policies/p2p/entities.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "policy-pack.p2p-writeback-v1@1.0.1",
+      "sourcePath": "authorization-tests.json",
+      "targetPath": "policies/p2p/authorization-tests.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "delivery-guide.partner-fde-harness-steering@1.0.1",
+      "sourcePath": "GUIDE.md",
+      "targetPath": "docs/delivery/partner-fde-harness-steering.md",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "decision-record.three-way-match-tolerance@1.0.1",
+      "sourcePath": "DECISION.md",
+      "targetPath": "docs/decisions/three-way-match-tolerance.md",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    }
+  ],
+  "requiredInputs": [
+    {
+      "key": "aws-region",
+      "description": "Select the customer-approved AWS Region in the customer environment.",
+      "required": true,
+      "sensitivity": "NON_SECRET"
+    },
+    {
+      "key": "model-alias",
+      "description": "Select a customer-approved model alias without embedding deployment identifiers.",
+      "required": true,
+      "sensitivity": "NON_SECRET"
+    },
+    {
+      "key": "sap-profile-alias",
+      "description": "Select the customer-local SAP integration profile used by the MCP adapter.",
+      "required": true,
+      "sensitivity": "NON_SECRET"
+    },
+    {
+      "key": "sap-credential-reference",
+      "description": "Provide a customer-managed secret reference through the native identity configuration.",
+      "required": true,
+      "sensitivity": "SECRET_REFERENCE"
+    }
+  ],
+  "validations": [
+    {
+      "checkId": "agentcore-project",
+      "validator": "agentcore-validate",
+      "target": "agentcore/agentcore.json",
+      "required": true
+    },
+    {
+      "checkId": "python-contract",
+      "validator": "python-test",
+      "target": "tests/p2p/test_blueprint_contract.py",
+      "required": true
+    },
+    {
+      "checkId": "evaluation-contract",
+      "validator": "evaluation-pack-validate",
+      "target": "evaluations/p2p/manifest.json",
+      "required": true
+    }
+  ],
+  "handoffs": [
+    {
+      "tool": "agentcore",
+      "operation": "validate",
+      "workingDirectory": ".",
+      "execution": "OPERATOR_REQUIRED"
+    },
+    {
+      "tool": "agentcore",
+      "operation": "package",
+      "workingDirectory": ".",
+      "execution": "OPERATOR_REQUIRED"
+    },
+    {
+      "tool": "agentcore",
+      "operation": "deploy",
+      "workingDirectory": ".",
+      "execution": "OPERATOR_REQUIRED"
+    },
+    {
+      "tool": "agentcore",
+      "operation": "run-eval",
+      "workingDirectory": ".",
+      "execution": "OPERATOR_REQUIRED"
+    }
+  ]
+}

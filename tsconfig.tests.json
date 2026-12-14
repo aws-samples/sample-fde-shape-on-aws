@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationMap": false,
+    "outDir": ".build/tests",
+    "rootDir": "."
+  },
+  "include": ["tests/**/*.ts"],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/cli" },
+    { "path": "packages/mcp-server" },
+    { "path": "infra/customer-fixture" },
+    { "path": "infra/partner" }
+  ]
+}

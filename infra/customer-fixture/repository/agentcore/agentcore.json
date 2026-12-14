@@ -1,0 +1,38 @@
+{
+  "name": "ExistingCustomerAgent",
+  "version": 1,
+  "managedBy": "CDK",
+  "tags": {
+    "Lifecycle": "existing-customer-foundation"
+  },
+  "runtimes": [
+    {
+      "name": "invoice_assistant",
+      "description": "Existing customer-owned invoice review runtime.",
+      "build": "CodeZip",
+      "entrypoint": "main.py",
+      "codeLocation": "../app/existing_agent",
+      "runtimeVersion": "PYTHON_3_12",
+      "networkMode": "VPC",
+      "networkConfig": {
+        "subnets": ["subnet-00000000000000000"],
+        "securityGroups": ["sg-00000000000000000"]
+      },
+      "instrumentation": {
+        "enableOtel": true
+      },
+      "protocol": "HTTP",
+      "authorizerType": "AWS_IAM"
+    }
+  ],
+  "memories": [],
+  "knowledgeBases": [],
+  "credentials": [],
+  "evaluators": [],
+  "onlineEvalConfigs": [],
+  "agentCoreGateways": [],
+  "policyEngines": [],
+  "configBundles": [],
+  "abTests": [],
+  "harnesses": []
+}

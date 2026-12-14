@@ -1,0 +1,16 @@
+Third-party dependencies are pinned in package-lock.json and uv.lock.
+
+The retained MIT copyright and permission notice for case 1.6.3 is in
+licenses/third-party/case-1.6.3-MIT.txt. Third-party packages installed by
+npm and uv carry their own license and notice files.
+
+Run `npm run check:licenses -- --report` after `npm ci` and `uv sync --locked`
+to regenerate docs/dependency-license-inventory.json from the locked npm tree
+and installed Python distribution metadata. The inventory includes package
+versions, declared licenses, npm locations and available Python license-file
+metadata. The check fails on missing declarations and copyleft findings.
+
+This machine-readable inventory is review input, not legal approval. Inspect
+the actual license/notice files in upstream distributions, especially bundled
+code that is not independently represented in the lockfile. Retain required
+attribution and obtain the applicable publication review before release.

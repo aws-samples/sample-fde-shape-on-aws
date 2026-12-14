@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "shape.asset.v1",
+  "kind": "SKILL",
+  "recordType": "SKILL",
+  "name": "invoice-exception-triage",
+  "displayName": "Supplier Invoice Exception Triage",
+  "version": "1.0.1",
+  "owner": {
+    "primary": "p2p-domain-maintainers",
+    "secondary": "partner-fde-enablement"
+  },
+  "tier": "COMMUNITY",
+  "description": "Provides evidence-first supplier invoice exception classification, deterministic tolerance checks, mandatory escalation rules, and strict human approval and bank-detail boundaries.",
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-14",
+      "change": "Updated exact sample recipe and dependency references.",
+      "authorAlias": "p2p-domain-maintainers"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-09-21",
+      "change": "Introduced the customer-independent invoice exception triage skill.",
+      "authorAlias": "p2p-domain-maintainers"
+    }
+  ],
+  "source": {
+    "license": "MIT-0",
+    "provenance": "ORIGINAL"
+  },
+  "applicability": {
+    "useCaseFamilies": ["procure-to-pay"],
+    "businessTasks": [
+      "invoice-exception-resolution",
+      "supplier-invoice-triage"
+    ],
+    "compatibleTargets": ["agentcore-harness", "strands-runtime"],
+    "prerequisites": [
+      "Approved read access to the required business evidence",
+      "Customer-local tolerance and approval policies",
+      "An enforced authorization path for the approval-bound AddInvoiceNote action"
+    ],
+    "incompatibleWhen": [
+      "Required business evidence cannot be retrieved from authoritative systems",
+      "The workflow expects autonomous supplier-master or bank-detail changes",
+      "The workflow permits deletes or unapproved financial writes"
+    ]
+  },
+  "dependencies": [
+    "domain-pack.p2p-v1@1.0.1",
+    "mcp.sap-odata-p2p@1.0.1",
+    "policy-pack.p2p-writeback-v1@1.0.1"
+  ],
+  "activationRecipeRefs": [
+    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
+    "recipe.p2p-exception-resolution.extend@1.0.1",
+    "recipe.p2p-exception-resolution.adapt@1.0.1"
+  ],
+  "proof": {
+    "baselineEvaluation": "evaluation-pack.invoice-exception-v1@1.0.1",
+    "enforcement": "GATED",
+    "knownLimitations": [
+      "The skill does not supply customer-specific tolerance values, approval matrices, accounting rules, or system mappings.",
+      "A classification is only as complete as the authorized records and query scope available at run time.",
+      "The skill does not make independent fraud, sanctions, tax, legal, quality, or contractual determinations."
+    ]
+  },
+  "dataBoundary": {
+    "customerDataIncluded": false,
+    "customerIdentifiersIncluded": false,
+    "sanitizedForReuse": true
+  },
+  "lineage": {
+    "derivedFrom": [],
+    "replaces": ["skill.invoice-exception-triage@1.0.0"],
+    "supersededBy": []
+  },
+  "classification": {
+    "pathway": "ORCHESTRATE"
+  },
+  "publicationState": "PUBLISHED"
+}

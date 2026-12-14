@@ -1,0 +1,14 @@
+{
+  "recordType": "MCP",
+  "descriptor": {
+    "dataSchemaVersion": "2025-12-11",
+    "dataFile": "server.json",
+    "additionalData": {
+      "tools": {
+        "dataSchemaVersion": "2025-11-25",
+        "dataFile": "tools.json"
+      }
+    }
+  },
+  "serialization": "Read each referenced JSON file and JSON.stringify it into the corresponding AWS Agent Registry McpServerDescriptor data field."
+}

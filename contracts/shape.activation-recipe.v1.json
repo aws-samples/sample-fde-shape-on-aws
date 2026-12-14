@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-shape.dev/contracts/shape.activation-recipe.v1.json",
+  "title": "SHAPE activation recipe",
+  "description": "A deterministic, reusable recipe that declares how exact assets can be placed into a customer-owned project without executing deployment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "recipeId",
+    "version",
+    "description",
+    "blueprintRef",
+    "mode",
+    "components",
+    "placements",
+    "requiredInputs",
+    "validations",
+    "handoffs"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "description": "[PARTNER-SAFE] Contract discriminator.",
+      "const": "shape.activation-recipe.v1"
+    },
+    "recipeId": {
+      "description": "[PARTNER-SAFE] Stable recipe identifier without a version.",
+      "type": "string",
+      "pattern": "^recipe\\.[a-z0-9](?:[a-z0-9.-]{0,124}[a-z0-9])?$",
+      "maxLength": 132
+    },
+    "version": {
+      "description": "[PARTNER-SAFE] Exact immutable recipe version.",
+      "$ref": "#/$defs/semver"
+    },
+    "description": {
+      "description": "[PARTNER-SAFE] Purpose and applicability of this activation mode.",
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 300
+    },
+    "blueprintRef": {
+      "description": "[PARTNER-SAFE] Exact HARNESS_BLUEPRINT asset version that owns the recipe.",
+      "$ref": "#/$defs/assetRef"
+    },
+    "mode": {
+      "description": "[PARTNER-SAFE] Activation posture selected after customer-baseline inspection.",
+      "enum": ["BOOTSTRAP", "EXTEND", "ADAPT"]
+    },
+    "components": {
+      "description": "[PARTNER-SAFE] Exact reusable assets considered by the recipe.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["assetRef", "required", "purpose"],
+        "properties": {
+          "assetRef": {
+            "description": "[PARTNER-SAFE] Exact reusable asset version.",
+            "$ref": "#/$defs/assetRef"
+          },
+          "required": {
+            "description": "[PARTNER-SAFE] Whether planning must resolve this component.",
+            "type": "boolean"
+          },
+          "purpose": {
+            "description": "[PARTNER-SAFE] Generalized reason this component belongs in the recipe.",
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    "placements": {
+      "description": "[PARTNER-SAFE] Declarative source-to-target placement rules. These rules never overwrite a conflict.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "assetRef",
+          "sourcePath",
+          "targetPath",
+          "strategy",
+          "onConflict"
+        ],
+        "properties": {
+          "assetRef": {
+            "description": "[PARTNER-SAFE] Exact asset that supplies the source path.",
+            "$ref": "#/$defs/assetRef"
+          },
+          "sourcePath": {
+            "description": "[PARTNER-SAFE] Relative path inside the immutable partner artifact.",
+            "$ref": "#/$defs/relativePath"
+          },
+          "targetPath": {
+            "description": "[CUSTOMER-LOCAL-TEMPLATE] Relative destination path resolved within the customer repository.",
+            "$ref": "#/$defs/relativePath"
+          },
+          "strategy": {
+            "description": "[PARTNER-SAFE] Deterministic placement operation.",
+            "enum": [
+              "COPY",
+              "MERGE_JSON",
+              "MERGE_YAML",
+              "REFERENCE",
+              "CONFIGURE"
+            ]
+          },
+          "onConflict": {
+            "description": "[PARTNER-SAFE] Required conflict behavior; customer work is never overwritten.",
+            "const": "STAGE_FOR_REVIEW"
+          }
+        }
+      }
+    },
+    "requiredInputs": {
+      "description": "[PARTNER-SAFE] Input declarations only. Values and credentials never belong in a recipe.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "description", "required", "sensitivity"],
+        "properties": {
+          "key": {
+            "description": "[PARTNER-SAFE] Stable input key.",
+            "$ref": "#/$defs/alias"
+          },
+          "description": {
+            "description": "[PARTNER-SAFE] Instructions for obtaining the input inside the customer environment.",
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 200
+          },
+          "required": {
+            "description": "[PARTNER-SAFE] Whether activation blocks until the input is supplied.",
+            "type": "boolean"
+          },
+          "sensitivity": {
+            "description": "[PARTNER-SAFE] Declares whether the value must be provided by a secret reference.",
+            "enum": ["NON_SECRET", "SECRET_REFERENCE"]
+          }
+        }
+      }
+    },
+    "validations": {
+      "description": "[PARTNER-SAFE] Deterministic checks to run after placement and before native deployment.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["checkId", "validator", "target", "required"],
+        "properties": {
+          "checkId": {
+            "description": "[PARTNER-SAFE] Stable validation identifier.",
+            "$ref": "#/$defs/alias"
+          },
+          "validator": {
+            "description": "[PARTNER-SAFE] Validator alias implemented by the project toolchain.",
+            "$ref": "#/$defs/alias"
+          },
+          "target": {
+            "description": "[CUSTOMER-LOCAL-TEMPLATE] Relative file or directory to validate.",
+            "$ref": "#/$defs/relativePath"
+          },
+          "required": {
+            "description": "[PARTNER-SAFE] Whether a failed check blocks handoff.",
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "handoffs": {
+      "description": "[PARTNER-SAFE] Structured native-tool handoffs emitted for an operator; SHAPE does not execute deployment.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tool", "operation", "workingDirectory", "execution"],
+        "properties": {
+          "tool": {
+            "description": "[PARTNER-SAFE] Native tool alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "operation": {
+            "description": "[PARTNER-SAFE] Native operation alias.",
+            "$ref": "#/$defs/alias"
+          },
+          "workingDirectory": {
+            "description": "[CUSTOMER-LOCAL-TEMPLATE] Relative working directory.",
+            "$ref": "#/$defs/relativePath"
+          },
+          "execution": {
+            "description": "[PARTNER-SAFE] Confirms that a human or customer pipeline invokes the native tool.",
+            "const": "OPERATOR_REQUIRED"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "alias": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,63}$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "assetRef": {
+      "type": "string",
+      "pattern": "^(?!.*[0-9]{12})[a-z][a-z0-9.-]{1,126}[a-z0-9]@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$",
+      "maxLength": 160
+    },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "minLength": 1,
+      "maxLength": 240
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "repositoryRoot": "/ABSOLUTE/PATH/TO/CUSTOMER/PROJECT",
+  "region": "AWS_REGION",
+  "registryId": "PARTNER_REGISTRY_ID",
+  "catalogProfile": "CUSTOMER_CATALOG_READER_PROFILE",
+  "artifactReaderRoleArn": "arn:aws:iam::PARTNER_ACCOUNT_ID:role/PARTNER_ARTIFACT_READER_ROLE",
+  "artifactReaderExternalId": "AGREED_EXTERNAL_ID",
+  "artifactBucket": "PARTNER_PRIVATE_ARTIFACT_BUCKET",
+  "artifactPrefix": "artifacts/p2p/"
+}

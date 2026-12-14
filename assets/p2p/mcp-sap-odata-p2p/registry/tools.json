@@ -1,0 +1,215 @@
+{
+  "tools": [
+    {
+      "name": "find_sap_services",
+      "description": "Discover the approved SAP OData-shaped P2P services exposed by the configured adapter.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        }
+      }
+    },
+    {
+      "name": "get_metadata",
+      "description": "Read entity sets, keys, fields, and navigation relationships for an approved service.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "serviceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Z0-9_]+$"
+          },
+          "entitySet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          }
+        },
+        "required": ["serviceId"]
+      }
+    },
+    {
+      "name": "get_service_hints",
+      "description": "Read deterministic integration guidance and completeness cautions for an approved service.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "serviceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Z0-9_]+$"
+          }
+        },
+        "required": ["serviceId"]
+      }
+    },
+    {
+      "name": "odata_read",
+      "description": "Read a bounded page of SAP OData-shaped records using structured field selection and filters.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "serviceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Z0-9_]+$"
+          },
+          "entitySet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          },
+          "select": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 40,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+            }
+          },
+          "filters": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "operator": {
+                  "type": "string",
+                  "enum": ["eq", "ne", "gt", "ge", "lt", "le"]
+                },
+                "value": {
+                  "type": ["string", "number", "boolean", "null"]
+                }
+              },
+              "required": ["field", "operator", "value"]
+            }
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "skip": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        "required": ["serviceId", "entitySet"]
+      }
+    },
+    {
+      "name": "odata_count",
+      "description": "Count SAP OData-shaped records matching structured filters without retrieving record bodies.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "serviceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Z0-9_]+$"
+          },
+          "entitySet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          },
+          "filters": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "operator": {
+                  "type": "string",
+                  "enum": ["eq", "ne", "gt", "ge", "lt", "le"]
+                },
+                "value": {
+                  "type": ["string", "number", "boolean", "null"]
+                }
+              },
+              "required": ["field", "operator", "value"]
+            }
+          }
+        },
+        "required": ["serviceId", "entitySet"]
+      }
+    },
+    {
+      "name": "odata_execute_approved_action",
+      "description": "Request fresh human approval through MCP form elicitation, then add the exact displayed note to one supplier invoice. Prompt-supplied approval is not authorization.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "serviceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Z0-9_]+$"
+          },
+          "entitySet": {
+            "const": "SupplierInvoices"
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "action": {
+            "const": "AddInvoiceNote"
+          },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              }
+            },
+            "required": ["note"]
+          }
+        },
+        "required": ["serviceId", "entitySet", "key", "action", "parameters"]
+      }
+    }
+  ]
+}

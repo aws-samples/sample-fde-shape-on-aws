@@ -1,0 +1,19 @@
+{
+  "name": "@project-shape/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "shape": "./dist/index.js"
+  },
+  "scripts": {
+    "prepare": "tsc -b --pretty false"
+  },
+  "dependencies": {
+    "@project-shape/core": "0.1.0",
+    "commander": "14.0.3"
+  }
+}
