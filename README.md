@@ -2,82 +2,109 @@
 
 > This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
-**Help the next delivery pod start ahead, with reusable harness assets and the
-decisions behind them.**
+SHAPE helps Forward Deployed Engineering (FDE) teams carry reusable work into
+the next engagement. From a coding agent, a pod can find approved harness
+assets, see why they were built and when they fit, and review exact versions
+and proposed file changes before bringing them into its project. The next pod
+starts with working content, the decisions behind it, and what it still needs
+to check.
 
-A repository can tell an engineer what was built. It rarely explains why a team
-chose it, when it fits, what it depends on or what still needs validation.
-Those details matter when another team wants to reuse the work.
+SHAPE stands for **System for Harness Asset Portability and Evidence**. It is a
+reference implementation built around AWS Agent Registry and source control.
+Partners can adopt the approach, extend the code, or do both.
 
-SHAPE is a reference implementation for Forward Deployed Engineering (FDE)
-teams to catalog, discover and reuse harness assets through their coding
-agents. Skills, tools, agents, steering guidance, domain models, evaluations
-and blueprints can carry a reuse contract: ownership, exact versions,
-applicability, dependencies, decision rationale and validation expectations.
+[Try the one-account quick start](#get-started).
 
-SHAPE stands for **System for Harness Asset Portability and Evidence**. It
-complements AWS Agent Registry and source control; it does not replace them.
-Partners can take the approach, the code or both, then extend it for their own
-delivery practices.
+## What you can reuse
+
+- **Skills, agent definitions, and MCP servers or connectors** provide reusable
+  capabilities.
+- **Steering or delivery guides, domain and context packs, evaluation packs,
+  policy packs, and decision records** carry guidance, controls, and rationale.
+- **Harness blueprints** provide application code, configuration, and a recipe
+  that brings specific versions of related assets into the project.
+
+The same catalog can hold individual assets and blueprints that assemble them
+into a working starting point. See [asset anatomy](docs/ASSET-ANATOMY.md) for
+sample files and the metadata that travels with them.
+
+![A partner builder submits an asset and a curator approves it. The next pod discovers individual assets or a harness blueprint from its coding agent and reviews proposed file changes before recipe-based installation. Permitted improvements return through partner review.](docs/images/shape-reuse-loop.svg)
 
 ## Get started
 
-You need a clean checkout, a signed-in AWS profile with administrator-approved
-deployment permissions, and a coding agent that supports MCP tools and human
-approval forms. Use a sandbox account for your first evaluation.
-
-From the repository root:
+Start with **One-account evaluation** in an AWS sandbox. You'll need a clean
+checkout, a signed-in AWS profile authorized to deploy the resources, and a
+coding agent that supports MCP tools and human approval forms. Run these commands
+from the repository root.
 
 ```sh
 ./install-shape.sh
 ~/.local/share/shape/bin/shape configure
 ```
 
-The installer prepares the local software and asks before downloading missing
-prerequisites. Guided configuration creates the AWS resources, sets up separate
-reader, publisher and curator roles, and produces ready-to-copy MCP settings.
-It asks before AWS or local AWS-profile changes. AWS charges apply.
+1. **Set up the sandbox.** The installer prepares its software and asks before
+   downloading missing prerequisites. Guided setup previews AWS resources,
+   separate reader, publisher, and curator roles, and local AWS profile changes
+   for your approval. AWS charges apply.
+2. **Try the sample catalog.** Choose the [optional sample assets](#try-the-bundled-example)
+   and review them as curator so the approved versions are discoverable.
+3. **Connect your coding agent.** Copy the generated `shape` and AWS
+   `agent-registry` MCP entries for the delivery pod into your coding agent's
+   configuration. Start the agent from the project printed by setup and check
+   that both servers connect. Then try the prompts below.
 
-Choose either:
+The [installation guide](docs/INSTALLATION.md) covers the one-account trial,
+partner/customer setup across two accounts, and cleanup. Use
+[advanced installation](docs/ADVANCED-INSTALLATION.md) to connect an existing catalog.
 
-- **One-account evaluation:** try submission, approval, discovery and activation
-  in one account, using separate roles.
-- **Partner/customer setup:** deploy the partner catalog and customer access
-  role, configure cross-account sharing and artifact access, and approve the
-  share in the customer account. The customer does not need its own Registry.
+## Discover and reuse from your coding agent
 
-Copy the generated MCP entries into your coding agent and reload it. Both
-`shape` and AWS's official `agent-registry` server should connect.
+Describe your task to your coding agent and ask which approved assets fit. The
+coding agent interprets the request and orchestrates the tools. Agent Registry
+provides discovery and approval state. SHAPE verifies selected artifact versions
+and digests, then uses an activation recipe to plan which files go into the
+project and where. It stages file conflicts for review and records activation
+provenance. Deployment and workload validation remain explicit,
+customer-authorized steps.
 
-The [installation guide](docs/INSTALLATION.md) walks through both paths,
-optional sample assets and cleanup. To connect an existing enterprise catalog,
-use [advanced installation](docs/ADVANCED-INSTALLATION.md).
+The same workflows are available through the CLI and TypeScript API.
 
-## Use a problem, not a sequence of tool names
+### Try the bundled example
 
-With the connections and permissions configured, ask your coding agent:
+The optional sample uses eight synthetic assets to investigate quantity and
+price differences on supplier invoices. It illustrates one part of
+**procure-to-pay**, the process of ordering goods or services, checking receipts
+and handling invoices. No licensed SAP environment is required.
+
+Ask your coding agent:
 
 > I need to investigate supplier invoices where quantities or prices differ
 > from the purchase order or goods receipt. What reusable assets fit this
 > problem? Show the relevant decisions, dependencies and limitations.
 
-Then:
+Follow up once you find a fit.
 
 > Bring the suitable approved assets into this project. Show the exact versions
 > and proposed file changes before asking me to approve.
 
-The coding agent interprets the request and orchestrates the tools. Agent
-Registry provides discovery and approval state. SHAPE verifies selected
-artifact versions and digests, prepares an installation plan, stages file
-conflicts for review and records activation provenance. Deployment and workload
-validation remain explicit, customer-authorized steps.
+<details>
+<summary>What does the example contain?</summary>
 
-The maintained workflows are also available through the CLI and TypeScript
-API. Coding-agent use is not a separate demo implementation.
+A triage skill, SAP-shaped MCP connector, domain definitions, evaluation pack,
+policy pack, steering guide, decision record and
+[harness blueprint](assets/p2p/harness-blueprint-p2p-exception-resolution/README.md).
+
+The decision record explains why a comparison uses both percentage and absolute
+tolerance caps, and when incomplete evidence requires escalation. It does not
+supply customer accounting thresholds or authorize payment.
+
+Submission and curator approval are separate steps. Installing the example
+does not mean it was independently reviewed, used by another partner or proven
+in production.
+
+</details>
 
 ## One loop, two teams
-
-![A partner maintains reviewed assets and decisions. A delivery pod discovers and activates selected versions in a customer project. Only permitted improvements return through partner review.](docs/images/shape-reuse-loop.svg)
 
 **The partner publishes and curates.** A builder prepares reusable content,
 metadata, decisions and tests. SHAPE packages it into private, versioned S3
@@ -117,30 +144,22 @@ built-in asset kinds. Steering content is represented as a delivery guide;
 client-specific steering loading is not automatic. Related assets are
 composed explicitly by the supplied blueprint recipes.
 
-### Optional example: invoice exceptions
-
-The installer can add eight synthetic assets for investigating invoice
-quantity and price differences. This is a small part of **procure-to-pay**:
-ordering goods or services, checking receipts and handling supplier invoices.
-No licensed SAP environment is required.
+## Frequently asked questions
 
 <details>
-<summary>What does the example contain?</summary>
+<summary>Can I reuse a whole harness with SHAPE?</summary>
 
-A triage skill, SAP-shaped MCP connector, domain definitions, evaluation pack,
-policy pack, steering guide, decision record and harness blueprint.
+Yes. Select a harness blueprint to bring its starter code, configuration, and
+exact versions of its approved dependencies into your project together. You can
+also discover individual assets. An activation recipe specifies which files to
+install and where they belong.
 
-For example, the decision record explains why a comparison uses both percentage
-and absolute tolerance caps, and when incomplete evidence requires escalation.
-It does not supply customer accounting thresholds or authorize payment.
-
-Submission and curator approval are separate steps. Installing the example
-does not mean it was independently reviewed, used by another partner or proven
-in production.
+The receiving team configures, deploys, and validates the resulting project in
+its own environment. See
+[bundle limits](docs/ADVANCED-INSTALLATION.md#bound-large-artifacts-deliberately)
+for larger blueprints.
 
 </details>
-
-## Frequently asked questions
 
 <details>
 <summary>Do we have to adopt SHAPE to use this approach?</summary>
@@ -161,7 +180,7 @@ authorized to share.
 
 Suitable candidates might be a partner-owned pagination/retry helper tested
 against synthetic API responses, or an independently authored evaluation pack
-and its rationale. Customer code, invoices, mappings, endpoints, credentials,
+and its rationale. Customer code, data, mappings, endpoints, credentials,
 business rules and raw traces stay out. Removing names alone does not establish
 permission to reuse something.
 
@@ -224,11 +243,11 @@ learning deliberately; do not assume use of the catalog creates it.
 SHAPE's core does not embed a language model. Discovery conversations use the
 model configured in your coding agent.
 
-The separate native AgentCore invoice-exception runtime example currently
-defaults to Moonshot AI Kimi K3 (`us.moonshotai.kimi-k3`). Its materialization
-command accepts an operator-selected Bedrock model or inference profile with
-`--model-id`. Model access, IAM, Region support and workload behavior must be
-validated for the selection. See [native execution](docs/NATIVE-REFERENCE.md).
+The optional AgentCore runtime example defaults to Moonshot AI Kimi K3
+(`us.moonshotai.kimi-k3`). Its materialization command accepts an
+operator-selected Bedrock model or inference profile with `--model-id`. Model
+access, IAM, Region support and workload behavior must be validated for the
+selection. See [native execution](docs/NATIVE-REFERENCE.md).
 
 </details>
 
