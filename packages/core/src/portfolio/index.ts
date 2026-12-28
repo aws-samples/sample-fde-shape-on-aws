@@ -20,7 +20,7 @@ import { canonicalizeJson } from "../canonical/index.js";
 import { sha256Bytes, type Sha256Digest } from "../digest/index.js";
 import { ShapeError } from "../errors.js";
 import { loadShapeSchemas } from "../schema/index.js";
-import { assertBoundary } from "../privacy/index.js";
+import { assertBoundary, assertNoCredentials } from "../privacy/index.js";
 import type { JsonValue, ShapeAsset } from "../types/index.js";
 import type { NativeDescriptorInput } from "../registry/serialization.js";
 import { resolveInsideWithoutSymlinks } from "../paths.js";
@@ -44,7 +44,9 @@ export interface PortfolioNativeDescriptor {
 export interface PortfolioEntry {
   readonly directory: string;
   readonly templatePath: string;
-  readonly nativeDescriptor?: PortfolioNativeDescriptor;
+  readonly nativeDescriptor?:
+    | PortfolioNativeDescriptor
+    | Pick<PortfolioNativeDescriptor, "definitionPath" | "dataSchemaVersion">;
 }
 
 export interface PortfolioDefinition {
@@ -428,17 +430,25 @@ function nativeDescriptor(
   configuration: PortfolioNativeDescriptor,
 ): NativeDescriptorInput {
   const data = canonicalizeJson(definition);
+  const dataSchemaVersion = requireString(
+    configuration.dataSchemaVersion,
+    "Native descriptor schema version",
+  );
+  const supplementalSchemaVersion = requireString(
+    configuration.supplementalSchemaVersion,
+    "Supplemental descriptor schema version",
+  );
   if (template.recordType === "SKILL") {
     const descriptor: AgentSkillsDefinitionDescriptor = {
       data,
-      dataSchemaVersion: configuration.dataSchemaVersion,
+      dataSchemaVersion,
       additionalData: {
         skillMd: {
           data:
             typeof supplemental === "string"
               ? supplemental
               : canonicalizeJson(supplemental),
-          dataSchemaVersion: configuration.supplementalSchemaVersion,
+          dataSchemaVersion: supplementalSchemaVersion,
         },
       },
     };
@@ -447,14 +457,14 @@ function nativeDescriptor(
   if (template.recordType === "MCP") {
     const descriptor: McpServerDescriptor = {
       data,
-      dataSchemaVersion: configuration.dataSchemaVersion,
+      dataSchemaVersion,
       additionalData: {
         tools: {
           data:
             typeof supplemental === "string"
               ? supplemental
               : canonicalizeJson(supplemental),
-          dataSchemaVersion: configuration.supplementalSchemaVersion,
+          dataSchemaVersion: supplementalSchemaVersion,
         },
       },
     };
@@ -491,7 +501,10 @@ export async function preparePortfolio(
   for (const entry of definition.assets) {
     assertRelativePath(entry.directory, "Asset directory");
     assertRelativePath(entry.templatePath, "Asset template path");
-    const directory = resolve(portfolioRoot, entry.directory);
+    const directory = await resolveInsideWithoutSymlinks(
+      portfolioRoot,
+      entry.directory,
+    );
     // Parse metadata from the bounded, verified snapshot, not a second
     // unbounded read of files that may have changed during preparation.
     const artifact = await buildArtifactBundle(directory, configuredLimits);
@@ -557,8 +570,62 @@ export async function preparePortfolio(
     assertBoundary(template);
 
     let descriptor: NativeDescriptorInput | undefined;
-    if (template.recordType === "SKILL" || template.recordType === "MCP") {
-      if (entry.nativeDescriptor === undefined) {
+    if (template.recordType === "AGENT") {
+      const config = entry.nativeDescriptor;
+      if (
+        !config ||
+        typeof config !== "object" ||
+        "supplementalPath" in config ||
+        "supplementalSchemaVersion" in config
+      )
+        throw new ShapeError(
+          "E_SCHEMA_INVALID",
+          `Agent ${ref} needs a card descriptor without supplemental files.`,
+        );
+      const path = requireString(config.definitionPath, "Agent card path");
+      assertRelativePath(path, "Agent card");
+      const rawCard = snapshotText(path);
+      let card: JsonValue;
+      try {
+        card = JSON.parse(rawCard) as JsonValue;
+      } catch {
+        throw new ShapeError(
+          "E_SCHEMA_INVALID",
+          `Invalid agent card JSON for ${ref}.`,
+        );
+      }
+      if (
+        !card ||
+        typeof card !== "object" ||
+        Array.isArray(card) ||
+        !Array.isArray(card.skills)
+      )
+        throw new ShapeError(
+          "E_SCHEMA_INVALID",
+          `Expected an A2A agent card with skills for ${ref}.`,
+        );
+      requireString(card.name, "Agent card name");
+      requireString(card.version, "Agent card version");
+      assertNoCredentials(card);
+      descriptor = {
+        recordType: "AGENT",
+        descriptor: {
+          data: canonicalizeJson(card),
+          dataSchemaVersion: requireString(
+            config.dataSchemaVersion,
+            "Agent card schema version",
+          ),
+        },
+      };
+    } else if (
+      template.recordType === "SKILL" ||
+      template.recordType === "MCP"
+    ) {
+      if (
+        !entry.nativeDescriptor ||
+        typeof entry.nativeDescriptor !== "object" ||
+        !("supplementalPath" in entry.nativeDescriptor)
+      ) {
         throw new ShapeError(
           "E_SCHEMA_INVALID",
           `Native asset ${ref} is missing descriptor paths.`,

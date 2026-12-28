@@ -7,6 +7,9 @@ import { resolve } from "node:path";
 import { Command } from "commander";
 import {
   assertNoCredentials,
+  bindPortfolioAsset,
+  preparePortfolio,
+  serializeRegistryRecord,
   canonicalizeJson,
   executeVerifiedProof,
   GateRegistry,
@@ -72,6 +75,66 @@ export function createShapeCli(): Command {
     .version(SHAPE_VERSION);
   registerWorkflowCommands(program);
   registerSetupCommands(program);
+
+  program
+    .command("portfolio")
+    .description("Review local contribution drafts.")
+    .command("validate")
+    .description(
+      "Check a staged portfolio and list exact bundle contents without publishing.",
+    )
+    .argument("<file>", "local portfolio JSON")
+    .option(
+      "--expect-files <file>",
+      "JSON array of approved paths relative to the portfolio directory",
+    )
+    .option("--json", "emit canonical JSON")
+    .action(
+      async (
+        file: string,
+        options: { expectFiles?: string; json?: boolean },
+      ) => {
+        const prepared = await preparePortfolio(file);
+        const assets = prepared.map((entry) => {
+          // Exercise publication checks locally. Never persist or return this stand-in location.
+          const asset = bindPortfolioAsset(entry, {
+            bucket: "shape-preview",
+            key: "bundle.json",
+            versionId: "preview",
+          });
+          serializeRegistryRecord(asset, entry.nativeDescriptor);
+          return {
+            assetRef: entry.assetRef,
+            directory: entry.directory,
+            digest: entry.digest,
+            files: entry.bundle.files.map((item) => item.path),
+            activationRecipeRefs: asset.activationRecipeRefs,
+            publicationState: asset.publicationState,
+          };
+        });
+        if (options.expectFiles) {
+          const expected = await readJsonFile(options.expectFiles);
+          const actual = assets
+            .flatMap((a) => a.files.map((path) => a.directory + "/" + path))
+            .sort();
+          if (
+            !Array.isArray(expected) ||
+            !expected.every((path) => typeof path === "string") ||
+            new Set(expected).size !== expected.length ||
+            canonicalizeJson(expected.sort()) !== canonicalizeJson(actual)
+          )
+            throw new Error(
+              "Staged file list differs from the approved file list. Review the draft before continuing.",
+            );
+        }
+        process.stdout.write(
+          render(
+            canonicalizeJson({ localOnly: true, assets }),
+            options.json === true,
+          ),
+        );
+      },
+    );
 
   addRequestCommand(
     program,

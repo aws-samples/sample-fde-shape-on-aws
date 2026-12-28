@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "shape.activation-recipe.v1",
+  "recipeId": "recipe.receipt-review.extend",
+  "version": "1.0.0",
+  "description": "Add a receipt comparison skill and a sample reviewer card to an existing project. Stage conflicts and leave activation in any coding client to its operator.",
+  "blueprintRef": "harness-blueprint.receipt-review@1.0.0",
+  "mode": "EXTEND",
+  "components": [
+    {
+      "assetRef": "skill.receipt-check@1.0.0",
+      "required": true,
+      "purpose": "Match receipt lines by ID because suppliers can reorder lines. Flag missing or duplicate IDs for review. A match never authorizes payment."
+    },
+    {
+      "assetRef": "agent.receipt-reviewer@1.0.0",
+      "required": true,
+      "purpose": "Describe a read-only receipt reviewer that flags missing, duplicate or mismatched order lines for human review. The example card is not a running service."
+    }
+  ],
+  "placements": [
+    {
+      "assetRef": "skill.receipt-check@1.0.0",
+      "sourcePath": "SKILL.md",
+      "targetPath": "examples/receipt-review/SKILL.md",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    },
+    {
+      "assetRef": "agent.receipt-reviewer@1.0.0",
+      "sourcePath": "agent-card.json",
+      "targetPath": "examples/receipt-review/agent-card.json",
+      "strategy": "COPY",
+      "onConflict": "STAGE_FOR_REVIEW"
+    }
+  ],
+  "requiredInputs": [],
+  "validations": [
+    {
+      "checkId": "check-receipt",
+      "validator": "manual-review",
+      "target": "examples/receipt-review/SKILL.md",
+      "required": true
+    }
+  ],
+  "handoffs": [
+    {
+      "tool": "editor",
+      "operation": "review-files",
+      "workingDirectory": "examples/receipt-review",
+      "execution": "OPERATOR_REQUIRED"
+    }
+  ]
+}

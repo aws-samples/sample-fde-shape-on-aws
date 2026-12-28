@@ -124,6 +124,14 @@ export function createContributionPorts(
     throw new Error(
       "This connection does not install the required partner authority.",
     );
+  if (
+    operation === "submit-contribution" &&
+    prepared.template.publicationState !== "PUBLISHED"
+  )
+    throw new Error(
+      `Cannot submit an asset in ${prepared.template.publicationState} state. ` +
+        "Only PUBLISHED assets can be submitted. Complete release review and revalidate the package before submission.",
+    );
   const reason = preview?.reason;
   if (
     operation === "approve-contribution" &&

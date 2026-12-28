@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "Receipt Reviewer",
+  "description": "Describe a read-only receipt reviewer that flags missing, duplicate or mismatched order lines for human review. The example card is not a running service.",
+  "url": "https://example.invalid/receipt-review",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "receipt-review",
+      "name": "Review receipt lines",
+      "description": "Match receipt lines by ID because suppliers can reorder lines. Flag missing or duplicate IDs for review. A match never authorizes payment.",
+      "tags": ["receipts"]
+    }
+  ]
+}

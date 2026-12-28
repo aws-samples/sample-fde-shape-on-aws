@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="780" viewBox="0 0 1440 780" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="948" viewBox="0 0 1440 948" role="img" aria-labelledby="title description">
   <title id="title">SHAPE publishing and curation data flow</title>
-  <desc id="description">A builder prepares local source, uploads a versioned S3 bundle and submits a pending Registry record. A separate curator reads pending metadata, separately retrieves and reviews the exact artifact and approves the record. The approved record becomes discoverable. Generic SHAPE review retrieves metadata, not artifact contents.</desc>
+  <desc id="description">A builder uses the intake skill to explain a decision, select files and validate the draft locally without AWS. An authorized publisher checks the handoff, uploads the versioned S3 bundle and submits a pending Registry record. A separate curator reviews the record and the actual files before approval. Only then can the next pod discover it.</desc>
   <defs>
     <!-- Official AWS artwork: Category-Icons_07312026/Arch-Category_48/Arch-Category_Artificial-Intelligence_48.svg -->
     <symbol id="aws-ai-category" viewBox="0 0 74 74">
@@ -25,24 +25,45 @@
     </symbol>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#526579"/></marker>
   </defs>
-  <rect width="1440" height="780" fill="#ffffff"/>
+  <rect width="1440" height="948" fill="#ffffff"/>
   <g font-family="Arial, Helvetica, sans-serif" fill="#232f3e">
     <text x="40" y="52" font-size="32" font-weight="700">Publish and curate a reusable asset</text>
-    <text x="40" y="88" font-size="20" fill="#526579">Upload the exact package first. Review its content separately. Approve the Registry record.</text>
+    <text x="40" y="88" font-size="20" fill="#526579">Prepare a draft without AWS. Publication and approval require separate permissions.</text>
+    <g id="local-intake">
+      <rect x="24" y="112" width="1392" height="152" rx="10" fill="#f5f2ff"/>
+      <text x="48" y="175" font-size="21" font-weight="700">Partner builder</text>
+      <text x="48" y="204" font-size="17" fill="#526579">Local only · No AWS</text>
+      <rect x="270" y="136" width="276" height="104" rx="9" fill="#ffffff" stroke="#b6a4e7"/>
+      <text x="290" y="167" font-size="19" font-weight="700">Use the intake skill</text>
+      <text x="290" y="196" font-size="17">Choose what to share.</text>
+      <text x="290" y="221" font-size="17">Confirm the files and rights.</text>
+      <rect x="620" y="136" width="306" height="104" rx="9" fill="#ffffff" stroke="#b6a4e7"/>
+      <text x="640" y="167" font-size="19" font-weight="700">Explain the decision</text>
+      <text x="640" y="196" font-size="17">Why check the dollar amount</text>
+      <text x="640" y="221" font-size="17">as well as the percentage?</text>
+      <rect x="1000" y="136" width="376" height="104" rx="9" fill="#ffffff" stroke="#b6a4e7"/>
+      <text x="1022" y="167" font-size="19" font-weight="700">Validate the draft locally</text>
+      <text x="1022" y="196" font-size="17">Run shape portfolio validate.</text>
+      <text x="1022" y="221" font-size="17">Review files and digests before handoff.</text>
+      <path d="M546 188H620" fill="none" stroke="#526579" stroke-width="2.5" marker-end="url(#arrow)"/>
+      <path d="M926 188H1000" fill="none" stroke="#526579" stroke-width="2.5" marker-end="url(#arrow)"/>
+    </g>
+    <g transform="translate(0 168)">
     <rect x="24" y="128" width="1392" height="152" rx="10" fill="#f5f9ff"/>
+    <path d="M1188 72V112H408V151" fill="none" stroke="#526579" stroke-width="2.5" marker-end="url(#arrow)"/>
     <rect x="24" y="324" width="1392" height="168" rx="10" fill="#fff9ef"/>
     <rect x="24" y="544" width="1392" height="126" rx="10" fill="#f1faf8"/>
-    <text x="48" y="191" font-size="21" font-weight="700">Partner builder</text>
-    <text x="48" y="220" font-size="16" fill="#526579">Publisher identity</text>
+    <text x="48" y="191" font-size="21" font-weight="700">Partner publisher</text>
+    <text x="48" y="220" font-size="16" fill="#526579">Authorized submission</text>
     <text x="48" y="395" font-size="21" font-weight="700">Partner curator</text>
     <text x="48" y="424" font-size="16" fill="#526579">Separate review identity</text>
     <text x="48" y="601" font-size="21" font-weight="700">Next delivery pod</text>
     <text x="48" y="629" font-size="16" fill="#526579">Authorized discovery</text>
     <g id="prepare-source">
       <rect x="270" y="152" width="276" height="104" rx="9" fill="#ffffff" stroke="#a5b8ce"/>
-      <text x="290" y="183" font-size="19" font-weight="700">1  Prepare reusable source</text>
-      <text x="290" y="216" font-size="14">Repository checkout + SHAPE</text>
-      <text x="290" y="242" font-size="15" fill="#526579">Code, decisions, metadata and tests</text>
+      <text x="290" y="183" font-size="19" font-weight="700">1  Confirm the handoff</text>
+      <text x="290" y="211" font-size="16">Match the reviewed version,</text>
+      <text x="290" y="239" font-size="16">digest and destination.</text>
     </g>
     <g id="package-and-upload">
       <rect x="620" y="152" width="306" height="104" rx="9" fill="#ffffff" stroke="#c7dba4"/>
@@ -91,8 +112,9 @@
     <path d="M408 466V563" fill="none" stroke="#526579" stroke-width="2.5" marker-end="url(#arrow)"/>
     <text x="430" y="520" font-size="15" fill="#526579">Same record, new service status</text>
     <text x="620" y="600" font-size="22" font-weight="700">Now discoverable by authorized teams</text>
-    <text x="620" y="633" font-size="18" fill="#526579">Asset version, fit, limitations and decision rationale travel together.</text>
+    <text x="620" y="633" font-size="18" fill="#526579">Look for the invoice rule and its limits in the approved description.</text>
     <text x="40" y="718" font-size="17" fill="#526579">Registry approval does not package or upload the asset. It changes the catalog record's status.</text>
     <text x="40" y="748" font-size="16" fill="#a86500">Known limitation: generic curator review does not fetch/unpack S3 content or require an artifact-review receipt.</text>
+    </g>
   </g>
 </svg>

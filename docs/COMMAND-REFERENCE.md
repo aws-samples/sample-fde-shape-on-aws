@@ -33,6 +33,15 @@ See [installation](INSTALLATION.md) for guided setup and
 These are setup helpers, not a new
 Registry service or replacement catalog API.
 
+## Review a local contribution
+
+`shape portfolio validate PATH/portfolio.json [--expect-files PATH/files.json] [--json]`
+reads a trusted, isolated draft and reports each asset's reference, digest,
+bundled paths, declared state and recipe references without AWS or publication.
+The optional file is a JSON array of exact, unique portfolio-relative bundle
+paths, not a filter. A mismatch fails the check. See [intake](INTAKE.md)
+for coverage, limitations and publisher handoff.
+
 ## Maintained workflows
 
 Each CLI workflow accepts `REQUEST.json`, optional

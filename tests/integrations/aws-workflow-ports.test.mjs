@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  canonicalizeJson,
   formatRegistryDescription,
   sha256Bytes,
 } from "../../packages/core/dist/index.js";
@@ -466,6 +467,7 @@ describe("partner publication ports retain actual Registry authority and status"
           recordId: "synthetic-record",
           status,
           updatedAt: new Date(),
+          $metadata: { httpStatusCode: 200, cfId: undefined },
         };
       },
     });
@@ -494,6 +496,13 @@ describe("partner publication ports retain actual Registry authority and status"
       reason: "Reviewed permitted source, decisions and exact immutable bytes.",
     });
     expect(approved.status).toBe("APPROVED");
+    for (const record of [submitted, reviewed, approved]) {
+      expect(record).not.toHaveProperty("$metadata");
+      expect(JSON.parse(canonicalizeJson(record)).updatedAt).toBe(
+        record.updatedAt,
+      );
+      expect(typeof record.updatedAt).toBe("string");
+    }
     expect(
       (await ports.getStatus({ recordId: submitted.recordId })).status,
     ).toBe("APPROVED");

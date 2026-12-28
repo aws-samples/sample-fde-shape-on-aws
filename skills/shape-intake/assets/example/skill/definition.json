@@ -1,0 +1,5 @@
+{
+  "name": "receipt-check",
+  "description": "Match receipt lines by ID because suppliers can reorder lines. Flag missing or duplicate IDs for review. A match never authorizes payment.",
+  "version": "1.0.0"
+}

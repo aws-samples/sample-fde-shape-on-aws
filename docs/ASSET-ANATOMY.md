@@ -26,6 +26,10 @@ the other kinds use Registry `CUSTOM` records.
 | Steering content and delivery guides | `DELIVERY_GUIDE`    | `CUSTOM`             | [Partner delivery steering](../assets/p2p/delivery-guide-partner-fde-harness-steering/GUIDE.md).                                              |
 | Decision records                     | `DECISION_RECORD`   | `CUSTOM`             | [Three-way-match rationale](../assets/p2p/decision-record-three-way-match-tolerance/DECISION.md).                                             |
 
+The separate [intake walkthrough](INTAKE.md) includes a
+[standalone A2A agent card](../skills/shape-intake/assets/example/agent/agent-card.json).
+It packages a descriptor without starting an agent.
+
 Partners can also define validated namespaced kinds, such as
 `com.partner.document-rule`, published as `CUSTOM`. The
 [independent extension example](../reference/partner-extension/workflow.mjs)

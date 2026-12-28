@@ -362,15 +362,16 @@ export function createAwsPublicationPorts(config, dependencies = {}) {
     return curatorControl;
   }
   async function recordStatus(recordId, authority) {
-    const response = await control(authority).send(
+    const { $metadata: _transport, ...record } = await control(authority).send(
       new GetRegistryRecordCommand({
         registryId: configuration.registryId,
         recordId: required(recordId, "recordId"),
       }),
     );
-    if (!response.recordId || !response.status)
+    if (!record.recordId || !record.status)
       throw new Error("Agent Registry returned an incomplete record status.");
-    return response;
+    // Map SDK timestamps and optional values to their JSON wire representation.
+    return JSON.parse(JSON.stringify(record));
   }
   const ports = {
     getStatus: ({ recordId }) =>

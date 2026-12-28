@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "shape.portfolio.v1",
+  "portfolioId": "receipt-review",
+  "assets": [
+    {
+      "directory": "skill",
+      "templatePath": "asset-template.json",
+      "nativeDescriptor": {
+        "definitionPath": "definition.json",
+        "dataSchemaVersion": "0.1.0",
+        "supplementalPath": "SKILL.md",
+        "supplementalSchemaVersion": "0.1.0"
+      }
+    },
+    {
+      "directory": "agent",
+      "templatePath": "asset-template.json",
+      "nativeDescriptor": {
+        "definitionPath": "agent-card.json",
+        "dataSchemaVersion": "0.3"
+      }
+    },
+    {
+      "directory": "blueprint",
+      "templatePath": "asset-template.json"
+    }
+  ]
+}

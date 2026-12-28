@@ -2,18 +2,56 @@
 
 > This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
-SHAPE helps Forward Deployed Engineering (FDE) teams carry reusable work into
-the next engagement. From a coding agent, a pod can find approved harness
-assets, see why they were built and when they fit, and review exact versions
-and proposed file changes before bringing them into its project. The next pod
-starts with working content, the decisions behind it, and what it still needs
-to check.
+**Help the next delivery team start with what your firm has already learned.**
 
-SHAPE stands for **System for Harness Asset Portability and Evidence**. It is a
-reference implementation built around AWS Agent Registry and source control.
-Partners can adopt the approach, extend the code, or do both.
+A consulting partner’s Forward Deployed Engineering (FDE) pod helps a
+manufacturer’s finance team build an agent to investigate supplier invoices.
 
-[Try the one-account quick start](#get-started).
+To avoid reviewing every minor difference, the finance team lets some invoices
+exceed the purchase order amount. But a flat 1% allowance could let an extra
+$10,000 on a $1 million order go unreviewed.
+
+The pod designs the agent to flag an invoice if the difference exceeds
+either a percentage limit or a dollar limit. It documents
+[why either check alone can fail](assets/p2p/decision-record-three-way-match-tolerance/DECISION.md).
+
+Six weeks later, another pod at the same consulting firm starts work for a
+different customer. An engineer asks their coding agent:
+
+> How have other teams reduced manual invoice reviews without missing large
+> overcharges? What can we reuse?
+
+SHAPE helps the second pod find the approved invoice blueprint, understand
+the decision and review the exact versions of the skill, policy and tests.
+The pod reuses the checks, but sets and tests new limits with its own
+customer. The manufacturer’s rules and data stay private.
+
+Sharing an accelerator gives the next team code to start from. SHAPE also
+helps the team decide **when to use it, when not to, and what still needs
+validation**. As pods contribute permitted improvements and evidence, the
+firm can show which versions teams validated across engagements, rather
+than just how many assets it published.
+
+SHAPE stands for **System for Harness Asset Portability and Evidence**.
+This open-source reference implementation works with AWS Agent Registry,
+source control and the coding agents your teams already use.
+
+![Pod A packages an invoice skill and its rationale for review. Pod B finds the approved version in the partner catalog, adapts and tests it, and can contribute a new test without sharing customer data.](docs/images/shape-reuse-loop.svg)
+
+## Start with your task
+
+**I built something another pod could use.** [Prepare a contribution locally](docs/INTAKE.md).
+Point your coding agent at an existing skill or agent card. The intake skill
+guides you through capturing the decisions and reviewing the files. No AWS
+account is needed to validate the draft.
+
+**I'm starting an engagement.** [Try the invoice example in an AWS sandbox](#get-started).
+Describe the problem, inspect the reasoning and preview the proposed changes
+before deciding what to bring into your project.
+
+**I improved an asset.** [Prepare a new version for review](docs/PARTNER-ADOPTION.md#return-permitted-learning-not-customer-work).
+Explain what changed and why, include the checks, and share only material
+you have permission to contribute.
 
 ## What you can reuse
 
@@ -27,8 +65,6 @@ Partners can adopt the approach, extend the code, or do both.
 The same catalog can hold individual assets and blueprints that assemble them
 into a working starting point. See [asset anatomy](docs/ASSET-ANATOMY.md) for
 sample files and the metadata that travels with them.
-
-![A partner builder submits an asset and a curator approves it. The next pod discovers individual assets or a harness blueprint from its coding agent and reviews proposed file changes before recipe-based installation. Permitted improvements return through partner review.](docs/images/shape-reuse-loop.svg)
 
 ## Get started
 
@@ -94,9 +130,10 @@ A triage skill, SAP-shaped MCP connector, domain definitions, evaluation pack,
 policy pack, steering guide, decision record and
 [harness blueprint](assets/p2p/harness-blueprint-p2p-exception-resolution/README.md).
 
-The decision record explains why a comparison uses both percentage and absolute
-tolerance caps, and when incomplete evidence requires escalation. It does not
-supply customer accounting thresholds or authorize payment.
+The decision record explains why the agent checks both the percentage and
+the dollar amount. If a required receipt is missing, the agent asks a person
+to review the invoice instead of guessing. Each customer sets its own limits
+and decides who can authorize payment.
 
 Submission and curator approval are separate steps. Installing the example
 does not mean it was independently reviewed, used by another partner or proven
