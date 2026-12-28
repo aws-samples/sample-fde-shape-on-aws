@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "shape.asset.v1",
+  "kind": "HARNESS_BLUEPRINT",
+  "recordType": "CUSTOM",
+  "name": "receipt-review",
+  "displayName": "Receipt Review Starter",
+  "version": "1.0.0",
+  "owner": {
+    "primary": "receiving-team",
+    "secondary": "delivery-tools"
+  },
+  "tier": "COMMUNITY",
+  "description": "Add a receipt comparison skill and a sample reviewer card to an existing project. Stage conflicts and leave activation in any coding client to its operator.",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-01",
+      "change": "Initial synthetic receipt review example.",
+      "authorAlias": "receiving-team"
+    }
+  ],
+  "source": {
+    "license": "MIT-0",
+    "provenance": "ORIGINAL"
+  },
+  "applicability": {
+    "useCaseFamilies": ["procure-to-pay"],
+    "businessTasks": ["receipt-review"],
+    "compatibleTargets": ["document-review"],
+    "prerequisites": [
+      "Authorized order and receipt lines with stable identifiers"
+    ],
+    "incompatibleWhen": ["Automated payment or inventory changes are required"]
+  },
+  "dependencies": ["skill.receipt-check@1.0.0", "agent.receipt-reviewer@1.0.0"],
+  "activationRecipeRefs": ["recipe.receipt-review.extend@1.0.0"],
+  "proof": {
+    "enforcement": "DOCUMENTED",
+    "knownLimitations": [
+      "Read-only example. Never use it to approve payments or update inventory, even if all lines match. No live endpoint, production validation or write authority."
+    ]
+  },
+  "dataBoundary": {
+    "customerDataIncluded": false,
+    "customerIdentifiersIncluded": false,
+    "sanitizedForReuse": true
+  },
+  "lineage": {
+    "derivedFrom": [],
+    "replaces": [],
+    "supersededBy": []
+  },
+  "publicationState": "PUBLISHED"
+}

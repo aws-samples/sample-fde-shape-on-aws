@@ -7,9 +7,13 @@ orchestrate the same maintained [workflows](WORKFLOWS.md).
 
 ## Partner: publish and curate
 
-![A partner builder packages reusable source into versioned S3 and submits pending Registry metadata. A separate curator reviews the exact artifact before approving the Registry record, making it discoverable.](images/shape-publish-curate-flow.svg)
+![A builder prepares and validates a local draft. An authorized publisher uploads it to S3 and submits the Registry record. A separate curator reviews the exact artifact before approving the record for discovery.](images/shape-publish-curate-flow.svg)
 
 [Open the editable SVG](images/shape-publish-curate-flow.svg).
+
+Start with [local intake](INTAKE.md) if you have an existing asset. The
+builder can stop after reviewing the draft. No upload or Registry submission
+occurs until an authorized publisher takes the next step.
 
 | Stage              | Information exchanged                                                                                                                                      | Decision boundary                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |

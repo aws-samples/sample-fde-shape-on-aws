@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="548" viewBox="0 0 1160 548" role="img" aria-labelledby="title description">
-  <title id="title">Discover a single asset or a harness blueprint through a coding agent</title>
-  <desc id="description">A partner builder submits content and a curator approves its Agent Registry record. In a coding agent, the next pod can discover an individual asset or a harness blueprint with application code, configuration and exact versions of related assets. For installation, SHAPE verifies the bundles and applies approved file changes from an activation recipe. Only permitted improvements return through partner review.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540" role="img" aria-labelledby="title description">
+  <title id="title">One pod builds it. The next pod builds on it.</title>
+  <desc id="description">Pod A uses its coding agent and SHAPE intake to prepare an invoice skill for review. The partner catalog makes the approved version discoverable with its rationale, limits and validation guidance. Pod B finds the skill through its coding agent, adapts and tests it, and can submit a permitted improvement for review.</desc>
   <defs>
     <marker id="forward-arrow" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0 0 10 5 0 10Z" fill="#b39aff"/>
@@ -9,59 +9,56 @@
       <path d="M0 0 10 5 0 10Z" fill="#5ce1c5"/>
     </marker>
   </defs>
-
-  <rect width="1160" height="548" rx="16" fill="#0a0f1e"/>
+  <rect width="1080" height="540" rx="16" fill="#0a0f1e"/>
   <g font-family="Arial, Helvetica, sans-serif" fill="#f1f5fb">
-    <text x="38" y="49" font-size="32" font-weight="700">A reviewed starting point for the next delivery pod</text>
-    <text x="38" y="79" font-size="19" fill="#bcc9dc">Carry working assets and the decisions behind them into the next engagement</text>
-
-    <g>
-      <rect x="38" y="109" width="251" height="315" rx="12" fill="#11182a" stroke="#3f8e80"/>
-      <text x="58" y="148" font-size="23" font-weight="700" fill="#5ce1c5">Partner catalog</text>
-      <text x="58" y="181" font-size="17">Builder submits an asset</text>
-      <text x="58" y="208" font-size="17">Curator reviews the asset</text>
-      <rect x="57" y="231" width="213" height="63" rx="8" fill="#182438"/>
-      <text x="69" y="256" font-size="17" font-weight="700">AWS Agent Registry</text>
-      <text x="69" y="279" font-size="16" fill="#bcc9dc">Approved catalog records</text>
-      <rect x="57" y="305" width="213" height="63" rx="8" fill="#182438"/>
-      <text x="69" y="330" font-size="17" font-weight="700">Amazon S3</text>
-      <text x="69" y="353" font-size="16" fill="#bcc9dc">Versioned asset bundles</text>
+    <text x="540" y="52" text-anchor="middle" font-size="34" font-weight="700">One pod builds it. The next pod builds on it.</text>
+    <text x="540" y="88" text-anchor="middle" font-size="21" fill="#c2cee0">Share the working asset, the decisions behind it, and what the next team needs to validate.</text>
+    <g id="first-pod">
+      <rect x="24" y="163" width="276" height="234" rx="14" fill="#111e2c" stroke="#3f8e80"/>
+      <text x="44" y="199" font-size="18" font-weight="700" fill="#5ce1c5">POD A · CONTRIBUTE</text>
+      <text x="44" y="241" font-size="22" font-weight="700">“I built a skill to</text>
+      <text x="44" y="269" font-size="22" font-weight="700">investigate invoices.”</text>
+      <path d="M44 293H280" stroke="#395263"/>
+      <text x="44" y="323" font-size="18" fill="#d5e0ed">The coding agent uses</text>
+      <text x="44" y="349" font-size="18" fill="#d5e0ed">SHAPE intake to prepare</text>
+      <text x="44" y="375" font-size="18" fill="#d5e0ed">the skill for review.</text>
     </g>
-
-    <path d="M296 265h26" fill="none" stroke="#b39aff" stroke-width="2" marker-end="url(#forward-arrow)"/>
-
-    <g>
-      <rect x="329" y="109" width="502" height="315" rx="12" fill="#151b30" stroke="#826aca"/>
-      <text x="350" y="148" font-size="23" font-weight="700" fill="#c9b7ff">Coding agent + SHAPE</text>
-      <text x="350" y="175" font-size="17" fill="#d2daea">Find approved assets for the problem.</text>
-
-      <rect x="349" y="193" width="462" height="83" rx="8" fill="#202942"/>
-      <text x="367" y="222" font-size="19" font-weight="700">Discover a single asset</text>
-      <text x="367" y="250" font-size="17" fill="#d2daea">A skill, connector, or evaluation pack</text>
-
-      <rect x="349" y="289" width="462" height="112" rx="8" fill="#262641"/>
-      <text x="367" y="318" font-size="19" font-weight="700">Start from a harness blueprint</text>
-      <text x="367" y="347" font-size="17" fill="#d2daea">Starter code and configuration</text>
-      <text x="367" y="374" font-size="17" fill="#d2daea">A recipe pins the versions of related assets</text>
+    <g id="reviewed-catalog">
+      <rect x="350" y="123" width="380" height="314" rx="16" fill="#201d3c" stroke="#b39aff" stroke-width="2"/>
+      <text x="540" y="159" text-anchor="middle" font-size="18" font-weight="700" fill="#c9b7ff" letter-spacing="1">PARTNER’S SHAPE CATALOG</text>
+      <rect x="367" y="177" width="346" height="242" rx="10" fill="#121329"/>
+      <g transform="translate(386 199)" fill="none" stroke="#c9b7ff" stroke-width="2" stroke-linejoin="round">
+        <path d="M0 0H22L34 12V44H0Z M22 0V12H34 M7 22H27 M7 30H23"/>
+      </g>
+      <text x="435" y="218" font-size="23" font-weight="700">Invoice review skill</text>
+      <text x="435" y="245" font-size="18" fill="#5ce1c5">Approved · v1.0.1</text>
+      <path d="M386 264H694" stroke="#414467"/>
+      <g fill="#b39aff">
+        <circle cx="392" cy="293" r="4"/><circle cx="392" cy="327" r="4"/>
+        <circle cx="392" cy="361" r="4"/><circle cx="392" cy="395" r="4"/>
+      </g>
+      <g font-size="19">
+        <text x="409" y="299">Working files and instructions</text>
+        <text x="409" y="333">Why the team chose this rule</text>
+        <text x="409" y="367">When the rule won’t work</text>
+        <text x="409" y="401">What the next pod must test</text>
+      </g>
     </g>
-
-    <path d="M838 265h26" fill="none" stroke="#b39aff" stroke-width="2" marker-end="url(#forward-arrow)"/>
-
-    <g>
-      <rect x="871" y="109" width="251" height="315" rx="12" fill="#11182a" stroke="#4d8caf"/>
-      <text x="891" y="148" font-size="23" font-weight="700" fill="#7dd3fc">Customer project</text>
-      <text x="891" y="181" font-size="17">Review the recipe’s plan</text>
-      <text x="891" y="208" font-size="17">Approve installation</text>
-      <text x="891" y="235" font-size="17">Adapt and validate locally</text>
-      <rect x="890" y="259" width="213" height="109" rx="8" fill="#182438"/>
-      <text x="902" y="287" font-size="17" font-weight="700">Kept with the project</text>
-      <text x="902" y="316" font-size="16" fill="#bcc9dc">Exact versions and origin</text>
-      <text x="902" y="342" font-size="16" fill="#bcc9dc">Selected decision records</text>
+    <g id="next-pod">
+      <rect x="780" y="163" width="276" height="234" rx="14" fill="#111e32" stroke="#4d8caf"/>
+      <text x="800" y="199" font-size="18" font-weight="700" fill="#8bc5ff">POD B · REUSE</text>
+      <text x="800" y="241" font-size="22" font-weight="700">“Can we use this skill</text>
+      <text x="800" y="269" font-size="22" font-weight="700">for our customer?”</text>
+      <path d="M800 293H1036" stroke="#385375"/>
+      <text x="800" y="323" font-size="18" fill="#d5e0ed">The coding agent finds</text>
+      <text x="800" y="349" font-size="18" fill="#d5e0ed">the skill. The pod checks</text>
+      <text x="800" y="375" font-size="18" fill="#d5e0ed">fit, adapts it and tests it.</text>
     </g>
-
-    <path d="M997 424v55H163v-48" fill="none" stroke="#5ce1c5" stroke-width="2" marker-end="url(#return-arrow)"/>
-    <rect x="318" y="458" width="524" height="42" rx="21" fill="#162f33" stroke="#3f8e80"/>
-    <text x="580" y="485" text-anchor="middle" font-size="17" font-weight="700">Permitted improvements go through partner review</text>
-    <text x="580" y="525" text-anchor="middle" font-size="17" fill="#bcc9dc">Customer source and execution traces stay customer-local by default.</text>
+    <g fill="none" stroke-width="3">
+      <path d="M305 280H344" stroke="#b39aff" marker-end="url(#forward-arrow)"/>
+      <path d="M736 280H774" stroke="#b39aff" marker-end="url(#forward-arrow)"/>
+      <path d="M918 398V459Q918 471 906 471H552Q540 471 540 459V443" stroke="#5ce1c5" marker-end="url(#return-arrow)"/>
+    </g>
+    <text x="540" y="511" text-anchor="middle" font-size="20" font-weight="700" fill="#5ce1c5">Pod B can submit a new test for review without sharing customer data.</text>
   </g>
 </svg>
