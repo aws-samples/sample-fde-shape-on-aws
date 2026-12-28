@@ -118,7 +118,7 @@ def test_metadata_marks_pack_as_customer_independent_and_gated() -> None:
     metadata = json.loads((PACK_ROOT / "asset-template.json").read_text())
 
     assert metadata["schemaVersion"] == "shape.asset.v1"
-    assert metadata["version"] == "1.0.1"
+    assert metadata["version"] == "1.0.3"
     assert metadata["kind"] == "DOMAIN_PACK"
     assert metadata["recordType"] == "CUSTOM"
     assert metadata["owner"]["primary"]

@@ -3,7 +3,7 @@
 - Status: Accepted as a reusable default; customer adoption and threshold values
   require customer approval.
 - Scope: Reusable.
-- Version: 1.0.1.
+- Version: 1.0.3.
 - Date: 2026-09-21.
 - Evidence status: Design rationale recorded; comparative synthetic evaluation
   has not yet been completed.

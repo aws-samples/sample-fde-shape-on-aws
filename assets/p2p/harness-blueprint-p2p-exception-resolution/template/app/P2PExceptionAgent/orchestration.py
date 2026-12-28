@@ -8,13 +8,13 @@ else:
     from settings import Settings
 
 REQUIRED_ASSET_REFS = (
-    "skill.invoice-exception-triage@1.0.1",
-    "mcp.sap-odata-p2p@1.0.1",
-    "domain-pack.p2p-v1@1.0.1",
-    "evaluation-pack.invoice-exception-v1@1.0.1",
-    "policy-pack.p2p-writeback-v1@1.0.1",
-    "delivery-guide.partner-fde-harness-steering@1.0.1",
-    "decision-record.three-way-match-tolerance@1.0.1",
+    "skill.invoice-exception-triage@1.0.3",
+    "mcp.sap-odata-p2p@1.0.3",
+    "domain-pack.p2p-v1@1.0.3",
+    "evaluation-pack.invoice-exception-v1@1.0.3",
+    "policy-pack.p2p-writeback-v1@1.0.3",
+    "delivery-guide.partner-fde-harness-steering@1.0.3",
+    "decision-record.three-way-match-tolerance@1.0.3",
 )
 
 

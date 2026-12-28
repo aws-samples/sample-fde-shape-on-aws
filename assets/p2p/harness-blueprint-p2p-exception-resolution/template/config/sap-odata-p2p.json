@@ -1,6 +1,6 @@
 {
   "schemaVersion": "shape.p2p-mcp-binding.v1",
-  "assetRef": "mcp.sap-odata-p2p@1.0.1",
+  "assetRef": "mcp.sap-odata-p2p@1.0.3",
   "profileAliasEnvironmentVariable": "P2P_SAP_PROFILE_ALIAS",
   "credentialReferenceEnvironmentVariable": "P2P_SAP_CREDENTIAL_REFERENCE",
   "writesEnabledEnvironmentVariable": "P2P_WRITEBACK_ENABLED",

@@ -3,7 +3,7 @@
 > This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
 This M5 asset is a real Model Context Protocol server built with
-`@modelcontextprotocol/sdk` 1.32.2 and Zod 4.6.5. It runs over stdio and exposes
+`@modelcontextprotocol/sdk` 1.32.2 and Zod 4.6.6. It runs over stdio and exposes
 a stable adapter contract that can be implemented later by a customer-local
 SAP S/4HANA OData client.
 
@@ -37,6 +37,9 @@ There is no delete tool, generic update tool, supplier-master write, or bank,
 beneficiary, payment-account, or remittance-destination field.
 
 ## Run over stdio
+
+From the sample directory, install and run the compiled server with
+`npm install`, `npm run build`, and `npm start`.
 
 From the repository root:
 

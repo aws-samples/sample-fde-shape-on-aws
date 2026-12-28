@@ -4,7 +4,7 @@
   "recordType": "MCP",
   "name": "sap-odata-p2p",
   "displayName": "SAP OData-Shaped P2P MCP",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "owner": {
     "primary": "p2p-domain-maintainers",
     "secondary": "partner-fde-enablement"
@@ -12,6 +12,12 @@
   "tier": "COMMUNITY",
   "description": "Provides a customer-independent MCP server with bounded SAP OData-shaped P2P reads and one approval-bound invoice-note action; live endpoints and credentials remain customer-local.",
   "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-28",
+      "change": "Updated Zod to 4.6.6, included the synthetic fixture in the build output, and aligned exact sample references.",
+      "authorAlias": "p2p-domain-maintainers"
+    },
     {
       "version": "1.0.1",
       "date": "2026-12-14",
@@ -49,14 +55,14 @@
       "The consumer cannot keep live SAP endpoints, credentials, records, and audit evidence inside the customer boundary"
     ]
   },
-  "dependencies": ["policy-pack.p2p-writeback-v1@1.0.1"],
+  "dependencies": ["policy-pack.p2p-writeback-v1@1.0.3"],
   "activationRecipeRefs": [
-    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
-    "recipe.p2p-exception-resolution.extend@1.0.1",
-    "recipe.p2p-exception-resolution.adapt@1.0.1"
+    "recipe.p2p-exception-resolution.bootstrap@1.0.3",
+    "recipe.p2p-exception-resolution.extend@1.0.3",
+    "recipe.p2p-exception-resolution.adapt@1.0.3"
   ],
   "proof": {
-    "baselineEvaluation": "evaluation-pack.invoice-exception-v1@1.0.1",
+    "baselineEvaluation": "evaluation-pack.invoice-exception-v1@1.0.3",
     "enforcement": "GATED",
     "knownLimitations": [
       "The public fixture is SAP-shaped and does not prove live SAP connectivity, authorization, metadata compatibility, or write behavior.",
@@ -71,7 +77,7 @@
   },
   "lineage": {
     "derivedFrom": [],
-    "replaces": ["mcp.sap-odata-p2p@1.0.0"],
+    "replaces": ["mcp.sap-odata-p2p@1.0.1", "mcp.sap-odata-p2p@1.0.0"],
     "supersededBy": []
   },
   "classification": {

@@ -58,7 +58,7 @@ vi.mock("@aws-sdk/client-agent-registry", async (importOriginal) => {
                       recordId: "prior-record",
                       name: aws.priorName,
                       recordType: "CUSTOM",
-                      recordVersion: "1.0.1",
+                      recordVersion: "1.0.3",
                       status: "APPROVED",
                     },
                   ],
@@ -72,7 +72,7 @@ vi.mock("@aws-sdk/client-agent-registry", async (importOriginal) => {
                 recordId: "prior-record",
                 name: aws.priorName,
                 recordType: "CUSTOM",
-                recordVersion: "1.0.1",
+                recordVersion: "1.0.3",
                 status: "APPROVED",
                 descriptors: { custom: { data: "{}" } },
               },
@@ -205,8 +205,8 @@ vi.mock("@aws-sdk/client-s3", async (importOriginal) => {
   };
 });
 
-const sourceAssetRef = "evaluation-pack.invoice-exception-v1@1.0.1";
-const promotedAssetRef = "evaluation-pack.invoice-exception-v1@1.1.1";
+const sourceAssetRef = "evaluation-pack.invoice-exception-v1@1.0.3";
+const promotedAssetRef = "evaluation-pack.invoice-exception-v1@1.1.3";
 
 async function preparedWorkspace(): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), "shape-publish-promotion-"));
@@ -289,7 +289,7 @@ async function configureRecoveredPromotion(
   if (prepared === undefined) throw new Error("Missing prepared asset.");
   const artifact = {
     bucket: "artifact-bucket",
-    key: "artifacts/evaluation_pack/invoice-exception-v1/1.1.1/bundle.json",
+    key: "artifacts/evaluation_pack/invoice-exception-v1/1.1.3/bundle.json",
     versionId: aws.artifactVersionId,
   };
   const serialized = serializeRegistryRecord(
@@ -327,7 +327,7 @@ describe("P2P evaluation promotion publisher", () => {
     expect(source).not.toContain("CuratorRoleArn");
   });
 
-  it("accepts the generated 1.1.1 portfolio without constructing AWS clients", async () => {
+  it("accepts the generated 1.1.3 portfolio without constructing AWS clients", async () => {
     const root = await preparedWorkspace();
 
     await expect(
@@ -365,7 +365,7 @@ describe("P2P evaluation promotion publisher", () => {
     }
   });
 
-  it("rejects a portfolio that is not exclusively the generated 1.1.1 asset", async () => {
+  it("rejects a portfolio that is not exclusively the generated 1.1.3 asset", async () => {
     const root = await preparedWorkspace();
     const sourcePortfolio = resolve("assets/p2p/portfolio.json");
 
@@ -375,7 +375,7 @@ describe("P2P evaluation promotion publisher", () => {
         portfolio: sourcePortfolio,
       }),
     ).rejects.toThrow(
-      "The generated portfolio must contain only version 1.1.1.",
+      "The generated portfolio must contain only version 1.1.3.",
     );
   });
 

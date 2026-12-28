@@ -14,6 +14,7 @@ const evaluationAssetId = "evaluation-pack.invoice-exception-v1";
 const releases = new Map([
   ["1.0.0", "1.1.0"],
   ["1.0.1", "1.1.1"],
+  ["1.0.3", "1.1.3"],
 ]);
 
 function option(name, fallback) {

@@ -23,8 +23,8 @@ import {
 } from "../../packages/core/dist/index.js";
 import {
   exactArtifactReferenceFromMcpRecord,
+  lookupRegistryMcp,
   registryRecordsFoundInMcpResponse,
-  searchRegistryMcp,
 } from "./registry-mcp.mjs";
 
 function required(value, label) {
@@ -132,7 +132,7 @@ function assertArtifactScope(reference, config) {
  * verification; they do not grant access, create resources, or substitute a catalog.
  * getApprovedRecord(assetRef) refreshes exact approved metadata through Registry MCP.
  * getArtifact(exactReference) returns verified immutable bytes from the separate reader.
- * Injectable credentialProvider/createStsClient/createS3Client/search adapters are
+ * Injectable credentialProvider/createStsClient/createS3Client/lookup adapters are
  * for trusted host installation and tests, never accepted from a tool request.
  *
  * @param {AwsWorkflowConfiguration} config
@@ -167,7 +167,7 @@ export function createAwsWorkflowPorts(config, dependencies = {}) {
     : source;
   let artifactCredentials;
   let s3;
-  const search = dependencies.search ?? searchRegistryMcp;
+  const lookup = dependencies.lookup ?? lookupRegistryMcp;
   return Object.freeze({
     async getApprovedRecord(assetRef) {
       if (
@@ -178,11 +178,12 @@ export function createAwsWorkflowPorts(config, dependencies = {}) {
       const separator = assetRef.lastIndexOf("@");
       const name = `shape.${assetRef.slice(0, separator)}`;
       const version = assetRef.slice(separator + 1);
-      const response = await search({
+      const response = await lookup({
         region: configuration.region,
         registryId: configuration.registryId,
         credentials: catalogCredentials,
-        query: `Find the exact approved asset ${assetRef} and its delivery metadata.`,
+        name,
+        version,
       });
       const matches = registryRecordsFoundInMcpResponse(response).filter(
         (record) => record.name === name && record.recordVersion === version,

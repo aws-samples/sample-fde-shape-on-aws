@@ -9,6 +9,7 @@ import {
   createAwsWorkflowPorts,
 } from "../../integrations/aws/workflow-ports.mjs";
 import {
+  lookupRegistryMcp,
   registryRecordsFoundInMcpResponse,
   searchRegistryMcp,
 } from "../../integrations/aws/registry-mcp.mjs";
@@ -77,8 +78,13 @@ function fixture(overrides = {}) {
       };
     },
   }));
-  const search = vi.fn(async ({ credentials, query }) => {
-    requests.push({ kind: "registry-read", from: await credentials(), query });
+  const lookup = vi.fn(async ({ credentials, name, version }) => {
+    requests.push({
+      kind: "registry-read",
+      from: await credentials(),
+      name,
+      version,
+    });
     return {
       result: { content: [{ type: "text", text: JSON.stringify([record()]) }] },
     };
@@ -100,7 +106,7 @@ function fixture(overrides = {}) {
     credentialProvider,
     createStsClient,
     createS3Client,
-    search,
+    lookup,
     ...overrides,
   };
   return {
@@ -156,7 +162,7 @@ describe("AWS workflow ports use the actual services, not recording state", () =
       [record(), record({ recordId: "different-record" })],
     ]) {
       const { ports } = fixture({
-        search: vi.fn(async () => ({ result: entries })),
+        lookup: vi.fn(async () => ({ result: entries })),
       });
       await expect(
         ports.getApprovedRecord("policy-pack.document@1.0.0"),
@@ -165,19 +171,20 @@ describe("AWS workflow ports use the actual services, not recording state", () =
   });
 
   it("refreshes exact Registry metadata on every request and stops when unavailable", async () => {
-    const search = vi
+    const lookup = vi
       .fn()
       .mockResolvedValueOnce({ result: [record()] })
       .mockRejectedValueOnce(new Error("Registry unavailable"));
-    const { ports } = fixture({ search });
+    const { ports } = fixture({ lookup });
     await ports.getApprovedRecord("policy-pack.document@1.0.0");
     await expect(
       ports.getApprovedRecord("policy-pack.document@1.0.0"),
     ).rejects.toThrow("Registry unavailable");
-    expect(search).toHaveBeenCalledTimes(2);
-    expect(search.mock.calls[0][0].query).toContain(
-      "policy-pack.document@1.0.0",
-    );
+    expect(lookup).toHaveBeenCalledTimes(2);
+    expect(lookup.mock.calls[0][0]).toMatchObject({
+      name: "shape.policy-pack.document",
+      version: "1.0.0",
+    });
   });
 
   it("rejects immutable-version and digest mismatches using the core validator", async () => {
@@ -400,6 +407,71 @@ describe("Registry MCP transport remains a service delegate", () => {
       ).rejects.toThrow("256");
     }
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("reads the exact approved version across Registry pages before fetching its full descriptor", async () => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            result: {
+              structuredContent: {
+                registryRecords: [
+                  record({ recordVersion: "0.9.0" }),
+                  record({ status: "PENDING_APPROVAL" }),
+                ],
+                nextToken: "next-page",
+              },
+            },
+          }),
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            result: {
+              content: [
+                {
+                  type: "text",
+                  text: JSON.stringify({ registryRecords: [record()] }),
+                },
+              ],
+            },
+          }),
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ result: { registryRecords: [record()] } }),
+        ),
+      );
+    const response = await lookupRegistryMcp(
+      {
+        region,
+        registryId: config.registryId,
+        name: "shape.policy-pack.document",
+        version: "1.0.0",
+      },
+      { fetch, signer: { sign: async (request) => request } },
+    );
+    expect(registryRecordsFoundInMcpResponse(response)).toEqual([record()]);
+    expect(
+      fetch.mock.calls.map(([, request]) => JSON.parse(request.body).params),
+    ).toEqual([
+      {
+        name: "list_discoverable_registry_records",
+        arguments: { maxResults: 100 },
+      },
+      {
+        name: "list_discoverable_registry_records",
+        arguments: { maxResults: 100, nextToken: "next-page" },
+      },
+      {
+        name: "batch_get_discoverable_registry_record",
+        arguments: { recordIds: ["synthetic-record"] },
+      },
+    ]);
   });
 });
 

@@ -14,7 +14,7 @@ import {
   uuidV5,
 } from "../packages/core/dist/index.js";
 
-const promotedAssetRef = "evaluation-pack.invoice-exception-v1@1.1.1";
+const promotedAssetRef = "evaluation-pack.invoice-exception-v1@1.1.3";
 const regressionCaseId = "SYN-RECEIPT-007";
 
 function option(name, fallback) {
@@ -42,7 +42,7 @@ function verifyCandidate(candidate) {
   if (
     candidate.schemaVersion !== "shape.promotion-candidate.v1" ||
     candidate.assetRef !== promotedAssetRef ||
-    candidate.proposedVersion !== "1.1.1" ||
+    candidate.proposedVersion !== "1.1.3" ||
     candidate.reproduction !== "SYNTHETIC" ||
     candidate.status !== "PREPARED_FOR_REVIEW" ||
     !Array.isArray(candidate.files) ||
@@ -125,7 +125,7 @@ export async function runP2PPromotionRegression(options) {
   const [prepared] = await preparePortfolio(portfolioPath);
   if (prepared?.assetRef !== promotedAssetRef) {
     throw new Error(
-      "The generated promotion artifact is not exact version 1.1.1.",
+      "The generated promotion artifact is not exact version 1.1.3.",
     );
   }
   const candidatePath = join(

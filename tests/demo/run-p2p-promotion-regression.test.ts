@@ -20,7 +20,7 @@ async function preparedWorkspace() {
   await mkdir(join(root, "evidence"), { recursive: true });
   const body = {
     schemaVersion: "shape.proof-attestation.v1" as const,
-    assetRef: "evaluation-pack.invoice-exception-v1@1.0.1",
+    assetRef: "evaluation-pack.invoice-exception-v1@1.0.3",
     planId: uuidV5("regression-plan", UUID_NAMESPACE_URL),
     manifestRef: sha256Bytes("manifest"),
     podAlias: "pod-alpha",
@@ -82,7 +82,7 @@ describe("P2P promotion regression gate", () => {
     });
 
     expect(summary).toMatchObject({
-      assetRef: "evaluation-pack.invoice-exception-v1@1.1.1",
+      assetRef: "evaluation-pack.invoice-exception-v1@1.1.3",
       caseId: "SYN-RECEIPT-007",
       execution: "DETERMINISTIC_ORACLE_SELF_TEST",
       observedModelOutput: false,

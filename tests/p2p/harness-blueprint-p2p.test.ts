@@ -11,15 +11,15 @@ const ROOT = resolve(
   "harness-blueprint-p2p-exception-resolution",
 );
 const RECIPES_ROOT = join(ROOT, "recipes");
-const BLUEPRINT_REF = "harness-blueprint.p2p-exception-resolution@1.0.1";
+const BLUEPRINT_REF = "harness-blueprint.p2p-exception-resolution@1.0.3";
 const COMPONENT_REFS = [
-  "skill.invoice-exception-triage@1.0.1",
-  "mcp.sap-odata-p2p@1.0.1",
-  "domain-pack.p2p-v1@1.0.1",
-  "evaluation-pack.invoice-exception-v1@1.0.1",
-  "policy-pack.p2p-writeback-v1@1.0.1",
-  "delivery-guide.partner-fde-harness-steering@1.0.1",
-  "decision-record.three-way-match-tolerance@1.0.1",
+  "skill.invoice-exception-triage@1.0.3",
+  "mcp.sap-odata-p2p@1.0.3",
+  "domain-pack.p2p-v1@1.0.3",
+  "evaluation-pack.invoice-exception-v1@1.0.3",
+  "policy-pack.p2p-writeback-v1@1.0.3",
+  "delivery-guide.partner-fde-harness-steering@1.0.3",
+  "decision-record.three-way-match-tolerance@1.0.3",
 ] as const;
 const RECIPE_IDS = {
   ADAPT: "recipe.p2p-exception-resolution.adapt",
@@ -134,11 +134,11 @@ describe("M5 P2P harness blueprint", () => {
       kind: "HARNESS_BLUEPRINT",
       recordType: "CUSTOM",
       name: "p2p-exception-resolution",
-      version: "1.0.1",
+      version: "1.0.3",
       publicationState: "PUBLISHED",
       dependencies: [...COMPONENT_REFS],
       proof: {
-        baselineEvaluation: "evaluation-pack.invoice-exception-v1@1.0.1",
+        baselineEvaluation: "evaluation-pack.invoice-exception-v1@1.0.3",
         enforcement: "GATED",
       },
       dataBoundary: {
@@ -148,9 +148,9 @@ describe("M5 P2P harness blueprint", () => {
       },
     });
     expect(metadata.activationRecipeRefs).toEqual([
-      `${RECIPE_IDS.BOOTSTRAP}@1.0.1`,
-      `${RECIPE_IDS.EXTEND}@1.0.1`,
-      `${RECIPE_IDS.ADAPT}@1.0.1`,
+      `${RECIPE_IDS.BOOTSTRAP}@1.0.3`,
+      `${RECIPE_IDS.EXTEND}@1.0.3`,
+      `${RECIPE_IDS.ADAPT}@1.0.3`,
     ]);
   });
 
@@ -170,7 +170,7 @@ describe("M5 P2P harness blueprint", () => {
       expect(recipe.schemaVersion).toBe("shape.activation-recipe.v1");
       expect(recipe.blueprintRef).toBe(BLUEPRINT_REF);
       expect(recipe.recipeId).toBe(RECIPE_IDS[recipe.mode]);
-      expect(recipe.version).toBe("1.0.1");
+      expect(recipe.version).toBe("1.0.3");
     }
     expect(recipes.map((recipe) => recipe.mode).sort()).toEqual([
       "ADAPT",
@@ -221,21 +221,21 @@ describe("M5 P2P harness blueprint", () => {
 
     const assetRoots: Record<string, string> = {
       [BLUEPRINT_REF]: ROOT,
-      "skill.invoice-exception-triage@1.0.1": resolve(
+      "skill.invoice-exception-triage@1.0.3": resolve(
         "assets/p2p/skill-invoice-exception-triage",
       ),
-      "mcp.sap-odata-p2p@1.0.1": resolve("assets/p2p/mcp-sap-odata-p2p"),
-      "domain-pack.p2p-v1@1.0.1": resolve("assets/p2p/domain-pack-p2p-v1"),
-      "evaluation-pack.invoice-exception-v1@1.0.1": resolve(
+      "mcp.sap-odata-p2p@1.0.3": resolve("assets/p2p/mcp-sap-odata-p2p"),
+      "domain-pack.p2p-v1@1.0.3": resolve("assets/p2p/domain-pack-p2p-v1"),
+      "evaluation-pack.invoice-exception-v1@1.0.3": resolve(
         "assets/p2p/evaluation-pack-invoice-exception-v1",
       ),
-      "policy-pack.p2p-writeback-v1@1.0.1": resolve(
+      "policy-pack.p2p-writeback-v1@1.0.3": resolve(
         "assets/p2p/policy-pack-p2p-writeback-v1",
       ),
-      "delivery-guide.partner-fde-harness-steering@1.0.1": resolve(
+      "delivery-guide.partner-fde-harness-steering@1.0.3": resolve(
         "assets/p2p/delivery-guide-partner-fde-harness-steering",
       ),
-      "decision-record.three-way-match-tolerance@1.0.1": resolve(
+      "decision-record.three-way-match-tolerance@1.0.3": resolve(
         "assets/p2p/decision-record-three-way-match-tolerance",
       ),
     };

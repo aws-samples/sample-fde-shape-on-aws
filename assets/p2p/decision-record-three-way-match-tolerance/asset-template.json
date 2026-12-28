@@ -4,7 +4,7 @@
   "recordType": "CUSTOM",
   "name": "three-way-match-tolerance",
   "displayName": "Three-Way-Match Tolerance Decision",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "owner": {
     "primary": "p2p-domain-maintainers",
     "secondary": "risk-control-reviewers"
@@ -12,6 +12,12 @@
   "tier": "COMMUNITY",
   "description": "Records the reusable decision to require both percentage and absolute variance caps, its rejected alternatives, escalation cases, consequences, and validation boundary.",
   "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-28",
+      "change": "Aligned exact dependency and recipe references with the patched sample portfolio.",
+      "authorAlias": "p2p-domain-maintainers"
+    },
     {
       "version": "1.0.1",
       "date": "2026-12-14",
@@ -52,11 +58,11 @@
       "A percentage basis is invalid and policy does not define handling"
     ]
   },
-  "dependencies": ["domain-pack.p2p-v1@1.0.1"],
+  "dependencies": ["domain-pack.p2p-v1@1.0.3"],
   "activationRecipeRefs": [
-    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
-    "recipe.p2p-exception-resolution.extend@1.0.1",
-    "recipe.p2p-exception-resolution.adapt@1.0.1"
+    "recipe.p2p-exception-resolution.bootstrap@1.0.3",
+    "recipe.p2p-exception-resolution.extend@1.0.3",
+    "recipe.p2p-exception-resolution.adapt@1.0.3"
   ],
   "proof": {
     "enforcement": "DOCUMENTED",
@@ -73,7 +79,10 @@
   },
   "lineage": {
     "derivedFrom": [],
-    "replaces": ["decision-record.three-way-match-tolerance@1.0.0"],
+    "replaces": [
+      "decision-record.three-way-match-tolerance@1.0.1",
+      "decision-record.three-way-match-tolerance@1.0.0"
+    ],
     "supersededBy": []
   },
   "classification": {

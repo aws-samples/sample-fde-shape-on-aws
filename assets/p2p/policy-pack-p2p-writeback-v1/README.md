@@ -78,6 +78,6 @@ integration and fail-closed behavior remain customer-environment obligations.
 
 ## Versioning
 
-This version is `policy-pack.p2p-writeback-v1@1.0.1`. Changes to actions,
+This version is `policy-pack.p2p-writeback-v1@1.0.3`. Changes to actions,
 approval fields, entity shapes, or authorization outcomes require a new exact
 asset version and refreshed artifact digests.

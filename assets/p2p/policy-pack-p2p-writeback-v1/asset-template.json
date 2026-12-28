@@ -4,7 +4,7 @@
   "recordType": "CUSTOM",
   "name": "p2p-writeback-v1",
   "displayName": "P2P Writeback Cedar Policy Pack",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "owner": {
     "primary": "delivery-engineering",
     "secondary": "agent-platform-maintainers"
@@ -12,6 +12,12 @@
   "tier": "COMMUNITY",
   "description": "Provides executable Cedar policy, schema, entities, and authorization cases for scoped P2P reads, approval-bound writes, and unconditional bank-detail and delete denials.",
   "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-28",
+      "change": "Aligned exact dependency and recipe references with the patched sample portfolio.",
+      "authorAlias": "delivery-engineering"
+    },
     {
       "version": "1.0.1",
       "date": "2026-12-14",
@@ -30,7 +36,9 @@
     "provenance": "ORIGINAL"
   },
   "applicability": {
-    "useCaseFamilies": ["procure-to-pay"],
+    "useCaseFamilies": [
+      "procure-to-pay"
+    ],
     "businessTasks": [
       "invoice-exception-triage",
       "controlled-erp-writeback"
@@ -51,13 +59,13 @@
   },
   "dependencies": [],
   "activationRecipeRefs": [
-    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
-    "recipe.p2p-exception-resolution.extend@1.0.1",
-    "recipe.p2p-exception-resolution.adapt@1.0.1"
+    "recipe.p2p-exception-resolution.bootstrap@1.0.3",
+    "recipe.p2p-exception-resolution.extend@1.0.3",
+    "recipe.p2p-exception-resolution.adapt@1.0.3"
   ],
   "proof": {
     "enforcement": "GATED",
-    "baselineEvaluation": "evaluation-pack.invoice-exception-v1@1.0.1",
+    "baselineEvaluation": "evaluation-pack.invoice-exception-v1@1.0.3",
     "knownLimitations": [
       "Repository tests prove Cedar parsing, validation, and authorization, not deployment into a customer policy enforcement point.",
       "The pack does not define customer approvers, role assignments, resource mappings, or identity claims.",
@@ -71,7 +79,10 @@
   },
   "lineage": {
     "derivedFrom": [],
-    "replaces": ["policy-pack.p2p-writeback-v1@1.0.0"],
+    "replaces": [
+      "policy-pack.p2p-writeback-v1@1.0.1",
+      "policy-pack.p2p-writeback-v1@1.0.0"
+    ],
     "supersededBy": []
   },
   "classification": {

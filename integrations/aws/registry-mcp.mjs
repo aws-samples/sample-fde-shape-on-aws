@@ -109,6 +109,77 @@ export async function searchRegistryMcp(
     throw new Error(
       "Registry MCP searchQuery must contain 1 to 256 characters.",
     );
+  return callRegistryMcp(
+    { region, registryId, credentials },
+    "search_discoverable_registry_records",
+    { searchQuery: query },
+    dependencies,
+  );
+}
+
+/** Refresh an exact selection using approved Registry summaries and the full record. */
+export async function lookupRegistryMcp(
+  { name, version, ...connection },
+  dependencies = {},
+) {
+  const seenTokens = new Set();
+  let nextToken;
+  do {
+    const { result } = await callRegistryMcp(
+      connection,
+      "list_discoverable_registry_records",
+      { maxResults: 100, ...(nextToken ? { nextToken } : {}) },
+      dependencies,
+    );
+    const page =
+      result.structuredContent ??
+      JSON.parse(
+        result.content?.find((entry) => entry.type === "text")?.text ?? "null",
+      );
+    if (!Array.isArray(page?.registryRecords))
+      throw new Error(
+        "Registry MCP returned an invalid list of approved records.",
+      );
+    const matches = page.registryRecords.filter(
+      (record) =>
+        record.name === name &&
+        record.recordVersion === version &&
+        record.status === "APPROVED",
+    );
+    if (matches.length > 1)
+      throw new Error(
+        "Registry MCP returned duplicate approved records for one exact version.",
+      );
+    if (matches.length === 1) {
+      const { recordId } = matches[0];
+      if (typeof recordId !== "string" || !recordId)
+        throw new Error("Registry MCP omitted the exact approved record ID.");
+      return callRegistryMcp(
+        connection,
+        "batch_get_discoverable_registry_record",
+        { recordIds: [recordId] },
+        dependencies,
+      );
+    }
+    nextToken = page.nextToken;
+    if (
+      nextToken &&
+      (typeof nextToken !== "string" || seenTokens.has(nextToken))
+    )
+      throw new Error(
+        "Registry MCP returned invalid pagination for approved records.",
+      );
+    seenTokens.add(nextToken);
+  } while (nextToken);
+  return undefined;
+}
+
+async function callRegistryMcp(
+  { region, registryId, credentials },
+  name,
+  args,
+  dependencies,
+) {
   if (
     typeof region !== "string" ||
     !/^[a-z]{2}(?:-[a-z]+)+-\d$/.test(region) ||
@@ -124,10 +195,7 @@ export async function searchRegistryMcp(
     jsonrpc: "2.0",
     id: "shape-registry-client",
     method: "tools/call",
-    params: {
-      name: "search_discoverable_registry_records",
-      arguments: { searchQuery: query },
-    },
+    params: { name, arguments: args },
   });
   const signer =
     dependencies.signer ??

@@ -37,7 +37,7 @@ async function workspace(result: "NOT_PROVEN" | "PROVEN" = "PROVEN") {
   );
   const body = {
     schemaVersion: "shape.proof-attestation.v1" as const,
-    assetRef: "evaluation-pack.invoice-exception-v1@1.0.1",
+    assetRef: "evaluation-pack.invoice-exception-v1@1.0.3",
     planId: uuidV5("promotion-plan", UUID_NAMESPACE_URL),
     manifestRef: sha256Bytes("manifest"),
     podAlias: "pod-alpha",
@@ -76,7 +76,7 @@ async function workspace(result: "NOT_PROVEN" | "PROVEN" = "PROVEN") {
 }
 
 describe("P2P evaluation enrichment", () => {
-  it("creates a separate synthetic 1.1.1 pack after a proven activation", async () => {
+  it("creates a separate synthetic 1.1.3 pack after a proven activation", async () => {
     const root = await workspace();
     const result = await prepareP2PEvaluationPromotion({
       workspace: root,
@@ -85,7 +85,7 @@ describe("P2P evaluation enrichment", () => {
     });
 
     expect(result.summary).toMatchObject({
-      proposedAssetRef: "evaluation-pack.invoice-exception-v1@1.1.1",
+      proposedAssetRef: "evaluation-pack.invoice-exception-v1@1.1.3",
       syntheticRegressionCaseId: "SYN-RECEIPT-007",
       generatedCaseCount: 34,
       customerFilesCopied: false,

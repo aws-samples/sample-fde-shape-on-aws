@@ -2,7 +2,7 @@
   "schemaVersion": "shape.evaluation-pack-manifest.v1",
   "assetId": "evaluation-pack.invoice-exception-v1",
   "displayName": "Synthetic Invoice Exception Evaluation Pack",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "kind": "EVALUATION_PACK",
   "recordType": "CUSTOM",
   "description": "Provides synthetic ground truth, evaluator bindings, deterministic correctness and tool-use checks, and reference release gates for supplier invoice exception triage.",

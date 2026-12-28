@@ -51,7 +51,7 @@ Client-specific placement and loading must be explicitly configured and tested.
 | Part                       | What the next engineer receives                                                                                      | Existing example                                                                                                            |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Working content            | Instructions, code, configuration, tests or a deployable starting point.                                             | An invoice-triage skill and a deterministic tolerance calculator.                                                           |
-| Ownership and exact source | Owner, version, license, provenance, changelog and a published source version/digest.                                | Version `1.0.1`, maintainer aliases and the immutable S3 binding added at publication.                                      |
+| Ownership and exact source | Owner, version, license, provenance, changelog and a published source version/digest.                                | Version `1.0.3`, maintainer aliases and the immutable S3 binding added at publication.                                      |
 | Fit and dependencies       | Applicable tasks, prerequisites, incompatible conditions and exact related asset versions.                           | Requires authoritative invoice evidence and customer-local approval rules; prohibits autonomous bank-detail changes.        |
 | Decision rationale         | Context, choice, rejected alternatives, consequences and evidence gaps. This can be its own linked, versioned asset. | A decision to require both percentage and absolute tolerance caps.                                                          |
 | Activation instructions    | Which components to use, where files belong and what to do about conflicts.                                          | A blueprint recipe composes the skill, connector, policy, evaluations and decision record; conflicts are staged for review. |
@@ -98,8 +98,8 @@ Customer thresholds and authority remain customer-local.
 
 This decision is an independently versioned `DECISION_RECORD`, not a paragraph
 hidden in a demo. The blueprint's bootstrap recipe includes both
-`skill.invoice-exception-triage@1.0.1` and
-`decision-record.three-way-match-tolerance@1.0.1`, with explicit placements.
+`skill.invoice-exception-triage@1.0.3` and
+`decision-record.three-way-match-tolerance@1.0.3`, with explicit placements.
 The skill itself does **not** declare that decision as a dependency; the
 blueprint provides the composition. Selecting a skill alone does not
 automatically install every related decision.

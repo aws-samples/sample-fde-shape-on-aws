@@ -4,7 +4,7 @@
   "recordType": "CUSTOM",
   "name": "partner-fde-harness-steering",
   "displayName": "Partner FDE Harness Steering",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "owner": {
     "primary": "partner-fde-enablement",
     "secondary": "agent-platform-maintainers"
@@ -12,6 +12,12 @@
   "tier": "COMMUNITY",
   "description": "Guides customer-estate-first agent delivery through exact asset selection, reviewed extension, native execution, local proof, provenance, and customer-safe generalization.",
   "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-28",
+      "change": "Aligned exact dependency and recipe references with the patched sample portfolio.",
+      "authorAlias": "partner-fde-enablement"
+    },
     {
       "version": "1.0.1",
       "date": "2026-12-14",
@@ -54,9 +60,9 @@
   },
   "dependencies": [],
   "activationRecipeRefs": [
-    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
-    "recipe.p2p-exception-resolution.extend@1.0.1",
-    "recipe.p2p-exception-resolution.adapt@1.0.1"
+    "recipe.p2p-exception-resolution.bootstrap@1.0.3",
+    "recipe.p2p-exception-resolution.extend@1.0.3",
+    "recipe.p2p-exception-resolution.adapt@1.0.3"
   ],
   "proof": {
     "enforcement": "DOCUMENTED",
@@ -73,7 +79,10 @@
   },
   "lineage": {
     "derivedFrom": [],
-    "replaces": ["delivery-guide.partner-fde-harness-steering@1.0.0"],
+    "replaces": [
+      "delivery-guide.partner-fde-harness-steering@1.0.1",
+      "delivery-guide.partner-fde-harness-steering@1.0.0"
+    ],
     "supersededBy": []
   },
   "classification": {

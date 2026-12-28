@@ -165,8 +165,8 @@ vi.mock("@aws-sdk/client-s3", async (importOriginal) => {
   };
 });
 
-const sourceAssetRef = "evaluation-pack.invoice-exception-v1@1.0.1";
-const promotedAssetRef = "evaluation-pack.invoice-exception-v1@1.1.1";
+const sourceAssetRef = "evaluation-pack.invoice-exception-v1@1.0.3";
+const promotedAssetRef = "evaluation-pack.invoice-exception-v1@1.1.3";
 const candidateRelativePath =
   "customer-repository/.shape/promotion/evaluation-pack-v1-1/candidate.json";
 
@@ -238,7 +238,7 @@ async function writeSubmissionSummary(workspace: string) {
   const candidateBytes = await readFile(join(workspace, candidateRelativePath));
   const artifact = {
     bucket: "artifact-bucket",
-    key: "artifacts/evaluation_pack/invoice-exception-v1/1.1.1/bundle.json",
+    key: "artifacts/evaluation_pack/invoice-exception-v1/1.1.3/bundle.json",
     versionId: aws.artifactVersionId,
   };
   const serialized = serializeRegistryRecord(

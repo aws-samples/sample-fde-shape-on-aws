@@ -4,7 +4,7 @@
   "recordType": "CUSTOM",
   "name": "p2p-v1",
   "displayName": "Customer-Independent P2P Domain Pack",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "owner": {
     "primary": "domain-modeling",
     "secondary": "delivery-engineering"
@@ -12,6 +12,12 @@
   "tier": "COMMUNITY",
   "description": "Provides a reusable procure-to-pay vocabulary, SHACL constraints, synthetic fixtures, and retrieval checks for consistent supplier invoice exception reasoning.",
   "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-28",
+      "change": "Aligned exact dependency and recipe references with the patched sample portfolio.",
+      "authorAlias": "domain-modeling"
+    },
     {
       "version": "1.0.1",
       "date": "2026-12-14",
@@ -52,9 +58,9 @@
   },
   "dependencies": [],
   "activationRecipeRefs": [
-    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
-    "recipe.p2p-exception-resolution.extend@1.0.1",
-    "recipe.p2p-exception-resolution.adapt@1.0.1"
+    "recipe.p2p-exception-resolution.bootstrap@1.0.3",
+    "recipe.p2p-exception-resolution.extend@1.0.3",
+    "recipe.p2p-exception-resolution.adapt@1.0.3"
   ],
   "proof": {
     "enforcement": "DOCUMENTED",
@@ -71,7 +77,7 @@
   },
   "lineage": {
     "derivedFrom": [],
-    "replaces": ["domain-pack.p2p-v1@1.0.0"],
+    "replaces": ["domain-pack.p2p-v1@1.0.1", "domain-pack.p2p-v1@1.0.0"],
     "supersededBy": []
   },
   "classification": {

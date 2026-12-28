@@ -79,8 +79,8 @@ export async function createReplayCatalog(root, version) {
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
-  version ??= "1.0.1";
-  if (!["1.0.1", "1.1.1"].includes(version))
+  version ??= "1.0.3";
+  if (!["1.0.3", "1.1.3"].includes(version))
     throw new Error("A fresh catalog requires the current sample revisions.");
   await mkdir(dirname(root), { recursive: true });
   const temporary = await mkdtemp(`${root}.preparing-`);
@@ -128,16 +128,16 @@ async function buildReplayCatalog(root, version) {
     const template = JSON.parse(
       await readFile(join(artifactRoot, "asset-template.json"), "utf8"),
     );
-    const promoted = version === "1.1.1";
+    const promoted = version === "1.1.3";
     if (promoted) {
       const oldRef = assetRef(template);
       const upgradedRefs = {
-        "harness-blueprint.p2p-exception-resolution@1.0.1":
-          "harness-blueprint.p2p-exception-resolution@1.1.1",
-        "evaluation-pack.invoice-exception-v1@1.0.1":
-          "evaluation-pack.invoice-exception-v1@1.1.1",
-        "decision-record.three-way-match-tolerance@1.0.1":
-          "decision-record.three-way-match-tolerance@1.1.1",
+        "harness-blueprint.p2p-exception-resolution@1.0.3":
+          "harness-blueprint.p2p-exception-resolution@1.1.3",
+        "evaluation-pack.invoice-exception-v1@1.0.3":
+          "evaluation-pack.invoice-exception-v1@1.1.3",
+        "decision-record.three-way-match-tolerance@1.0.3":
+          "decision-record.three-way-match-tolerance@1.1.3",
       };
       const upgradeReferences = (value) =>
         typeof value === "string"
@@ -155,7 +155,7 @@ async function buildReplayCatalog(root, version) {
       template.version = version;
       template.changelog.unshift({
         version,
-        date: "2026-11-15",
+        date: "2026-12-28",
         change:
           "Added accepted-versus-pending receipt regression and its decision rationale.",
         authorAlias: "partner-curator",
@@ -177,7 +177,7 @@ async function buildReplayCatalog(root, version) {
           ...template.dependencies.filter(
             (ref) => !ref.startsWith("decision-record."),
           ),
-          "decision-record.three-way-match-tolerance@1.1.1",
+          "decision-record.three-way-match-tolerance@1.1.3",
         ];
         const manifestPath = join(artifactRoot, "manifest.json");
         const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
@@ -187,15 +187,15 @@ async function buildReplayCatalog(root, version) {
       } else if (template.kind === "DECISION_RECORD") {
         await writeFile(
           join(artifactRoot, "DECISION.md"),
-          `${await readFile(join(artifactRoot, "DECISION.md"), "utf8")}\n## Accepted service receipts\n\nContext: pending entries are not accepted receipt evidence.\nDecision: compare invoiced quantity with accepted entries only.\nRejected alternative: combine accepted and pending quantities to make a match.\nConsequence: escalate the unsupported quantity; do not mutate the invoice.\nApplicability: complete service-entry queries with authoritative acceptance state.\nLimitation: missing or incomplete evidence still requires review.\nRegression: evaluation-pack.invoice-exception-v1@1.1.1 / SYN-RECEIPT-007.\n`,
+          `${await readFile(join(artifactRoot, "DECISION.md"), "utf8")}\n## Accepted service receipts\n\nContext: pending entries are not accepted receipt evidence.\nDecision: compare invoiced quantity with accepted entries only.\nRejected alternative: combine accepted and pending quantities to make a match.\nConsequence: escalate the unsupported quantity; do not mutate the invoice.\nApplicability: complete service-entry queries with authoritative acceptance state.\nLimitation: missing or incomplete evidence still requires review.\nRegression: evaluation-pack.invoice-exception-v1@1.1.3 / SYN-RECEIPT-007.\n`,
         );
       } else {
         // A composition that pins changed children receives its own version too.
         template.dependencies = template.dependencies.map((ref) =>
-          ref === "evaluation-pack.invoice-exception-v1@1.0.1"
-            ? "evaluation-pack.invoice-exception-v1@1.1.1"
-            : ref === "decision-record.three-way-match-tolerance@1.0.1"
-              ? "decision-record.three-way-match-tolerance@1.1.1"
+          ref === "evaluation-pack.invoice-exception-v1@1.0.3"
+            ? "evaluation-pack.invoice-exception-v1@1.1.3"
+            : ref === "decision-record.three-way-match-tolerance@1.0.3"
+              ? "decision-record.three-way-match-tolerance@1.1.3"
               : ref,
         );
         for (const name of ["bootstrap", "extend", "adapt"]) {
