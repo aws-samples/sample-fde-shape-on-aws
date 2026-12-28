@@ -20,8 +20,8 @@ import {
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourceAssetDirectory = "assets/p2p/evaluation-pack-invoice-exception-v1";
-const sourceAssetRef = "evaluation-pack.invoice-exception-v1@1.0.1";
-const proposedAssetRef = "evaluation-pack.invoice-exception-v1@1.1.1";
+const sourceAssetRef = "evaluation-pack.invoice-exception-v1@1.0.3";
+const proposedAssetRef = "evaluation-pack.invoice-exception-v1@1.1.3";
 
 const regressionCase = {
   id: "SYN-RECEIPT-007",
@@ -156,10 +156,10 @@ async function updateSyntheticPack(packRoot, preparedAt) {
 
   const templatePath = join(packRoot, "asset-template.json");
   const template = await readJson(templatePath);
-  template.version = "1.1.1";
+  template.version = "1.1.3";
   template.source.provenance = "GENERALIZED";
   template.changelog.unshift({
-    version: "1.1.1",
+    version: "1.1.3",
     date: preparedAt.slice(0, 10),
     change:
       "Added a synthetic regression for accepted versus pending service-entry quantities.",
@@ -170,7 +170,7 @@ async function updateSyntheticPack(packRoot, preparedAt) {
 
   const manifestPath = join(packRoot, "manifest.json");
   const manifest = await readJson(manifestPath);
-  manifest.version = "1.1.1";
+  manifest.version = "1.1.3";
   manifest.dataset.declaredCaseCount = existingCases.length;
   await writeFile(manifestPath, `${canonicalizeJson(manifest)}\n`);
   return existingCases.length;
@@ -239,7 +239,7 @@ export async function prepareP2PEvaluationPromotion(options) {
   });
   const [preparedNew] = await preparePortfolio(generatedPortfolioPath);
   if (preparedNew?.assetRef !== proposedAssetRef) {
-    throw new Error("The generated portfolio did not produce version 1.1.1.");
+    throw new Error("The generated portfolio did not produce version 1.1.3.");
   }
 
   const preparedCurrent = await preparePortfolio(
@@ -253,7 +253,7 @@ export async function prepareP2PEvaluationPromotion(options) {
   }
   const currentAsset = bindPortfolioAsset(current, {
     bucket: "partner-artifacts",
-    key: "artifacts/evaluation-pack/invoice-exception-v1/1.0.1/bundle.json",
+    key: "artifacts/evaluation-pack/invoice-exception-v1/1.0.3/bundle.json",
     versionId: "source-version",
   });
   const sourcePaths = await filesUnder(reproductionRoot);
@@ -261,7 +261,7 @@ export async function prepareP2PEvaluationPromotion(options) {
     repoRoot: customerRepository,
     candidateDir: ".shape/promotion/evaluation-pack-v1-1",
     asset: currentAsset,
-    proposedVersion: "1.1.1",
+    proposedVersion: "1.1.3",
     sourcePaths,
     preparedAt: options.preparedAt,
     preparedByAlias: options.preparedByAlias,
@@ -307,7 +307,7 @@ export async function prepareP2PEvaluationPromotion(options) {
     ),
     confirmedByAlias: "partner-fde-second-pod",
     selectionRationale:
-      "The second pod selected the approved P2P portfolio and explicitly overrode the evaluation pack with its reviewed 1.1.1 version.",
+      "The second pod selected the approved P2P portfolio and explicitly overrode the evaluation pack with its reviewed 1.1.3 version.",
     assetRefOverrides: {
       [sourceAssetRef]: proposedAssetRef,
     },

@@ -41,9 +41,9 @@ import {
 import { runP2PPromotionRegression } from "./run-p2p-promotion-regression.mjs";
 
 export const P2P_SOURCE_ASSET_REF =
-  "evaluation-pack.invoice-exception-v1@1.0.1";
+  "evaluation-pack.invoice-exception-v1@1.0.3";
 export const P2P_PROMOTED_ASSET_REF =
-  "evaluation-pack.invoice-exception-v1@1.1.1";
+  "evaluation-pack.invoice-exception-v1@1.1.3";
 export const P2P_CANDIDATE_PATH =
   "customer-repository/.shape/promotion/evaluation-pack-v1-1/candidate.json";
 export const P2P_SUBMISSION_SUMMARY_PATH =
@@ -325,7 +325,7 @@ export async function loadP2PEvaluationPromotionReview(options) {
     prepared.length !== 1 ||
     prepared[0]?.assetRef !== P2P_PROMOTED_ASSET_REF
   ) {
-    throw new Error("The generated portfolio must contain only version 1.1.1.");
+    throw new Error("The generated portfolio must contain only version 1.1.3.");
   }
   const promoted = prepared[0];
   const candidatePath = workspacePath(
@@ -484,7 +484,7 @@ async function assertPriorRevisionDiscoverable(consumer, registryId, name) {
   const priorRevision = await consumer.findExact({
     registryId,
     name,
-    recordVersion: "1.0.1",
+    recordVersion: "1.0.3",
   });
   if (priorRevision === undefined) {
     throw new Error(
@@ -598,9 +598,9 @@ export async function publishP2PEvaluationPromotion(options) {
     s3,
   });
   if (recovered !== undefined) return recovered;
-  if (current.recordVersion !== "1.0.1" || current.status !== "APPROVED") {
+  if (current.recordVersion !== "1.0.3" || current.status !== "APPROVED") {
     throw new Error(
-      "Submission requires the approved 1.0.1 source revision; an existing 1.1.1 revision must continue through approval or verification.",
+      "Submission requires the approved 1.0.3 source revision; an existing 1.1.3 revision must continue through approval or verification.",
     );
   }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawn } from "node:child_process";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import {
@@ -39,12 +39,12 @@ function execute(command, args, json = true, cwd) {
     });
   });
 }
-async function auditPythonProject(project) {
+async function auditPythonProject(project, locked = true) {
   const exported = await execute(
     "uv",
     [
       "export",
-      "--locked",
+      ...(locked ? ["--locked"] : []),
       "--project",
       project,
       "--no-dev",
@@ -56,7 +56,7 @@ async function auditPythonProject(project) {
   if (exported.code !== 0)
     return {
       code: 1,
-      unavailable: "Locked requirements could not export",
+      unavailable: `Could not export ${locked ? "locked" : "resolved"} requirements`,
     };
   if (
     !exported.data
@@ -82,8 +82,55 @@ async function auditPythonProject(project) {
     await rm(root, { recursive: true, force: true });
   }
 }
+
+const sapSampleManifest = "assets/p2p/mcp-sap-odata-p2p/package.json";
+const blueprintSampleManifest =
+  "assets/p2p/harness-blueprint-p2p-exception-resolution/template/app/P2PExceptionAgent/pyproject.toml";
+
+async function auditSapSample(project) {
+  const resolved = await execute(
+    "npm",
+    [
+      "install",
+      "--package-lock-only",
+      "--include=dev",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+    ],
+    false,
+    project,
+  );
+  if (resolved.code !== 0)
+    return {
+      code: 1,
+      unavailable: "SAP sample dependencies could not resolve",
+    };
+  return execute("npm", ["audit", "--include=dev", "--json"], true, project);
+}
+
+async function auditSampleDependencies() {
+  // The sample manifests are installed independently of the root lockfiles.
+  // Resolve each in a disposable directory just as a fresh installation would.
+  const root = await mkdtemp(join(tmpdir(), "shape-sample-audit-"));
+  const sap = join(root, "sap");
+  const blueprint = join(root, "blueprint");
+  try {
+    await mkdir(sap);
+    await mkdir(blueprint);
+    await copyFile(sapSampleManifest, join(sap, "package.json"));
+    await copyFile(blueprintSampleManifest, join(blueprint, "pyproject.toml"));
+    return await Promise.all([
+      auditSapSample(sap),
+      auditPythonProject(blueprint, false),
+    ]);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}
+
 const fixtureRoot = resolve("infra/customer-fixture/repository");
-const [node, fixtureNode, python, nativePython, gatewayPython] =
+const [node, fixtureNode, python, nativePython, gatewayPython, samples] =
   await Promise.all([
     execute("npm", ["audit", "--json"]),
     execute("npm", ["audit", "--json"], true, fixtureRoot),
@@ -94,6 +141,7 @@ const [node, fixtureNode, python, nativePython, gatewayPython] =
     auditPythonProject(
       "reference/p2p/runtime-overlay/integrations/sap-odata-p2p",
     ),
+    auditSampleDependencies(),
   ]);
 function nodeAuditReport(audit, cdkRemediation) {
   const nodeFindings = Object.values(audit.data?.vulnerabilities ?? {}).map(
@@ -114,7 +162,10 @@ function nodeAuditReport(audit, cdkRemediation) {
   );
   const unresolvedNodeFindings = Object.values(
     audit.data?.vulnerabilities ?? {},
-  ).filter((entry) => !matchesRemediatedCdkFinding(entry, cdkRemediation));
+  ).filter(
+    (entry) =>
+      !cdkRemediation || !matchesRemediatedCdkFinding(entry, cdkRemediation),
+  );
   const nodeAvailable =
     !audit.unavailable &&
     !audit.data?.error &&
@@ -130,14 +181,16 @@ function nodeAuditReport(audit, cdkRemediation) {
         ? undefined
         : "No npm audit findings object"),
     findings: nodeFindings,
-    remediation: cdkRemediation,
+    ...(cdkRemediation && {
+      remediation: cdkRemediation,
+      scope:
+        "Original npm audit results retained. Only the exact CDK matcher finding is resolved by verified installed replacement bytes; no advisory is waived.",
+    }),
     unresolvedFindings: unresolvedNodeFindings.map((entry) => ({
       name: entry.name,
       severity: entry.severity,
       locations: entry.nodes,
     })),
-    scope:
-      "Original npm audit results retained. Only the exact CDK matcher finding is resolved by verified installed replacement bytes; no advisory is waived.",
   };
 }
 async function verifiedRemediation(root) {
@@ -170,16 +223,25 @@ const pythonFindings = (python.data?.dependencies ?? [])
       ).values(),
     ],
   }));
-const nativeFindings = (nativePython.data?.dependencies ?? [])
-  .filter((entry) => entry.vulns.length)
-  .map((entry) => ({
-    name: entry.name,
-    version: entry.version,
-    vulnerabilities: entry.vulns.map((vulnerability) => ({
-      id: vulnerability.id,
-      fixVersions: vulnerability.fix_versions,
-    })),
-  }));
+function pythonFindingsFor(audit) {
+  return (audit.data?.dependencies ?? [])
+    .filter((entry) => entry.vulns?.length)
+    .map((entry) => ({
+      name: entry.name,
+      version: entry.version,
+      vulnerabilities: entry.vulns.map((vulnerability) => ({
+        id: vulnerability.id,
+        fixVersions: vulnerability.fix_versions,
+      })),
+    }));
+}
+const [sapAudit, blueprintAudit] = samples;
+const sapReport = nodeAuditReport(sapAudit);
+const blueprintDependencies = blueprintAudit.data?.dependencies;
+const blueprintAvailable =
+  !blueprintAudit.unavailable &&
+  Array.isArray(blueprintDependencies) &&
+  blueprintDependencies.every((entry) => Array.isArray(entry.vulns));
 const report = {
   lockfiles: [
     "package-lock.json",
@@ -208,7 +270,7 @@ const report = {
       (Array.isArray(nativePython.data?.dependencies)
         ? undefined
         : "No native Python audit dependency list"),
-    findings: nativeFindings,
+    findings: pythonFindingsFor(nativePython),
   },
   gatewayPython: {
     available:
@@ -221,6 +283,13 @@ const report = {
     scope:
       "The read-only Gateway adapter currently has no third-party dependencies.",
   },
+  sapSample: { manifest: sapSampleManifest, ...sapReport },
+  blueprintSample: {
+    manifest: blueprintSampleManifest,
+    available: blueprintAvailable,
+    unavailable: blueprintAudit.unavailable,
+    findings: pythonFindingsFor(blueprintAudit),
+  },
 };
 process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
 process.exitCode =
@@ -232,6 +301,10 @@ process.exitCode =
   ) &&
   python.code === 0 &&
   nativePython.code === 0 &&
-  gatewayPython.code === 0
+  gatewayPython.code === 0 &&
+  sapReport.available &&
+  sapReport.unresolvedFindings.length === 0 &&
+  blueprintAvailable &&
+  blueprintAudit.code === 0
     ? 0
     : 1;

@@ -1,274 +1,274 @@
 {
   "schemaVersion": "shape.activation-recipe.v1",
   "recipeId": "recipe.p2p-exception-resolution.adapt",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "Adapts the selected P2P components for a customer-owned orchestration pattern by placing an isolated integration module and requiring operators to perform native validation and release actions.",
-  "blueprintRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+  "blueprintRef": "harness-blueprint.p2p-exception-resolution@1.0.3",
   "mode": "ADAPT",
   "components": [
     {
-      "assetRef": "skill.invoice-exception-triage@1.0.1",
+      "assetRef": "skill.invoice-exception-triage@1.0.3",
       "required": true,
       "purpose": "Supplies evidence-first invoice triage instructions and mandatory escalation boundaries."
     },
     {
-      "assetRef": "mcp.sap-odata-p2p@1.0.1",
+      "assetRef": "mcp.sap-odata-p2p@1.0.3",
       "required": true,
       "purpose": "Supplies the SAP-shaped read and controlled-write integration contract."
     },
     {
-      "assetRef": "domain-pack.p2p-v1@1.0.1",
+      "assetRef": "domain-pack.p2p-v1@1.0.3",
       "required": true,
       "purpose": "Supplies reusable P2P terminology, constraints, and retrieval expectations."
     },
     {
-      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.3",
       "required": true,
       "purpose": "Supplies synthetic cases, evaluator bindings, and release-gate thresholds."
     },
     {
-      "assetRef": "policy-pack.p2p-writeback-v1@1.0.1",
+      "assetRef": "policy-pack.p2p-writeback-v1@1.0.3",
       "required": true,
       "purpose": "Supplies fail-closed authorization policy for reads and approval-bound writes."
     },
     {
-      "assetRef": "delivery-guide.partner-fde-harness-steering@1.0.1",
+      "assetRef": "delivery-guide.partner-fde-harness-steering@1.0.3",
       "required": true,
       "purpose": "Supplies customer-estate-first delivery and provenance operating guidance."
     },
     {
-      "assetRef": "decision-record.three-way-match-tolerance@1.0.1",
+      "assetRef": "decision-record.three-way-match-tolerance@1.0.3",
       "required": true,
       "purpose": "Supplies the reviewed rationale for dual percentage and absolute tolerance caps."
     }
   ],
   "placements": [
     {
-      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.3",
       "sourcePath": "template/app/P2PExceptionAgent/__init__.py",
       "targetPath": "components/p2p-exception-resolution/app/P2PExceptionAgent/__init__.py",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.3",
       "sourcePath": "template/app/P2PExceptionAgent/main.py",
       "targetPath": "components/p2p-exception-resolution/app/P2PExceptionAgent/main.py",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.3",
       "sourcePath": "template/app/P2PExceptionAgent/orchestration.py",
       "targetPath": "components/p2p-exception-resolution/app/P2PExceptionAgent/orchestration.py",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.3",
       "sourcePath": "template/app/P2PExceptionAgent/settings.py",
       "targetPath": "components/p2p-exception-resolution/app/P2PExceptionAgent/settings.py",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.3",
       "sourcePath": "template/app/P2PExceptionAgent/pyproject.toml",
       "targetPath": "components/p2p-exception-resolution/app/P2PExceptionAgent/pyproject.toml",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.3",
       "sourcePath": "template/config/component-bindings.json",
       "targetPath": "components/p2p-exception-resolution/config/component-bindings.json",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.3",
       "sourcePath": "template/config/sap-odata-p2p.json",
       "targetPath": "components/p2p-exception-resolution/config/sap-odata-p2p.json",
       "strategy": "CONFIGURE",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.3",
       "sourcePath": "template/config/p2p-evaluation.json",
       "targetPath": "components/p2p-exception-resolution/config/p2p-evaluation.json",
       "strategy": "CONFIGURE",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.3",
       "sourcePath": "template/config/p2p-writeback-policy.json",
       "targetPath": "components/p2p-exception-resolution/config/p2p-writeback-policy.json",
       "strategy": "CONFIGURE",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "assetRef": "harness-blueprint.p2p-exception-resolution@1.0.3",
       "sourcePath": "template/tests/test_contract.py",
       "targetPath": "components/p2p-exception-resolution/tests/test_contract.py",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "skill.invoice-exception-triage@1.0.1",
+      "assetRef": "skill.invoice-exception-triage@1.0.3",
       "sourcePath": "SKILL.md",
       "targetPath": "components/p2p-exception-resolution/skills/invoice-exception-triage/SKILL.md",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "skill.invoice-exception-triage@1.0.1",
+      "assetRef": "skill.invoice-exception-triage@1.0.3",
       "sourcePath": "references/output-contract.md",
       "targetPath": "components/p2p-exception-resolution/skills/invoice-exception-triage/references/output-contract.md",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "skill.invoice-exception-triage@1.0.1",
+      "assetRef": "skill.invoice-exception-triage@1.0.3",
       "sourcePath": "scripts/calculate_tolerance.py",
       "targetPath": "components/p2p-exception-resolution/skills/invoice-exception-triage/scripts/calculate_tolerance.py",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "mcp.sap-odata-p2p@1.0.1",
+      "assetRef": "mcp.sap-odata-p2p@1.0.3",
       "sourcePath": "server.ts",
       "targetPath": "components/p2p-exception-resolution/integrations/sap-odata-p2p/server.ts",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "mcp.sap-odata-p2p@1.0.1",
+      "assetRef": "mcp.sap-odata-p2p@1.0.3",
       "sourcePath": "package.json",
       "targetPath": "components/p2p-exception-resolution/integrations/sap-odata-p2p/package.json",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "mcp.sap-odata-p2p@1.0.1",
+      "assetRef": "mcp.sap-odata-p2p@1.0.3",
       "sourcePath": "tsconfig.json",
       "targetPath": "components/p2p-exception-resolution/integrations/sap-odata-p2p/tsconfig.json",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "mcp.sap-odata-p2p@1.0.1",
+      "assetRef": "mcp.sap-odata-p2p@1.0.3",
       "sourcePath": "stdio-client.json",
       "targetPath": "components/p2p-exception-resolution/integrations/sap-odata-p2p/stdio-client.json",
       "strategy": "CONFIGURE",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "mcp.sap-odata-p2p@1.0.1",
+      "assetRef": "mcp.sap-odata-p2p@1.0.3",
       "sourcePath": "fixtures/synthetic-sap-p2p.json",
       "targetPath": "components/p2p-exception-resolution/integrations/sap-odata-p2p/fixtures/synthetic-sap-p2p.json",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "domain-pack.p2p-v1@1.0.1",
+      "assetRef": "domain-pack.p2p-v1@1.0.3",
       "sourcePath": "ontology.ttl",
       "targetPath": "components/p2p-exception-resolution/domain/ontology.ttl",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "domain-pack.p2p-v1@1.0.1",
+      "assetRef": "domain-pack.p2p-v1@1.0.3",
       "sourcePath": "shapes.ttl",
       "targetPath": "components/p2p-exception-resolution/domain/shapes.ttl",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "domain-pack.p2p-v1@1.0.1",
+      "assetRef": "domain-pack.p2p-v1@1.0.3",
       "sourcePath": "retrieval-baseline.json",
       "targetPath": "components/p2p-exception-resolution/domain/retrieval-baseline.json",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.3",
       "sourcePath": "manifest.json",
       "targetPath": "components/p2p-exception-resolution/evaluations/manifest.json",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.3",
       "sourcePath": "evaluators.json",
       "targetPath": "components/p2p-exception-resolution/evaluations/evaluators.json",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.3",
       "sourcePath": "gate.json",
       "targetPath": "components/p2p-exception-resolution/evaluations/gate.json",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.3",
       "sourcePath": "cases/invoice-exception-cases.jsonl",
       "targetPath": "components/p2p-exception-resolution/evaluations/cases/invoice-exception-cases.jsonl",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.3",
       "sourcePath": "src/evaluators/correctness.py",
       "targetPath": "components/p2p-exception-resolution/evaluations/src/evaluators/correctness.py",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.1",
+      "assetRef": "evaluation-pack.invoice-exception-v1@1.0.3",
       "sourcePath": "src/evaluators/trajectory.py",
       "targetPath": "components/p2p-exception-resolution/evaluations/src/evaluators/trajectory.py",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "policy-pack.p2p-writeback-v1@1.0.1",
+      "assetRef": "policy-pack.p2p-writeback-v1@1.0.3",
       "sourcePath": "policies.cedar",
       "targetPath": "components/p2p-exception-resolution/policies/policies.cedar",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "policy-pack.p2p-writeback-v1@1.0.1",
+      "assetRef": "policy-pack.p2p-writeback-v1@1.0.3",
       "sourcePath": "schema.json",
       "targetPath": "components/p2p-exception-resolution/policies/schema.json",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "policy-pack.p2p-writeback-v1@1.0.1",
+      "assetRef": "policy-pack.p2p-writeback-v1@1.0.3",
       "sourcePath": "entities.json",
       "targetPath": "components/p2p-exception-resolution/policies/entities.json",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "policy-pack.p2p-writeback-v1@1.0.1",
+      "assetRef": "policy-pack.p2p-writeback-v1@1.0.3",
       "sourcePath": "authorization-tests.json",
       "targetPath": "components/p2p-exception-resolution/policies/authorization-tests.json",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "delivery-guide.partner-fde-harness-steering@1.0.1",
+      "assetRef": "delivery-guide.partner-fde-harness-steering@1.0.3",
       "sourcePath": "GUIDE.md",
       "targetPath": "components/p2p-exception-resolution/docs/delivery-guide.md",
       "strategy": "COPY",
       "onConflict": "STAGE_FOR_REVIEW"
     },
     {
-      "assetRef": "decision-record.three-way-match-tolerance@1.0.1",
+      "assetRef": "decision-record.three-way-match-tolerance@1.0.3",
       "sourcePath": "DECISION.md",
       "targetPath": "components/p2p-exception-resolution/docs/tolerance-decision.md",
       "strategy": "COPY",

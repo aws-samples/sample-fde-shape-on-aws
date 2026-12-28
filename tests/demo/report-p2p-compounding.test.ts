@@ -145,6 +145,7 @@ describe("P2P compounding report", () => {
   it.each([
     ["1.0.0", "1.1.0"],
     ["1.0.1", "1.1.1"],
+    ["1.0.3", "1.1.3"],
   ])(
     "validates reuse from %s to %s",
     async (sourceVersion, promotedVersion) => {

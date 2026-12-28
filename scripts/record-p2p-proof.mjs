@@ -162,7 +162,7 @@ async function main() {
   const result = await recordP2PProof({
     workspace,
     planId: required(option("plan-id", plan.planId), "plan ID"),
-    assetRef: option("asset-ref", "evaluation-pack.invoice-exception-v1@1.0.1"),
+    assetRef: option("asset-ref", "evaluation-pack.invoice-exception-v1@1.0.3"),
     podAlias: option("pod-alias", "pod-alpha"),
     engagementRef: option("engagement-ref", "eng-demo0001"),
     assessedAt: option("assessed-at", new Date().toISOString()),

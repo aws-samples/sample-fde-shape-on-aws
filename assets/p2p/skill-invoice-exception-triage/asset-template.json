@@ -4,7 +4,7 @@
   "recordType": "SKILL",
   "name": "invoice-exception-triage",
   "displayName": "Supplier Invoice Exception Triage",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "owner": {
     "primary": "p2p-domain-maintainers",
     "secondary": "partner-fde-enablement"
@@ -12,6 +12,12 @@
   "tier": "COMMUNITY",
   "description": "Provides evidence-first supplier invoice exception classification, deterministic tolerance checks, mandatory escalation rules, and strict human approval and bank-detail boundaries.",
   "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-28",
+      "change": "Aligned exact dependency and recipe references with the patched sample portfolio.",
+      "authorAlias": "p2p-domain-maintainers"
+    },
     {
       "version": "1.0.1",
       "date": "2026-12-14",
@@ -48,17 +54,17 @@
     ]
   },
   "dependencies": [
-    "domain-pack.p2p-v1@1.0.1",
-    "mcp.sap-odata-p2p@1.0.1",
-    "policy-pack.p2p-writeback-v1@1.0.1"
+    "domain-pack.p2p-v1@1.0.3",
+    "mcp.sap-odata-p2p@1.0.3",
+    "policy-pack.p2p-writeback-v1@1.0.3"
   ],
   "activationRecipeRefs": [
-    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
-    "recipe.p2p-exception-resolution.extend@1.0.1",
-    "recipe.p2p-exception-resolution.adapt@1.0.1"
+    "recipe.p2p-exception-resolution.bootstrap@1.0.3",
+    "recipe.p2p-exception-resolution.extend@1.0.3",
+    "recipe.p2p-exception-resolution.adapt@1.0.3"
   ],
   "proof": {
-    "baselineEvaluation": "evaluation-pack.invoice-exception-v1@1.0.1",
+    "baselineEvaluation": "evaluation-pack.invoice-exception-v1@1.0.3",
     "enforcement": "GATED",
     "knownLimitations": [
       "The skill does not supply customer-specific tolerance values, approval matrices, accounting rules, or system mappings.",
@@ -73,7 +79,10 @@
   },
   "lineage": {
     "derivedFrom": [],
-    "replaces": ["skill.invoice-exception-triage@1.0.0"],
+    "replaces": [
+      "skill.invoice-exception-triage@1.0.1",
+      "skill.invoice-exception-triage@1.0.0"
+    ],
     "supersededBy": []
   },
   "classification": {

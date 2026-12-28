@@ -12,5 +12,5 @@ export interface ReplayCatalog {
 
 export function createReplayCatalog(
   root: string,
-  version?: "1.0.0" | "1.1.0" | "1.0.1" | "1.1.1",
+  version?: "1.0.0" | "1.1.0" | "1.0.1" | "1.1.1" | "1.0.3" | "1.1.3",
 ): Promise<ReplayCatalog>;

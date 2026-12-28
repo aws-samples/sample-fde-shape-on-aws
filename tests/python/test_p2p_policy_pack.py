@@ -101,7 +101,7 @@ def test_metadata_declares_boundary_compatibility_and_limitations() -> None:
     assert metadata["schemaVersion"] == "shape.asset.v1"
     assert metadata["kind"] == "POLICY_PACK"
     assert metadata["recordType"] == "CUSTOM"
-    assert metadata["version"] == "1.0.1"
+    assert metadata["version"] == "1.0.3"
     assert metadata["publicationState"] == "PUBLISHED"
     assert metadata["dataBoundary"] == {
         "customerDataIncluded": False,

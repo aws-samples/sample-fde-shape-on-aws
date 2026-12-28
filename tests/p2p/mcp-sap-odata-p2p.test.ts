@@ -198,7 +198,7 @@ describe("SAP OData-shaped P2P MCP asset", () => {
           "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
         name: "dev.project-shape/sap-odata-p2p",
         title: "SAP OData-Shaped P2P",
-        version: "1.0.1",
+        version: "1.0.3",
         repository: {
           url: "https://github.com/OWNER/REPOSITORY",
           source: "github",

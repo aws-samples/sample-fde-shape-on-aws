@@ -1,13 +1,13 @@
 {
   "schemaVersion": "shape.p2p-component-bindings.v1",
-  "blueprintRef": "harness-blueprint.p2p-exception-resolution@1.0.1",
+  "blueprintRef": "harness-blueprint.p2p-exception-resolution@1.0.3",
   "components": {
-    "skill": "skill.invoice-exception-triage@1.0.1",
-    "mcp": "mcp.sap-odata-p2p@1.0.1",
-    "domain": "domain-pack.p2p-v1@1.0.1",
-    "evaluation": "evaluation-pack.invoice-exception-v1@1.0.1",
-    "policy": "policy-pack.p2p-writeback-v1@1.0.1",
-    "guide": "delivery-guide.partner-fde-harness-steering@1.0.1",
-    "decision": "decision-record.three-way-match-tolerance@1.0.1"
+    "skill": "skill.invoice-exception-triage@1.0.3",
+    "mcp": "mcp.sap-odata-p2p@1.0.3",
+    "domain": "domain-pack.p2p-v1@1.0.3",
+    "evaluation": "evaluation-pack.invoice-exception-v1@1.0.3",
+    "policy": "policy-pack.p2p-writeback-v1@1.0.3",
+    "guide": "delivery-guide.partner-fde-harness-steering@1.0.3",
+    "decision": "decision-record.three-way-match-tolerance@1.0.3"
   }
 }

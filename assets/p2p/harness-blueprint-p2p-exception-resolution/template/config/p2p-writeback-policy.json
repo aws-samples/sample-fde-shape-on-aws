@@ -1,6 +1,6 @@
 {
   "schemaVersion": "shape.p2p-agentcore-policy-binding.v1",
-  "assetRef": "policy-pack.p2p-writeback-v1@1.0.1",
+  "assetRef": "policy-pack.p2p-writeback-v1@1.0.3",
   "policyPath": "policies/p2p/policies.cedar",
   "defaultEffect": "DENY",
   "writesEnabledByDefault": false,

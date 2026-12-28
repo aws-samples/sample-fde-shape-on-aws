@@ -4,7 +4,7 @@
   "recordType": "CUSTOM",
   "name": "p2p-exception-resolution",
   "displayName": "P2P Exception Resolution Harness Blueprint",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "owner": {
     "primary": "agent-platform-maintainers",
     "secondary": "partner-fde-enablement"
@@ -12,6 +12,12 @@
   "tier": "COMMUNITY",
   "description": "Provides a customer-independent AgentCore CLI project template and bootstrap, extend, and adapt recipes for policy-bounded supplier-invoice exception resolution.",
   "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-28",
+      "change": "Updated Python MCP to 1.30.0 and pinned the patched SAP MCP sample in the activation recipes.",
+      "authorAlias": "agent-platform-maintainers"
+    },
     {
       "version": "1.0.1",
       "date": "2026-12-14",
@@ -53,21 +59,21 @@
     ]
   },
   "dependencies": [
-    "skill.invoice-exception-triage@1.0.1",
-    "mcp.sap-odata-p2p@1.0.1",
-    "domain-pack.p2p-v1@1.0.1",
-    "evaluation-pack.invoice-exception-v1@1.0.1",
-    "policy-pack.p2p-writeback-v1@1.0.1",
-    "delivery-guide.partner-fde-harness-steering@1.0.1",
-    "decision-record.three-way-match-tolerance@1.0.1"
+    "skill.invoice-exception-triage@1.0.3",
+    "mcp.sap-odata-p2p@1.0.3",
+    "domain-pack.p2p-v1@1.0.3",
+    "evaluation-pack.invoice-exception-v1@1.0.3",
+    "policy-pack.p2p-writeback-v1@1.0.3",
+    "delivery-guide.partner-fde-harness-steering@1.0.3",
+    "decision-record.three-way-match-tolerance@1.0.3"
   ],
   "activationRecipeRefs": [
-    "recipe.p2p-exception-resolution.bootstrap@1.0.1",
-    "recipe.p2p-exception-resolution.extend@1.0.1",
-    "recipe.p2p-exception-resolution.adapt@1.0.1"
+    "recipe.p2p-exception-resolution.bootstrap@1.0.3",
+    "recipe.p2p-exception-resolution.extend@1.0.3",
+    "recipe.p2p-exception-resolution.adapt@1.0.3"
   ],
   "proof": {
-    "baselineEvaluation": "evaluation-pack.invoice-exception-v1@1.0.1",
+    "baselineEvaluation": "evaluation-pack.invoice-exception-v1@1.0.3",
     "enforcement": "GATED",
     "knownLimitations": [
       "The template does not choose customer model, identity, network, endpoint, credential, or release configuration.",
@@ -82,7 +88,10 @@
   },
   "lineage": {
     "derivedFrom": [],
-    "replaces": ["harness-blueprint.p2p-exception-resolution@1.0.0"],
+    "replaces": [
+      "harness-blueprint.p2p-exception-resolution@1.0.1",
+      "harness-blueprint.p2p-exception-resolution@1.0.0"
+    ],
     "supersededBy": []
   },
   "classification": {

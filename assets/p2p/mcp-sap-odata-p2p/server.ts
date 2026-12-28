@@ -8,7 +8,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 
 export const SAP_ODATA_P2P_SERVER_NAME = "sap-odata-p2p";
-export const SAP_ODATA_P2P_VERSION = "1.0.1";
+export const SAP_ODATA_P2P_VERSION = "1.0.3";
 export const APPROVED_WRITE_ACTION = "AddInvoiceNote";
 
 type JsonPrimitive = string | number | boolean | null;
