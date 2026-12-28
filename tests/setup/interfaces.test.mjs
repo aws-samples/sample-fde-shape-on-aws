@@ -75,25 +75,28 @@ describe("configured MCP and CLI surfaces", () => {
       await transport.close();
     }
   });
-  it("lists the real setup commands and rejects noninteractive publication without an approval bypass", () => {
+  it.each([
+    { command: "configure", args: ["configure", "--help"] },
+    { command: "doctor", args: ["doctor", "--help"] },
+    { command: "samples install", args: ["samples", "install", "--help"] },
+  ])("lists $command help without an approval bypass", ({ args }) => {
     const cli = resolve("packages/cli/dist/index.js");
-    for (const command of [
-      ["configure", "--help"],
-      ["doctor", "--help"],
-      ["samples", "install", "--help"],
-    ]) {
-      const result = spawnSync(process.execPath, [cli, ...command], {
-        encoding: "utf8",
-      });
-      expect(result.status, result.stderr).toBe(0);
-      expect(result.stdout).not.toContain("--yes");
-    }
+    const result = spawnSync(process.execPath, [cli, ...args], {
+      encoding: "utf8",
+      timeout: 5_000,
+    });
+    expect(result.status, result.error?.message ?? result.stderr).toBe(0);
+    expect(result.stdout).not.toContain("--yes");
+  });
+
+  it("rejects an unknown sample before entering the publication flow", () => {
+    const cli = resolve("packages/cli/dist/index.js");
     const wrong = spawnSync(
       process.execPath,
       [cli, "samples", "install", "unknown"],
-      { encoding: "utf8" },
+      { encoding: "utf8", timeout: 5_000 },
     );
-    expect(wrong.status).not.toBe(0);
+    expect(wrong.status).toBe(1);
     expect(wrong.stderr).toContain("procure-to-pay");
   });
   it("rejects conflicting connection sources before loading either trusted adapter", async () => {
